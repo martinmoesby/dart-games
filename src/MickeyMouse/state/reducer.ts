@@ -1,125 +1,137 @@
 import { IPlayer } from "../model/Player";
 import { IHit, ITarget } from "../model/Target";
-import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds } from "./actions";
-import { IMickeyMouseGameState, Status} from "./state";
+import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds, ResetGame, NewGame } from "./actions";
+import { IMickeyMouseGameState, initialMickeyMouseGameState, Status} from "./state";
 
 export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: MickeyMouseGameActions): IMickeyMouseGameState {
 
 
     switch (action.type) {
+
+        case ActionType.NewGame:
+            state = {...initialMickeyMouseGameState};
+            return {...state}
+
+        case ActionType.ResetGame:
+            state.CurrentRound++;
+            return {...state}
+
         case ActionType.SetPlayer1:
             state.player1 = action.payload;
             state.player1.targets = initPlayerTargets(state.player1);
-
-            if (state.player1 && state.player2) {
-                state.GameStatus = Status.InProgress;
-            }
-            // Define targets based on player's hit-requirements
-            // state.player1.tar
-            // const p1State = {
-            //      ...state, 
-            //      player1:{
-            //          ...state.player1,
-            //          targets:[...initPlayerTargets(action.payload) ]
-            //     };
-            
-            //     if (p1State.player1 && p1State.player2)
-            //         p1State.GameStatus= Status.InProgress;
-            
-            // return { ...p1State}
+            state.GameStatus = (state.player1 && state.player2 ? Status.InProgress : Status.NotStarted)
             return {...state}
+            
         case ActionType.SetPlayer2:
             state.player2 = action.payload;
             state.player2.targets = initPlayerTargets(state.player2);
-
-            if (state.player1 && state.player2) {
-                state.GameStatus = Status.InProgress;
-            }
-        //     console.log(state.player2);
-        //     const p2State = {
-        //         ...state, player2: initPlayerTargets(action.payload) 
-        //        };
-           
-        //        if (p2State.player1 && p2State.player2)
-        //            p2State.GameStatus= Status.InProgress;
-           
-        //    return { ...p2State}
+            state.GameStatus = (state.player1 && state.player2 ? Status.InProgress : Status.NotStarted)
             return {...state};
 
         case ActionType.HitPlayerTarget:
 
-//            const newTargets = addPlayerHit(action.payload.playerid === 1 ? [...state.player1!.targets] : [...state.player2!.targets], action.payload.targetid);
-
-            const newTargets = (action.payload.playerid === 1 ? [...state.player1!.targets] : [...state.player2!.targets]);
-
-            console.log("Adding hit");
-            const hitTarget = newTargets.find(tg => {
-                return tg.id === action.payload.targetid;
-            });
-        
-            if (hitTarget) {
-                const newTarget = {...hitTarget}
-                newTarget.count = hitTarget.count-1;
-        
-                newTargets.splice(newTargets.indexOf(hitTarget),1);
-        
-                console.log("removing hit - targets",newTargets, "Hit target:", hitTarget, "new target:", newTarget);
-        
+            const newTargets = (action.payload.playerid === 1
+                ? [...state.player1!.targets]
+                : [...state.player2!.targets]);
+              
+              const hitTarget = newTargets.find(tg => tg.id === action.payload.targetid);
+                      
+              if (hitTarget) {
+                const newTarget = {
+                  ...hitTarget,
+                  count: hitTarget.count - 1,
+                };
+                      
+                newTargets.splice(newTargets.indexOf(hitTarget), 1);
                 newTargets.push(newTarget);
-                //return [...targets, newTarget]
-            }
-            
-            console.log("Updated Targets :", newTargets);
-
-            if (action.payload.playerid === 1) {
-                state.player1!.targets = [...newTargets];
-            }
-
-            if (action.payload.playerid === 2) {
-                state.player2!.targets = [...newTargets];
-            }
-
-            
-            let newState: IMickeyMouseGameState = {
-                ...state,
-                player1: {
-                    ...state.player1!,
-                    targets: [...state.player1!.targets]
-                },
-                player2: {
-                    ...state.player2!,
-                    targets: [...state.player2!.targets]
+              }
+              /// check if there is a round winner....
+              if (newTargets.filter(tg=> {return tg.count > 0}).length === 0) {
+                // update the current round counter
+                state.CurrentRound++;
+                // Check for the round winner
+                if (action.payload.playerid === 1) {
+                    state.LastRoundWinner = state.player1;
+                    state.player1!.wonSets++;
+                    // check if player has won at least half of the total rounds rounds
+                    if (state.player1!.wonSets > state.TotalRounds / 2) {
+                        state.GameStatus = Status.FInished;
+                        state.winner = state.player1!
+                        return {...state}
+                    }                    
+                    state.player1!.targets = initPlayerTargets(state.player1!);
+                    state.player2!.targets = initPlayerTargets(state.player2!);
                 }
-            }
-            console.log(newState);
-            return newState;
+                if (action.payload.playerid === 2) {
+                    state.LastRoundWinner = state.player2;
+                    state.player2!.wonSets++;
+                    if (state.player2!.wonSets > state.TotalRounds / 2) {
+                        state.GameStatus = Status.FInished;
+                        state.winner = state.player2!
+                        return {...state}
+                    }
+                    state.player1!.targets = initPlayerTargets(state.player1!);
+                    state.player2!.targets = initPlayerTargets(state.player2!);
+                }
+
+                return {...state}
+
+              }
+
+              const newState: IMickeyMouseGameState = { ...state }; // shallow copy
+              
+              if (action.payload.playerid === 1) {
+                newState.player1 = {
+                  ...newState.player1!, // shallow copy
+                  targets: newTargets,
+                };
+              }
+              
+              if (action.payload.playerid === 2) {
+                newState.player2 = {
+                  ...newState.player2!, // shallow copy
+                  targets: newTargets,
+                };
+              }
+              
+              return newState;
 
         case ActionType.RemovePlayerHit:
 
-            const newTargets2 = removePlayerHit(action.payload.playerid === 1 ? [...state.player1!.targets] : [...state.player2!.targets]
-                    , action.payload.targetid
-                    ,action.payload.playerid === 1 ? state.player1?.hitRequirement: state.player2?.hitRequirement);
+            const newRemoveHitTargets = (action.payload.playerid === 1
+                ? [...state.player1!.targets]
+                : [...state.player2!.targets]);
+              
+              const removeHitTarget = newRemoveHitTargets.find(tg => tg.id === action.payload.targetid);
+                      
+              if (removeHitTarget) {
+                const newTarget = {
+                  ...removeHitTarget,
+                  count: removeHitTarget.count + 1,
+                };
+                      
+                newRemoveHitTargets.splice(newRemoveHitTargets.indexOf(removeHitTarget), 1);
+                newRemoveHitTargets.push(newTarget);
+              }
+              
+              const newRemoveHitState: IMickeyMouseGameState = { ...state }; // shallow copy
+              
+              if (action.payload.playerid === 1) {
+                newRemoveHitState.player1 = {
+                  ...newRemoveHitState.player1!, // shallow copy
+                  targets: newRemoveHitTargets,
+                };
+              }
+              
+              if (action.payload.playerid === 2) {
+                newRemoveHitState.player2 = {
+                  ...newRemoveHitState.player2!, // shallow copy
+                  targets: newRemoveHitTargets,
+                };
+              }
+              
+              return newRemoveHitState;
 
-            if (action.payload.playerid === 1) {
-                state.player1!.targets = [...newTargets2];
-            }
-
-            if (action.payload.playerid === 2) {
-                state.player2!.targets = [...newTargets2];
-            }
-
-            let newState2: IMickeyMouseGameState = {
-                ...state,
-                player1: {
-                    ...state.player1!,
-                    targets: [...state.player1!.targets]
-                },
-                player2: {
-                    ...state.player2!,
-                    targets: [...state.player2!.targets]
-                }
-            }
-            return newState2;
         case ActionType.SetGameRounds:
             return { 
                 ...state,
@@ -166,38 +178,6 @@ const initPlayerTargets = (player: IPlayer): ITarget[] => {
     return targets;
 }
 
-// const addPlayerHit = (targets: ITarget[], targetid: number): ITarget[] => {
-//     console.log("Adding hit");
-//     const hitTarget = targets.find(tg => {
-//         return tg.id === targetid;
-//     });
-
-//     if (hitTarget) {
-//         const newTarget = {...hitTarget}
-//         newTarget.count--;
-
-//         targets.splice(targets.indexOf(hitTarget),1);
-
-//         console.log("removing hit - targets",targets, "Hit target:", hitTarget, "new target:", newTarget);
-
-//         return [...targets, newTarget]
-//     }
-//     return [...targets];
-// }
-
-const removePlayerHit = (targets: ITarget[], targetid: number, totalhits: number | undefined): ITarget[] => {
-    console.log("Removing hit");
-    const hitTarget = targets.find(tg => {
-        return tg.id === targetid;
-    });
-
-    if (hitTarget && hitTarget.count < (totalhits ? totalhits : 3)) {
-        hitTarget.count++;
-        return [...targets]
-    }
-    return [...targets];
-}
-
 //Public helper functions
 export const setPlayer1 = (player: IPlayer): SetPlayer1 => ({
     type: ActionType.SetPlayer1,
@@ -222,4 +202,13 @@ export const removeHit = (hit: IHit): RemoveTargetHit => ({
 export const setRounds = (noOfRounds:number) : SetGameRounds => ({
     type:ActionType.SetGameRounds,
     payload:noOfRounds
+});
+
+export const resetGame = (winner:IPlayer) : ResetGame => ({
+    type: ActionType.ResetGame,
+    payload:{roundWinner: winner}
+});
+
+export const newGame = () : NewGame => ({
+    type: ActionType.NewGame
 });

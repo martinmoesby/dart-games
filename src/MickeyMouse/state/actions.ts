@@ -10,6 +10,7 @@ export enum ActionType {
     HitPlayerTarget,
     RemovePlayerHit,
     ResetGame,
+    NewGame
 }
 
 export interface SetPlayer1 {
@@ -53,4 +54,8 @@ export interface ResetGame {
     payload:{roundWinner:IPlayer}
 }
 
-export type MickeyMouseGameActions = SetPlayer1 | SetPlayer2 | StartGame | SetPlayerTarget | HitPlayerTarget | RemoveTargetHit| ResetGame | SetGameRounds;
+export interface NewGame {
+    type:ActionType.NewGame
+}
+
+export type MickeyMouseGameActions = SetPlayer1 | SetPlayer2 | StartGame | SetPlayerTarget | HitPlayerTarget | RemoveTargetHit| ResetGame | SetGameRounds | NewGame;

@@ -3,8 +3,8 @@ import UserInput, { IUserInputProps } from './UserInput';
 import MickeyMouseGameSettings from './MickeyMouseGameSettings';
 import UserTargetList from './UserTargetList';
 import MickeyMouseLegend from './MickeyMouseLegend';
-import { mickeyMousGameReducer } from '../state/reducer';
-import { initialMickeyMouseGameState } from '../state/state';
+import { mickeyMousGameReducer, newGame } from '../state/reducer';
+import { initialMickeyMouseGameState, Status } from '../state/state';
 import { MickyMouseContext } from '../state/context';
 
 export interface IMickeyMouseProps {
@@ -19,8 +19,6 @@ export interface IMickeyMouseProps {
 const MickeyMouse: React.FC = () => {
 
     const [state, dispatch] = useReducer(mickeyMousGameReducer, initialMickeyMouseGameState);
-    // const [rounds, setRounds] = useState(1);
-    // const [hits, setHits] = useState(3);
 
     const p1Props: IUserInputProps = {
         color: "green",
@@ -36,36 +34,39 @@ const MickeyMouse: React.FC = () => {
         iconSize: 24,
     }
 
-    // const onSetsChangedHandler = (value: string) => {
-    //     setHits(+value)
-    // }
-    //  onSetsChange={onSetsChangedHandler} onTargetsChange={onTargetChangedHandler}
-    // const onTargetChangedHandler = (value: string) => {
-    //     setRounds(+value);
-    // }
-
     return (
         <MickyMouseContext.Provider value={{ state, dispatch }} >
 
-
-            <div className="row mt-3 mb-5">
+            <div className="row mt-3 mb-3">
                 <h1 className="text-success text-center">Mickey Mouse Game</h1>
             </div>
+            {state.GameStatus === Status.NotStarted ? <MickeyMouseGameSettings /> : null }
+            {state.GameStatus === Status.FInished ? 
 
-            <MickeyMouseGameSettings />
-
-            <div className="row justify-content-start">
-                <div className="col-5">
-                    {state.player1 ?<UserTargetList playerid={1} /> : <UserInput {...p1Props} /> }
+                <React.Fragment>
+                    <div className="col-12 text-center h3" >Game won by {state.winner!.name} </div>
+                    <div className="text-center">
+                        <button onClick={() => dispatch(newGame())} className="btn btn-success btn-lg m-4 p-4">NYT SPIL</button>
+                    </div>
+                </React.Fragment>
+            :
+            <React.Fragment>
+                {state.GameStatus === Status.InProgress ? 
+                    <div className="col text-secondary h2 mb-5">Runde: {state.CurrentRound} af {state.TotalRounds} </div>
+                : null }
+                <div className="row justify-content-start">
+                    <div className="col-5">
+                        {state.player1 ? <UserTargetList playerid={1} /> : <UserInput {...p1Props} /> }
+                    </div>
+                    <div className="col-1 bg-dark text-warning rounded border border-warning">
+                        <MickeyMouseLegend />
+                    </div>
+                    <div className="col-5">
+                        {state.player2 ? <UserTargetList playerid={2} /> : <UserInput {...p2Props} /> }
+                    </div>
                 </div>
-                <div className="col-1 bg-dark text-warning rounded border border-warning">
-                    <MickeyMouseLegend />
-                </div>
-                <div className="col-5">
-                    {state.player2 ? <UserTargetList playerid={2} /> : <UserInput {...p2Props} /> }
-                </div>
-            </div>
-
+            </React.Fragment>
+} 
         </MickyMouseContext.Provider>
     );
 }

@@ -13,15 +13,10 @@ interface IUserTargetsProps {
 const UserTargets: React.FC<IUserTargetsProps> = (props) => {
 
     const { dispatch } = useContext(MickyMouseContext);
-    let { hitsPrTarget, target, playerId } = props;
+    let { hitsPrTarget, target } = props;
 
     if (!hitsPrTarget)
         hitsPrTarget = 3;
-
-        if (playerId === 1) {
-            console.log(target);
-        }
-
 
     const targetButtons: any[] = [];
     const isAddHitButtonActive = !(props.target.count > 0);

@@ -17,7 +17,7 @@ const UserTarget: React.FunctionComponent<IUserTargetProps> = (props) => {
     // });
 
     const icon = props.active ?
-        <Icons.Bullseye /> :
+        <Icons.Circle /> :
         <Icons.XCircleFill />
 
     return (<React.Fragment>

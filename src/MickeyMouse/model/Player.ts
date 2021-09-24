@@ -6,8 +6,6 @@ export interface IPlayer {
     targets: ITarget[];
     wonSets: number;
     hitRequirement : number
-    // addTarget(target: Target) : void;
-    // removeTarget(target: Target): void;
 }
 
 // export class Player implements IPlayer {
