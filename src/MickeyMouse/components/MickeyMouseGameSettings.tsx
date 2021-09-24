@@ -38,7 +38,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
                                 Runder (1-11)?
                             </span>
                         </div>
-                        <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="Bedst ud af ?" value={1}></input>
+                        <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="Bedst ud af ? default er 1" ></input>
                     </div>
                 </div>
                 <div className="col-4 offset-md-2">
@@ -48,7 +48,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
                                 Darts krævet (3-7):
                             </span>
                         </div>
-                        <input ref={hitsInputRef} onChange={hitChangedHandler} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="Antal hits pr felt?" value={3}></input>
+                        <input ref={hitsInputRef} onChange={hitChangedHandler} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="Antal hits pr felt? default er 3"></input>
                     </div>
                 </div>
             </div>
