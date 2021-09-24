@@ -1,6 +1,6 @@
 import { IPlayer } from "../model/Player";
 import { IHit, ITarget } from "../model/Target";
-import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds, ResetGame, NewGame } from "./actions";
+import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds, ResetGame, NewGame, SwitchPlayer } from "./actions";
 import { IMickeyMouseGameState, initialMickeyMouseGameState, Status} from "./state";
 
 export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: MickeyMouseGameActions): IMickeyMouseGameState {
@@ -8,12 +8,20 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
 
     switch (action.type) {
 
+        case ActionType.SwitchPlayer:
+          return {...state,
+            ActivePlayer: action.payload
+          }
+
         case ActionType.NewGame:
             state = {...initialMickeyMouseGameState};
+            state.player1 = null;
+            state.player2 = null;
             return {...state}
 
         case ActionType.ResetGame:
             state.CurrentRound++;
+
             return {...state}
 
         case ActionType.SetPlayer1:
@@ -211,4 +219,9 @@ export const resetGame = (winner:IPlayer) : ResetGame => ({
 
 export const newGame = () : NewGame => ({
     type: ActionType.NewGame
+});
+
+export const switchPlayer = (playerid:number) : SwitchPlayer => ({
+  type: ActionType.SwitchPlayer,
+  payload:playerid
 });

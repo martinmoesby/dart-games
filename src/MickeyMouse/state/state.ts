@@ -8,6 +8,7 @@ export interface IMickeyMouseGameState {
     GameStatus: Status
     CurrentRound: number
     LastRoundWinner: IPlayer | null;
+    ActivePlayer:number
 }
 
 export enum Status {
@@ -23,5 +24,6 @@ export const initialMickeyMouseGameState: IMickeyMouseGameState = {
     LastRoundWinner : null,
     TotalRounds: 1,
     CurrentRound: 1,
-    GameStatus : Status.NotStarted
+    GameStatus : Status.NotStarted,
+    ActivePlayer:1
 }

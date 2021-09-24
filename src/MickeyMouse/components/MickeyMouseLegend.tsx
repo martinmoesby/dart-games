@@ -1,58 +1,43 @@
 import * as React from 'react';
 import * as Icons from 'react-bootstrap-icons';
 
+interface ILegendProps {
+    text: string | number
+}
+
+const LegendItem = (props: ILegendProps) => {
+
+    const { text } = props;
+
+    return (
+        <div className="row" style={{ marginTop: 11 }}>
+            <div className="py-2 text-center">
+                <h3 className="text-light text-center">{text}</h3>
+            </div>
+        </div>
+    );
+
+}
+
 const MickeyMouseLegend: React.FC = () => {
 
     const middleColum = [];
 
     for (let index = 0; index < 8; index++) {
         middleColum.push(
-            <div key={index} className="row mt-1">
-                <div className="col-12 btn-group py-2">
-                    <button type="button" className="btn btn-dark btn-lg" disabled>
-                        <span className="h5 text-warning">{20 - index}</span>
-                    </button>
-                </div>
-            </div>
-
+            <LegendItem key={index} text={20 - index}/>
         );
     };
 
-    middleColum.push(
-        <div  key={8} className="row mt-1">
-            <div className="col-12 btn-group py-2">
-                <button type="button" className="btn btn-dark btn-lg" disabled>
-                    <span className="h5 text-warning">D</span>
-                </button>
-            </div>
-        </div>
-    );
-    middleColum.push(
-        <div  key={9} className="row mt-1">
-            <div className="col-12 btn-group py-2">
-                <button type="button" className="btn btn-dark btn-lg" disabled>
-                    <span className="h5 text-warning">T</span>
-                </button>
-            </div>
-        </div>
-
-    );
-    middleColum.push(
-        <div  key={10} className="row mt-1">
-            <div className="col-12 btn-group py-2">
-                <button type="button" className="btn btn-dark btn-lg" disabled>
-                    <span className="h5 text-warning">B</span>
-                </button>
-            </div>
-        </div>
-
-    );
     return (
         <React.Fragment>
-            <div className="row d-flex justify-content-between">
+            <div className="row">
                 <div className="text-center pt-2"><h3><Icons.Bullseye size="22" /></h3></div>
             </div>
             {middleColum}
+            <LegendItem text="D" />
+            <LegendItem text="T" />
+            <LegendItem text="B" />
         </React.Fragment>
 
     );

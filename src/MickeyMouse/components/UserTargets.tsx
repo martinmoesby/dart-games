@@ -32,16 +32,16 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
 
     return (
         <React.Fragment>
-            <div className="row mt-1">
-                <div className="col-2 btn-group py-2 mr-2">
-                    <button type="button" className="btn btn-success btn-lg" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
-                        <Icons.PlusCircle size="24" />
+            <div className="row" style={{marginTop:4}}>
+                <div className="col-2 btn-group py-2 mr-1">
+                    <button type="button" className="btn btn-success" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
+                        <Icons.PlusCircle size="22" />
                     </button>
-                    <button type="button" className="btn btn-danger btn-lg" disabled={isremoveHitButtonActive} onClick={() => dispatch(removeHit(hit))}>
-                        <Icons.DashCircle size="24" />
+                    <button type="button" className="btn btn-danger" disabled={isremoveHitButtonActive} onClick={() => dispatch(removeHit(hit))}>
+                        <Icons.DashCircle size="22" />
                     </button>
                 </div>
-                <div className="col-9 offset-md-1 btn-group py-2">
+                <div className="col-8 offset-md-2 btn-group py-2">
                     {
                         targetButtons
                     }

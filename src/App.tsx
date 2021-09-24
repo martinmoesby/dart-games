@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom';
+import * as Icons from 'react-bootstrap-icons';
 import './App.css';
 import MickeyMouse from './MickeyMouse/components/Mickeymouse';
+import About from './About';
 
 const App: React.FC = () => {
   return (
@@ -10,7 +12,7 @@ const App: React.FC = () => {
 
       <header>
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-          <Link to="/" className="navbar-brand px-3">Dart games</Link>
+        <h1><Link to="/" className="navbar-brand px-3"><Icons.Bullseye size="24" color="yellow" className="m-3"/>Dart games</Link></h1>
 
           <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
@@ -19,10 +21,10 @@ const App: React.FC = () => {
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <ul className="navbar-nav mr-auto">
               <li className="nav-item active">
-                <Link className="nav-link" to="/">Home</Link>
+                <Link className="nav-link" to="/">Spil</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/">About</Link>
+                <Link className="nav-link" to="/about">Om...</Link>
               </li>
               {/* <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -39,14 +41,10 @@ const App: React.FC = () => {
                 <a className="nav-link disabled" href="#">Disabled</a>
               </li> */}
             </ul>
-            {/* <form className="form-inline my-2 my-lg-0">
-              <input className="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" />
-              <button className="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-            </form> */}
           </div>
         </nav>
       </header>
-      <div className="container-fluid App">
+      <div className="container App">
 
         <Switch>
           
@@ -68,10 +66,13 @@ const App: React.FC = () => {
             </div>
           </Route>
 
+          <Route path="/about">
+            <About />
+          </Route>
         </Switch>
 
       </div>
-
+      
     </Router>
   );
 }

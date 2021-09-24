@@ -30,25 +30,25 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
 
     return (
         <React.Fragment>
-            <div className="row mb-3 p-3">
-                <div className="col-4">
+            <div className="row my-2">
+                <div className="col-5">
                     <div className="input-group">
                         <div className="input-group-prepend">
                             <span className="input-group-text" id="basic-addon">
                                 Runder (1-11)?
                             </span>
                         </div>
-                        <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="Bedst ud af ? default er 1" ></input>
+                        <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="1" ></input>
                     </div>
                 </div>
-                <div className="col-4 offset-md-2">
+                <div className="col-5 offset-md-1">
                     <div className="input-group">
                         <div className="input-group-prepend">
                             <span className="input-group-text" id="basic-addon">
                                 Darts krævet (3-7):
                             </span>
                         </div>
-                        <input ref={hitsInputRef} onChange={hitChangedHandler} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="Antal hits pr felt? default er 3"></input>
+                        <input ref={hitsInputRef} onChange={hitChangedHandler} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3"></input>
                     </div>
                 </div>
             </div>
