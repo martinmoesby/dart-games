@@ -18,13 +18,15 @@ const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
 
     const targets = player?.targets;
 
-    const classes = `p-3 ${active ? "bg-light border border-success rounded" : " border border-danger rounded bg-secondary"}`;
+    const classes = `p-3 ${active ? "border border-success rounded" : " border border-danger rounded"}`;
 
     return (
         <React.Fragment>
+            <div className="border rounded" hidden style={{position:"relative", top:0, zIndex:1000, backgroundColor:"#fff", opacity:0.5, width:"100%", height:"100%"}} /> 
             <div className={classes}>
+                
                 <div className="row d-flex justify-content-between">
-                    <div className="col-auto"><h3>{player?.name}</h3></div>
+                    <div className="col-auto"><h3 style={active ? {color:"lime"}: {color:"darkred"}}>{player?.name}</h3></div>
                     <div className="col-auto"><h3>{player?.wonSets}</h3></div>
                 </div>
                 { targets?.sort((a:ITarget,b:ITarget) => a.id - b.id).map((targetObj:ITarget, index:number) => {

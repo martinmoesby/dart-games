@@ -31,8 +31,8 @@ const MickeyMouseLegend: React.FC = () => {
 
     return (
         <React.Fragment>
-            <div className="row">
-                <div className="text-center pt-2"><h3><Icons.Bullseye size="22" /></h3></div>
+            <div className="row mb-3">
+                <div className="text-center pt-2"><h3><Icons.Bullseye size="36" color="lime" /></h3></div>
             </div>
             {middleColum}
             <LegendItem text="D" />
