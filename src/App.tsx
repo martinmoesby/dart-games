@@ -1,6 +1,5 @@
 import React from 'react';
 import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom';
-import * as Icons from 'react-bootstrap-icons';
 import './App.css';
 import MickeyMouse from './MickeyMouse/components/Mickeymouse';
 import About from './About';
