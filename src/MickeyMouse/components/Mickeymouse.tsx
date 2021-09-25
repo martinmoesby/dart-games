@@ -44,10 +44,10 @@ const MickeyMouse: React.FC = () => {
                 {state.GameStatus === Status.FInished ?
 
                     <React.Fragment>
-                        <div className="col-12 text-center text-white my-5 py-5"> 
+                        <div className="col-12 text-center my-5 py-5"> 
                             <Icons.TrophyFill size="128" color="Gold" />
                             <h1 className="mt-4">Vinder: {state.winner!.name}</h1>
-                            <h2 className="mt-4">med {state.winner!.wonSets} runder ud af {state.TotalRounds} runder</h2>
+                            {/* <h2 className="mt-4">med {state.winner!.wonSets} runder ud af {state.TotalRounds} runder</h2> */}
                         </div>
                         <div className="text-center">
                             <button onClick={() => dispatch(newGame())} className="btn btn-success btn-lg m-4 p-4">NYT SPIL</button>
