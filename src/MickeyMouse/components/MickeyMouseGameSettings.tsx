@@ -30,7 +30,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
 
     return (
         <React.Fragment>
-            <div className="row my-2">
+            <div className="row my-2 d-flex justify-content-between">
                 <div className="col-5">
                     <div className="input-group">
                         <div className="input-group-prepend">
@@ -41,7 +41,8 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
                         <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="1" ></input>
                     </div>
                 </div>
-                <div className="col-5 offset-md-1">
+                {/* <div className="col-1" /> */}
+                <div className="col-5">
                     <div className="input-group">
                         <div className="input-group-prepend">
                             <span className="input-group-text" id="basic-addon">

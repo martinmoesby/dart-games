@@ -1,4 +1,6 @@
 import React, { useReducer } from 'react';
+import * as Icons from 'react-bootstrap-icons';
+
 import UserInput, { IUserInputProps } from './UserInput';
 import MickeyMouseGameSettings from './MickeyMouseGameSettings';
 import UserTargetList from './UserTargetList';
@@ -35,7 +37,6 @@ const MickeyMouse: React.FC = () => {
 
     return (
         <MickyMouseContext.Provider value={{ state, dispatch }} >
-            <div className="container-fluid">
                 {/* <div className="row mt-3 mb-3">
                     <h1 className="text-success text-center">Mickey Mouse Game</h1>
                 </div> */}
@@ -43,7 +44,11 @@ const MickeyMouse: React.FC = () => {
                 {state.GameStatus === Status.FInished ?
 
                     <React.Fragment>
-                        <div className="col-12 text-center h3" >Game won by {state.winner!.name} </div>
+                        <div className="col-12 text-center text-white my-5 py-5"> 
+                            <Icons.TrophyFill size="128" color="Gold" />
+                            <h1 className="mt-4">Vinder: {state.winner!.name}</h1>
+                            <h2 className="mt-4">med {state.winner!.wonSets} runder ud af {state.TotalRounds} runder</h2>
+                        </div>
                         <div className="text-center">
                             <button onClick={() => dispatch(newGame())} className="btn btn-success btn-lg m-4 p-4">NYT SPIL</button>
                         </div>
@@ -51,9 +56,9 @@ const MickeyMouse: React.FC = () => {
                     :
                     <React.Fragment>
                         {state.GameStatus === Status.InProgress ?
-                            <div className="col text-secondary h2 my-2">Runde: {state.CurrentRound} af {state.TotalRounds} </div>
+                            <div className="col text-secondary h2 my-3">Runde: {state.CurrentRound} af {state.TotalRounds} </div>
                             : null}
-                        <div className="row justify-content-start">
+                        <div className="row justify-content-between">
                             <div className="col-5">
                                 {state.player1 ? <UserTargetList playerid={1} active={state.ActivePlayer === 1} /> : <UserInput {...p1Props} />}
                             </div>
@@ -64,7 +69,6 @@ const MickeyMouse: React.FC = () => {
                         </div>
                     </React.Fragment>
                 }
-            </div>
         </MickyMouseContext.Provider>
     );
 }

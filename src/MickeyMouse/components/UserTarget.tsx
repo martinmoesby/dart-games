@@ -17,11 +17,11 @@ const UserTarget: React.FunctionComponent<IUserTargetProps> = (props) => {
     // });
 
     const icon = props.active ?
-        <Icons.Circle /> :
-        <Icons.XCircleFill />
+        <Icons.CircleFill color="#060" size="26" /> :
+        <Icons.CircleFill color="#0F0" size="26" />
 
     return (<React.Fragment>
-        <span className="btn btn-light btn-lg">
+        <span className="my-2 mx-2">
             {icon}
         </span>
     </React.Fragment>)
