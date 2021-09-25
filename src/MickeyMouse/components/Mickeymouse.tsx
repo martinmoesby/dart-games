@@ -3,11 +3,9 @@ import UserInput, { IUserInputProps } from './UserInput';
 import MickeyMouseGameSettings from './MickeyMouseGameSettings';
 import UserTargetList from './UserTargetList';
 import MickeyMouseLegend from './MickeyMouseLegend';
-import { mickeyMousGameReducer, newGame, switchPlayer } from '../state/reducer';
+import { mickeyMousGameReducer, newGame } from '../state/reducer';
 import { initialMickeyMouseGameState, Status } from '../state/state';
 import { MickyMouseContext } from '../state/context';
-import * as Icons from 'react-bootstrap-icons';
-
 export interface IMickeyMouseProps {
     noOfhits: number,
     noOfSets: number,
