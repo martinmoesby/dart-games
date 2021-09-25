@@ -1,5 +1,7 @@
 import * as React from 'react';
 import * as Icons from 'react-bootstrap-icons';
+import { MickyMouseContext } from '../state/context';
+import { switchPlayer } from '../state/reducer';
 
 interface ILegendProps {
     text: string | number
@@ -11,8 +13,8 @@ const LegendItem = (props: ILegendProps) => {
 
     return (
         <div className="row" style={{ marginTop: 11 }}>
-            <div className="py-2 text-center">
-                <h3 className="text-light text-center">{text}</h3>
+            <div className="py-2">
+                <h3 className="text-center">{text}</h3>
             </div>
         </div>
     );
@@ -21,6 +23,8 @@ const LegendItem = (props: ILegendProps) => {
 
 const MickeyMouseLegend: React.FC = () => {
 
+    const {state, dispatch} = React.useContext(MickyMouseContext)
+    
     const middleColum = [];
 
     for (let index = 0; index < 8; index++) {
@@ -31,13 +35,23 @@ const MickeyMouseLegend: React.FC = () => {
 
     return (
         <React.Fragment>
-            <div className="row mb-3">
-                <div className="text-center pt-2"><h3><Icons.Bullseye size="36" color="lime" /></h3></div>
+            <div className="col-1">
+                <div className="row mb-3">
+                    <div className="text-center pt-2"><h3><Icons.Bullseye size="36" color="lime" /></h3></div>
+                </div>
+                <div className="bg-dark text-white rounded">
+                {middleColum}
+                <LegendItem text="D" />
+                <LegendItem text="T" />
+                <LegendItem text="B" />
+                </div>
+                <button className="btn btn-success btn-lg mt-5" onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
+                    {state.ActivePlayer === 1 ?
+                    <Icons.ArrowRight size="48" color="white" /> :
+                    <Icons.ArrowLeft size="48" color="white" />
+                    }
+                </button>
             </div>
-            {middleColum}
-            <LegendItem text="D" />
-            <LegendItem text="T" />
-            <LegendItem text="B" />
         </React.Fragment>
 
     );

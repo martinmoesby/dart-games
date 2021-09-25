@@ -59,20 +59,10 @@ const MickeyMouse: React.FC = () => {
                             <div className="col-5">
                                 {state.player1 ? <UserTargetList playerid={1} active={state.ActivePlayer === 1} /> : <UserInput {...p1Props} />}
                             </div>
-                            <div className="col-1 bg-secondary rounded border">
-                                <MickeyMouseLegend />
-                            </div>
+                            <MickeyMouseLegend />
                             <div className="col-5">
                                 {state.player2 ? <UserTargetList playerid={2} active={state.ActivePlayer === 2} /> : <UserInput {...p2Props} />}
                             </div>
-                        </div>
-                        <div className="d-grid col-11 gap-2">
-                        <button className="btn btn-success btn-lg" onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
-                            {state.ActivePlayer === 2 ?
-                            <Icons.ArrowRight size="48" color="white" /> :
-                            <Icons.ArrowLeft size="48" color="white" />
-                            }
-                        </button>
                         </div>
                     </React.Fragment>
                 }

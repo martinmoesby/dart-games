@@ -12,18 +12,19 @@ interface IUserTargetsProps {
 
 const UserTargets: React.FC<IUserTargetsProps> = (props) => {
 
-    const { dispatch } = useContext(MickyMouseContext);
-    let { hitsPrTarget, target } = props;
+    const { dispatch, state } = useContext(MickyMouseContext);
+    let { hitsPrTarget, target, playerId } = props;
 
     if (!hitsPrTarget)
         hitsPrTarget = 3;
 
     const targetButtons: any[] = [];
-    const isAddHitButtonActive = !(props.target.count > 0);
-    const isremoveHitButtonActive = !(props.target.count <= hitsPrTarget );
+    const isAddHitButtonActive = !(target.count > 0) && state.ActivePlayer === playerId;
+
+    const isremoveHitButtonActive = !(target.count < hitsPrTarget ) && state.ActivePlayer === playerId;
     const hit:IHit = {
-        playerid:props.playerId,
-        targetid:props.target.id
+        playerid:playerId,
+        targetid:target.id
     }
 
     for (let index = hitsPrTarget; index > 0; index--) {
@@ -32,16 +33,17 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
 
     return (
         <React.Fragment>
-            <div className="row" style={{marginTop:4}}>
-                <div className="col-2 btn-group py-2 mr-1">
+            <div className="row d-flex justify-content-start" style={{marginTop:4}}>
+                <div className="col-auto btn-group py-2 mr-1">
                     <button type="button" className="btn btn-success" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
-                        <Icons.PlusCircle size="22" />
+                        <Icons.PlusCircle size="22" /> 
                     </button>
                     <button type="button" className="btn btn-danger" disabled={isremoveHitButtonActive} onClick={() => dispatch(removeHit(hit))}>
                         <Icons.DashCircle size="22" />
                     </button>
                 </div>
-                <div className="col-8 offset-md-2 btn-group py-2">
+
+                <div className="col-8 btn-group py-2">
                     {
                         targetButtons
                     }
