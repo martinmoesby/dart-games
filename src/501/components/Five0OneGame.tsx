@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Container, Row, Col, Button, FormControl, ButtonGroup, FormLabel } from 'react-bootstrap';
+import { Container, Row, Col, Button, FormControl, ButtonGroup } from 'react-bootstrap';
 import { Five0OneContext } from '../state/context';
 import { addPlayerScore, newRound } from '../state/reducer';
 import PlayerStatus from './Five0OnePlayerStatus';

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Alert, Button, Card, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
+import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
 import { Five0OneContext } from '../state/context';
 import { setGameSettings } from '../state/reducer';
 import Player, { IPlayerProps } from './Player';
