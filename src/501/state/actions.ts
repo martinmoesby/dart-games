@@ -18,7 +18,7 @@ export interface SetPlayer {
 
 export interface AddGameScore {
     type:ActionType.AddPlayerScore,
-    payload: { playerId:number, score:number | "+1" | "+2" |"+3" }
+    payload: { playerId:number, score:number | "*1" | "*2" |"*3" }
 }
 
 export interface SetGameRounds {
@@ -28,7 +28,7 @@ export interface SetGameRounds {
 
 export interface SetGameSettings {
     type:ActionType.SetGameSettings,
-    payload:{ score : 301|501|701, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number }
+    payload:{ score : 301|501|701|1001, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number }
 }
 
 export interface NewRound {

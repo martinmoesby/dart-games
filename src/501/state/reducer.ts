@@ -113,30 +113,25 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
 }
 
 
-const createScore = (s: number | "+1" | "+2" | "+3", current: number, totalScoresCount: number, set: number): IScore => {
-
-    console.log(s, current, totalScoresCount, set);
-
+const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScoresCount: number, set: number): IScore => {
     let sc: number = 0;
     let d: number = 3;
     switch (s) {
-        case "+1":
+        case "*1":
             d = 1;
             sc = current;
             break;
-        case "+2":
+        case "*2":
             d = 2;
             sc = current;
             break;
-        case "+3":
+        case "*3":
             sc = current;
             break;
         default:
             sc = s;
             break;
     }
-
-    console.log("Score :", sc, "Entered Score:", s);
 
     const score: IScore = {
         value: sc,
@@ -151,7 +146,7 @@ const createScore = (s: number | "+1" | "+2" | "+3", current: number, totalScore
 
 // Public helper functions
 
-export const addPlayerScore = (playerId: number, score: number | "+1" | "+2" | "+3"): AddGameScore => ({
+export const addPlayerScore = (playerId: number, score: number | "*1" | "*2" | "*3"): AddGameScore => ({
     type: ActionType.AddPlayerScore,
     payload: { playerId, score }
 })
@@ -161,7 +156,7 @@ export const setPlayer = (player: IPlayer): SetPlayer => ({
     payload: player
 });
 
-export const setGameSettings = (score: 301 | 501 | 701, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number): SetGameSettings => ({
+export const setGameSettings = (score: 301 | 501 | 701 | 1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number): SetGameSettings => ({
     type: ActionType.SetGameSettings,
     payload: { rounds, score, tiebreak, tiebreakAllROunds, roundsType }
 });

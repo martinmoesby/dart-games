@@ -11,9 +11,9 @@ interface IFive0OneGameSettingsProps {
 const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> = (props) => {
 
     const { state, dispatch } = React.useContext(Five0OneContext)
-    const [score, setScore] = React.useState<301 | 501 | 701>(501);
+    const [score, setScore] = React.useState<301 | 501 | 701| 1001>(501);
     const [roundType, setRoundType] = React.useState<number>(0);
-    const [tbAllRounds, setTBAllRounds] = React.useState<boolean>(false);
+    // const [tbAllRounds, setTBAllRounds] = React.useState<boolean>(false);
     const p1Props: IPlayerProps = {
         iconColor: "red",
         placeHolder: "Navn",
@@ -35,22 +35,20 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
         event.preventDefault();
         const rounds = refRounds.current ? +refRounds.current.value : state.totalSets;
         const tbValue = refTiebreak.current ? +refTiebreak.current.value : state.tiebrakValue;
-        dispatch(setGameSettings(score, rounds, tbValue, tbAllRounds, roundType));
+        dispatch(setGameSettings(score, rounds, tbValue, false, roundType));
 
     }
     const handleRoundType = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setRoundType(+event.currentTarget.value);
 
     }
-    const handleTiebreakAllRoundsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setTBAllRounds(event.currentTarget.checked);
-    }
+    // const handleTiebreakAllRoundsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //     setTBAllRounds(event.currentTarget.checked);
+    // }
 
     const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         event.preventDefault();
-        console.log(event.currentTarget.value);
-        const value = +event.target.value as 301 | 501 | 701;
-        console.log(value);
+        const value = +event.target.value as 301 | 501 | 701 | 1001;
         setScore(value);
     }
 
@@ -73,7 +71,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                             <InputGroup.Text >Runder&nbsp;</InputGroup.Text>
                             <Form.Select defaultValue={state.roundsTypeBestOf} onChange={handleRoundType}>
                                 <option value={0}>Bedst af</option>
-                                <option value={1}>Først til</option>
+                                <option value={1}>Alle</option>
                             </Form.Select>
                             <FormControl type="number" ref={refRounds} defaultValue={state.totalSets} placeholder="5-17" ></FormControl>
                         </InputGroup>
@@ -87,11 +85,13 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                                 <option value={301}>301</option>
                                 <option value={501}>501</option>
                                 <option value={701}>701</option>
+                                <option value={1001}>1001</option>
                             </Form.Select>
                         </InputGroup>
                     </Col>
                 </Row>
-                <Row>
+
+                {/* <Row>
                     <Col xs={6}>
                         <InputGroup>
                             <InputGroup.Text>Tiebreak</InputGroup.Text>
@@ -100,7 +100,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                             <InputGroup.Text>I alle runder</InputGroup.Text>
                         </InputGroup>
                     </Col>
-                </Row>
+                </Row> */}
 
                 <Row className="mt-4">
                     <Col className="px-4">
@@ -115,6 +115,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                             </p>
                         </Alert>
                     </Col>
+
                     <Col>
                         <Alert variant="danger" className={state.player2 ? "visible" : "invisible"}>
                             <Alert.Heading>Spiller 2</Alert.Heading>
@@ -128,6 +129,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                         </Alert>
 
                     </Col>
+
                 </Row>
 
                 {state.player1 && state.player2 ?

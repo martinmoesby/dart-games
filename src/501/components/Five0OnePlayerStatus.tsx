@@ -26,16 +26,16 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     return (
         <React.Fragment>
-            <div className={activePlayerId === player.id ? "position-relative border rounded bg-light" : "position-relative border rounded bg-dark"}>
+            <div className={activePlayerId === player.id ? "position-relative border rounded bg-white border-success" : "position-relative border rounded border-danger bg-dark"}>
 
                 {/* <Curtain bg="#f00" opacity={0.1} visible={activePlayerId === player.id} /> */}
 
-                <div className="row d-flex justify-items-between p-4">
+                <div className="row d-flex justify-items-between p-3">
 
                     <div className="col-2">
                         {player.id === props.activePlayerId ? <Icons.PersonPlusFill size={32} color="lime" /> : <Icons.PersonDashFill size={32} color="darkgreen" />}
                     </div>
-                    <div className={activePlayerId === player.id ? "col h2 text-dark" : "col h2 text-muted"}>{player.name} </div>
+                    <div className={activePlayerId === player.id ? "col text-success" : "col h2 text-muted"}><h1>{player.name}</h1></div>
                     <div className="col-2 text-right text-info h5">({player.handicap})</div>
                 </div>
 

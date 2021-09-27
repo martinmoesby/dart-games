@@ -6,12 +6,12 @@ export interface IFive0OneGameState {
     player2: IPlayer | null,
     totalSets : number,
     activeSet : number,
-    gameScore : 301|501|701,
+    gameScore : 301|501|701|1001,
     activePlayerId: number,
     status : Status,
     tiebrakValue: number,
     tiebreakAllRounds : boolean,
-    roundsTypeBestOf : number, // 0 = BestOf, 1 = UpTo
+    roundsTypeBestOf : number, // 0 = BestOf, 1 = AllROunds
     roundOver:boolean
 }
 

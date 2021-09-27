@@ -10,8 +10,8 @@ const ScoreListItem = (props:IscoreListItemProps) => {
     const { totalScore, currentScore} = props;
     return (
         <Row className="pt-2">
-            <Col className="h3 text-warning">{totalScore}</Col>
             <Col className="h3 text-warning">{currentScore}</Col>
+            <Col className="h3 text-warning">{totalScore}</Col>
         </Row>
     );
 }

@@ -28,7 +28,6 @@ const Player = (props: IPlayerProps) => {
 
         if (refValueName.current)
         {    
-            console.log(playerId, refValueName.current.value)
             const p:IPlayer = {
                 name: refValueName.current.value,
                 handicap: refValueHandicap.current ? +refValueHandicap.current.value : 0,
@@ -37,7 +36,6 @@ const Player = (props: IPlayerProps) => {
                 wonSets : 0,
                 currentScore : 0
             }
-            console.log("Setting player", p);
             dispatch(setPlayer(p));
         }
     }
