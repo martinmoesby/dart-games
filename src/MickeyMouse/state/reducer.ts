@@ -1,7 +1,8 @@
 import { IPlayer } from "../model/Player";
 import { IHit, ITarget } from "../model/Target";
 import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds, ResetGame, NewGame, SwitchPlayer } from "./actions";
-import { IMickeyMouseGameState, initialMickeyMouseGameState, Status} from "./state";
+import { IMickeyMouseGameState, initialMickeyMouseGameState } from "./state";
+import { Status } from '../../common/Status';
 
 export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: MickeyMouseGameActions): IMickeyMouseGameState {
 

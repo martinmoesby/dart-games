@@ -2,7 +2,7 @@ import * as React from 'react';
 import * as Icons from 'react-bootstrap-icons';
 import { MickyMouseContext } from '../state/context';
 import { switchPlayer } from '../state/reducer';
-import { Status } from '../state/state';
+import { Status } from '../../common/Status';
 
 interface ILegendProps {
     text: string | number

@@ -6,7 +6,8 @@ import MickeyMouseGameSettings from './MickeyMouseGameSettings';
 import UserTargetList from './UserTargetList';
 import MickeyMouseLegend from './MickeyMouseLegend';
 import { mickeyMousGameReducer, newGame } from '../state/reducer';
-import { initialMickeyMouseGameState, Status } from '../state/state';
+import { initialMickeyMouseGameState } from '../state/state';
+import { Status } from '../../common/Status';
 import { MickyMouseContext } from '../state/context';
 export interface IMickeyMouseProps {
     noOfhits: number,

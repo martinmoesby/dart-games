@@ -1,7 +1,9 @@
 import React from 'react';
+import * as Icons from 'react-bootstrap-icons';
 import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom';
 import './App.css';
 import MickeyMouse from './MickeyMouse/components/Mickeymouse';
+import Five0One from './501/components/Five0One';
 import About from './About';
 
 const App: React.FC = () => {
@@ -9,7 +11,7 @@ const App: React.FC = () => {
 
     <Router>
 
-      {/* <header>
+      <header>
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <h1><Link to="/" className="navbar-brand px-3"><Icons.Bullseye size="24" color="yellow" className="m-3"/>Dart games</Link></h1>
 
@@ -25,7 +27,7 @@ const App: React.FC = () => {
               <li className="nav-item">
                 <Link className="nav-link" to="/about">Om...</Link>
               </li>
-              <li className="nav-item dropdown">
+              {/* <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                   Dropdown
                 </a>
@@ -38,12 +40,12 @@ const App: React.FC = () => {
               </li>
               <li className="nav-item">
                 <a className="nav-link disabled" href="#">Disabled</a>
-              </li> 
+              </li>  */}
             </ul>
           </div>
         </nav>
       </header>
-     */}
+    
       <div className="container">
 
         <Switch>
@@ -61,9 +63,7 @@ const App: React.FC = () => {
           </Route>
           
           <Route path="/game501">
-            <div>
-              <h1>This is the 501 game</h1>
-            </div>
+            <Five0One />
           </Route>
 
           <Route path="/about">

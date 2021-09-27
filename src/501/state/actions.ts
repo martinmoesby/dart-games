@@ -1,0 +1,44 @@
+import { IPlayer } from "../model/Player";
+
+export enum ActionType {
+    SetPlayer,
+    StartGame,
+    SetGameRounds,
+    SetGameSettings,
+    SwitchPlayer,
+    AddPlayerScore,
+    NewRound,
+    NewGame
+}
+
+export interface SetPlayer {
+    type:ActionType.SetPlayer,
+    payload: IPlayer
+}
+
+export interface AddGameScore {
+    type:ActionType.AddPlayerScore,
+    payload: { playerId:number, score:number | "+1" | "+2" |"+3" }
+}
+
+export interface SetGameRounds {
+    type:ActionType.SetGameRounds,
+    payload: number
+}
+
+export interface SetGameSettings {
+    type:ActionType.SetGameSettings,
+    payload:{ score : 301|501|701, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number }
+}
+
+export interface NewRound {
+    type:ActionType.NewRound,
+    payload:IPlayer
+}
+
+export interface StartGame {
+    type:ActionType.StartGame
+}
+
+
+export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame;

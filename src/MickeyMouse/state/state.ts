@@ -1,4 +1,5 @@
 import { IPlayer } from "../model/Player";
+import { Status } from '../../common/Status';
 
 export interface IMickeyMouseGameState {
     player1 : IPlayer | null,
@@ -9,12 +10,6 @@ export interface IMickeyMouseGameState {
     CurrentRound: number
     LastRoundWinner: IPlayer | null;
     ActivePlayer:number
-}
-
-export enum Status {
-    NotStarted = "Not Started",
-    InProgress = "In progress",
-    FInished = "Finished"
 }
 
 export const initialMickeyMouseGameState: IMickeyMouseGameState = {
