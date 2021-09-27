@@ -1,7 +1,7 @@
 import { Status } from "../../common/Status";
 import { IPlayer } from "../model/Player";
 import { IScore } from "../model/Score";
-import { ActionType, AddGameScore, Five0OneGameActions, NewRound, SetGameSettings, SetPlayer, StartGame } from "./actions";
+import { ActionType, AddGameScore, Five0OneGameActions, NewRound, SetGameSettings, SetPlayer, StartGame, SwitchPlayers } from "./actions";
 import { IFive0OneGameState } from "./state";
 
 export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneGameActions): IFive0OneGameState {
@@ -30,6 +30,8 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
             const p2Hcp = state.player2!.handicap;
             const s = {
                 ...state,
+                roundStartPlayerId:action.payload.startPlayerId,
+                activePlayerId:action.payload.startPlayerId,
                 totalSets: action.payload.rounds,
                 gameScore: action.payload.score,
                 tiebrakValue: action.payload.tiebreak,
@@ -82,19 +84,40 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
                 };
             };
             newAddScoreState.activePlayerId = action.payload.playerId === 1 ? 2 : 1;
-            
+
             if (newPlayerCurrentScore === 0)
-            newAddScoreState.roundOver = true;
+                newAddScoreState.roundOver = true;
+
+            if (newAddScoreState.roundsTypeBestOf === 0)
+            {
+                if (newAddScoreState.player1!.wonSets > newAddScoreState.totalSets / 2) {
+                    newAddScoreState.status = Status.FInished;
+                    newAddScoreState.winner = 1
+                } else if (newAddScoreState.player2!.wonSets > newAddScoreState.totalSets / 2) {
+                    newAddScoreState.status = Status.FInished;
+                    newAddScoreState.winner = 2
+                };
+            } else if (newAddScoreState.roundsTypeBestOf === 0) {
+                if (newAddScoreState.player1!.wonSets + newAddScoreState.player2!.wonSets >= newAddScoreState.totalSets)
+                {
+                    newAddScoreState.status = Status.FInished;
+                    newAddScoreState.winner = newAddScoreState.player1!.wonSets > newAddScoreState.player2!.wonSets ? 1 : 2
+                }
+            }
 
             return newAddScoreState;
 
         case ActionType.NewRound:
             const p1Hcp_ = state.player1!.handicap;
             const p2Hcp_ = state.player2!.handicap;
+
+            const roundStartPlayerId = state.roundStartPlayerId === 1 ? 2 : 1;
+
             const newRoundState = {...state
                 ,roundOver:false
                 ,activeSet: state.activeSet+1
-                ,activePlayerId: state.activePlayerId === 1 ? 2 : 1
+                ,roundStartPlayerId: roundStartPlayerId
+                ,activePlayerId: roundStartPlayerId
             };
 
             newRoundState.player1 = {...state.player1!
@@ -107,11 +130,22 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
 
             return newRoundState;
 
+        case ActionType.SwitchPlayer:
+            // const swithPlayerState = {...state};
+            // const tempPlayer = {...swithPlayerState.player2!};
+            // swithPlayerState.player2 = {...swithPlayerState.player1!};
+            // swithPlayerState.player1 =  tempPlayer;
+
+            // return swithPlayerState;
+            return state;
         default:
             return state;
     }
 }
 
+// const checkForWinner = () => {
+
+// }
 
 const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScoresCount: number, set: number): IScore => {
     let sc: number = 0;
@@ -156,9 +190,9 @@ export const setPlayer = (player: IPlayer): SetPlayer => ({
     payload: player
 });
 
-export const setGameSettings = (score: 301 | 501 | 701 | 1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number): SetGameSettings => ({
+export const setGameSettings = (score: 301 | 501 | 701 | 1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number, startPlayerId:number): SetGameSettings => ({
     type: ActionType.SetGameSettings,
-    payload: { rounds, score, tiebreak, tiebreakAllROunds, roundsType }
+    payload: { rounds, score, tiebreak, tiebreakAllROunds, roundsType, startPlayerId }
 });
 
 export const startGame = (): StartGame => ({
@@ -168,4 +202,8 @@ export const startGame = (): StartGame => ({
 export const newRound = (player:IPlayer) : NewRound => ({
     type:ActionType.NewRound,
     payload:player
+});
+
+export const switchPlayers = () : SwitchPlayers => ({
+    type:ActionType.SwitchPlayer
 });

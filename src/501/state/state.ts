@@ -12,7 +12,9 @@ export interface IFive0OneGameState {
     tiebrakValue: number,
     tiebreakAllRounds : boolean,
     roundsTypeBestOf : number, // 0 = BestOf, 1 = AllROunds
-    roundOver:boolean
+    roundOver:boolean,
+    roundStartPlayerId:number
+    winner:number|null
 }
 
 export const initialFive0OneGameState: IFive0OneGameState = {
@@ -26,5 +28,7 @@ export const initialFive0OneGameState: IFive0OneGameState = {
     tiebrakValue:171,
     tiebreakAllRounds:false,
     roundsTypeBestOf:0,
-    roundOver:false
+    roundOver:false,
+    roundStartPlayerId:1,
+    winner:null
 }

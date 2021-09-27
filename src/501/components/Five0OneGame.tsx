@@ -1,8 +1,10 @@
 import React, { useRef } from 'react';
 import { Container, Row, Col, Button, FormControl, Overlay } from 'react-bootstrap';
+import { Status } from '../../common/Status';
 import { Five0OneContext } from '../state/context';
 import { addPlayerScore, newRound } from '../state/reducer';
 import PlayerStatus from './Five0OnePlayerStatus';
+import ScoreList from './ScoreList';
 
 
 const Five0OneGame = () => {
@@ -76,11 +78,14 @@ const Five0OneGame = () => {
         <React.Fragment>
             <Container fluid={true}>
                 <Row>
-                    <Col xs={2}>
-                        [SCORES]
+                    <Col xs={1} >
+                        <ScoreList playerId={1} setId={state.activeSet}/>
                     </Col>
 
-                    <Col xs={9}>
+                    <Col xs={10}>
+                        {state.status === Status.FInished ?
+                            null
+                        :
                         <Row>
                             <Col xs={6} >
                                 <PlayerStatus player={player1!} activePlayerId={activePlayerId} currentSet={state.activeSet} />
@@ -89,8 +94,9 @@ const Five0OneGame = () => {
                                 <PlayerStatus player={player2!} activePlayerId={activePlayerId} currentSet={state.activeSet} />
                             </Col>
                         </Row>
+                        }
 
-                        {state.roundOver ?
+                        {state.roundOver && state.status !== Status.FInished ?
                             <Row>
                                 <Col xs={12} className="text-center">
                                     <Button variant="success" className="p-3 mt-3" onClick={handleNewRound} autoFocus><h1>Næste runde</h1></Button>
@@ -100,7 +106,7 @@ const Five0OneGame = () => {
                             <Row>
                                 <Col xs={12} className="pt-3">
 
-                                    <FormControl ref={scoreValue} type="text" className="text-center" style={{ fontSize: "3rem" }} onKeyPress={handleKeyPress} placeholder="Score ?" autoFocus />
+                                    <FormControl ref={scoreValue} type="text" className="text-center" style={{ fontSize: "3rem" }} onKeyPress={handleKeyPress} placeholder={activePlayerId === 1 ? player1!.name  + "'s score ?" : player2!.name + "'s score ?"} autoFocus />
                                     <Overlay target={scoreValue.current} show={alert.showAlert} placement="right">
                                         {({ placement, arrowProps, show: _show, popper, ...props }) => (
                                             <div
@@ -117,17 +123,12 @@ const Five0OneGame = () => {
                                             </div>
                                         )}
                                     </Overlay>
-                                    {/* <div className="text-center pb-4">
-                                    <ButtonGroup className="mt-2">
-                                        <Button variant="success" className="px-4 py-2" onClick={() => dispatch(addPlayerScore(activePlayerId, "*1"))}><h3>Lukket med 1 dart</h3></Button>
-                                        <Button variant="warning" className="px-4 py-2" onClick={() => dispatch(addPlayerScore(activePlayerId, "*2"))}><h3>Lukket med 2 darts</h3></Button>
-                                        <Button variant="danger" className="px-4 py-2" onClick={() => dispatch(addPlayerScore(activePlayerId, "*3"))}><h3>Lukket med 3 dart</h3></Button>
-                                    </ButtonGroup>
-                                    </div> */}
-
                                 </Col>
                             </Row>
                         }
+                    </Col>
+                    <Col xs={1}>
+                        <ScoreList playerId={2} setId={state.activeSet}/>
                     </Col>
                 </Row>
             </Container>

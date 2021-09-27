@@ -13,6 +13,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
     const { state, dispatch } = React.useContext(Five0OneContext)
     const [score, setScore] = React.useState<301 | 501 | 701| 1001>(501);
     const [roundType, setRoundType] = React.useState<number>(0);
+    const [randomPlayerId, setRandOmplayerId] = React.useState<number|null>(null);
     // const [tbAllRounds, setTBAllRounds] = React.useState<boolean>(false);
     const p1Props: IPlayerProps = {
         iconColor: "red",
@@ -35,9 +36,10 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
         event.preventDefault();
         const rounds = refRounds.current ? +refRounds.current.value : state.totalSets;
         const tbValue = refTiebreak.current ? +refTiebreak.current.value : state.tiebrakValue;
-        dispatch(setGameSettings(score, rounds, tbValue, false, roundType));
+        dispatch(setGameSettings(score, rounds, tbValue, false, roundType, randomPlayerId ? randomPlayerId : 1));
 
     }
+
     const handleRoundType = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setRoundType(+event.currentTarget.value);
 
@@ -52,6 +54,21 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
         setScore(value);
     }
 
+
+    const handleRandomStarterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+        
+
+        for (let index = 0; index < 1000; index++) {
+            let playerId: number = 1;
+                setTimeout(() => {
+                const rd = Math.floor(Math.random() * 100);
+                playerId = rd % 2 === 0 ? 1 : 2;
+                setRandOmplayerId(playerId);
+            },0)
+        }
+
+    }
 
     return (
         <React.Fragment>
@@ -103,7 +120,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                 </Row> */}
 
                 <Row className="mt-4">
-                    <Col className="px-4">
+                    <Col xs={6} className="px-4">
                         <Alert variant="success" className={state.player1 ? "visible" : "invisible"}>
                             <Alert.Heading>Spiller 1</Alert.Heading>
                             <h1>
@@ -116,7 +133,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                         </Alert>
                     </Col>
 
-                    <Col>
+                    <Col xs={6}>
                         <Alert variant="danger" className={state.player2 ? "visible" : "invisible"}>
                             <Alert.Heading>Spiller 2</Alert.Heading>
                             <h1>
@@ -129,17 +146,30 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                         </Alert>
 
                     </Col>
-
                 </Row>
 
                 {state.player1 && state.player2 ?
 
                     <Row className="text-center mt-3">
-                        <Col>
-                            <Button onClick={handleSubmit} className="p-5" variant="success"><h1>START SPIL</h1></Button>
+                        <hr />
+                        <Col className="d-flex justify-content-between">
+                            <Button onClick={handleRandomStarterClick} variant="warning" className="p-4"><h1>Vilkårlig starter?</h1></Button>
+                            <Col xs={2} className={randomPlayerId ? "visible text-center" : "invisible"}>
+                                <Alert variant="info">
+                                    <Alert.Heading>Spiller {randomPlayerId}</Alert.Heading>
+                                    <h1>
+                                        {randomPlayerId === 2 ? state.player2?.name :  state.player1?.name}
+                                    </h1>
+                                </Alert>
+                            </Col>
+                            <Button onClick={handleSubmit} className="px-5" variant="success"><h1>START SPIL</h1></Button>
                         </Col>
-                    </Row> :
-                    null}
+                    </Row> 
+                    : null
+                }
+                <Row className="text-center">
+
+                </Row>
             </Form>
         </React.Fragment>
     )

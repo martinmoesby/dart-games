@@ -8,7 +8,7 @@ export enum ActionType {
     SwitchPlayer,
     AddPlayerScore,
     NewRound,
-    NewGame
+    NewGame,
 }
 
 export interface SetPlayer {
@@ -28,7 +28,7 @@ export interface SetGameRounds {
 
 export interface SetGameSettings {
     type:ActionType.SetGameSettings,
-    payload:{ score : 301|501|701|1001, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number }
+    payload:{ score : 301|501|701|1001, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number, startPlayerId:number }
 }
 
 export interface NewRound {
@@ -40,5 +40,8 @@ export interface StartGame {
     type:ActionType.StartGame
 }
 
+export interface SwitchPlayers {
+    type: ActionType.SwitchPlayer
+}
 
-export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame;
+export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame | SwitchPlayers;
