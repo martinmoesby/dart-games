@@ -14,15 +14,16 @@ interface IFive0OneGameStatsProps {
 
 const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (props) => {
 
-     const { player, selectedSet } = props;
+     const { player } = props;
     const {name, wonSets } = player;
 
  
     const stats = new GameStats(props.player);
 
-    const StatColumn = (props:{label:string, value:string}) => {
-        const {label, value}= props;
+    const StatColumn = (props:{label:string, value:string, enhance?:boolean|null}) => {
 
+
+        const {label, value, enhance } = props;
         return(             
             <div className="col-4">
                 <div className="row py-1">
@@ -30,7 +31,11 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
                         <h5>{label}</h5>
                     </div>
                     <div className="col-4 text-white bg-dark rounded h5 text-center py-1">
-                        {value}
+                        {enhance ?
+                            <span className="text-warning">{value}</span>
+                        : 
+                            <span>{value}</span>
+                        }
                     </div>
                 </div>
             </div>);
@@ -38,17 +43,17 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
 
     const OtherStats = () => {
         return (<React.Fragment>
-            <StatColumn label="Gns. score" value={avgScoreprDart.toString()} />
-            <StatColumn label="Score" value={setScore.toString()} />
+            <StatColumn label="Avg pr Dart" value={avgScoreprDart.toString()} />
+            <StatColumn label="Avg" value={(+avgScoreprDart*3).toFixed(2)} />
             <StatColumn label="Darts" value={setDarts.toString()} />
         </React.Fragment>);
     }
 
     const TonPlusTon180s = () => {
         return (<React.Fragment>
-            <StatColumn label="Ton" value={stats.getTon(selectedSet).toString()} />
-            <StatColumn label="+Ton" value={stats.getPlusTon(selectedSet).toString()} />
-            <StatColumn label="180's" value={stats.get180s(selectedSet).toString()} />
+            <StatColumn label="Ton" value={stats.getTon().toString()} />
+            <StatColumn label="+Ton" value={stats.getPlusTon().toString()} />
+            <StatColumn label="180's" value={stats.get180s().toString()} enhance />
         </React.Fragment>
         );
     }
@@ -57,16 +62,16 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
     const setClosingBadges = [];
     const setScoreGroups = [];
 
-    const setScore:number = stats.getScore(selectedSet);
-    const setDarts:number = stats.getDarts(selectedSet);
+    const setScore:number = stats.getScore();
+    const setDarts:number = stats.getDarts();
     const avgScoreprDart:string = (setScore / setDarts).toFixed(2);
 
-    for (const iterator of stats.getAllDarts()) {
-        setDartBadges.push(<span className="badge bg-success p-3 mx-1" style={{width:60}}>{iterator.darts}</span>)
+    for (const iterator of stats.getCheckoutDarts()) {
+        setDartBadges.push(<span className="badge pill text-center bg-dark text-white py-2 mx-1" style={{width:65}}>{iterator}</span>)
     }
 
     for (const iterator of stats.getClosings()) {
-        setClosingBadges.push(<span className="badge bg-primary p-3 mx-1" style={{width:60}}>{iterator.value}</span>);
+        setClosingBadges.push(<span className="badge pill text-center bg-dark text-white py-2 mx-1" style={{width:65}}>{iterator.value}</span>);
     }
 
     for(const iterator of stats.getScoreGroups()) {
@@ -93,22 +98,20 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
                     </div>
               </div>
 
-              <div className="col-10">
+              <div className="col-10 border rounded border-info">
 
-                <div className="row text-start pb-3 mb-1 border rounded border-info">
-                    <h3>Total</h3>
+                <div className="row text-start pb-3 mb-1 pt-2">
                     <div className="row mb-2">
-                        <div className="col-3 text-start h5">Darts</div>
-                        <div className="col-6 text-start">{setDartBadges}</div>
+                        <div className="col-2 text-end h4">Darts</div>
+                        <div className="col-10 text-start h4">{setDartBadges}</div>
                     </div>
                     <div className="row">
-                        <div className="col-3 text-start h5">Lukninger</div>
-                        <div className="col-6 text-start">{setClosingBadges}</div>
+                        <div className="col-2 text-end h4">Check Out</div>
+                        <div className="col-10 text-start h4">{setClosingBadges}</div>
                     </div>
                 </div>
 
-                <div className="row border rounded border-info">
-                    <h6>Runde {selectedSet}:</h6>
+                <div className="row">
                     <div className="row">
                         <TonPlusTon180s />
                     </div>
@@ -123,7 +126,7 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
           </div>
 
           <div className="row mt-1 border rounded border-info pt-2">
-              <div className="col-2 h6 text-start">Fordelinger</div>
+              <div className="col-2 h6 text-start">Scoring groups</div>
               <div className="col-10 text-start">{setScoreGroups}</div>
           </div>
 

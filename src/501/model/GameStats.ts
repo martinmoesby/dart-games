@@ -2,7 +2,7 @@ import { IPlayer } from "./Player";
 import { IScore } from "./Score";
 
 export class GameStats {
-    private setScores: IScore[] = [];
+
     private allScores: IScore[];
 
     private getScoreGroup = (queryLable: ScoreLable): ScoreGroup => {
@@ -11,47 +11,49 @@ export class GameStats {
 
         switch (queryLable) {
             case "0-19":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value < 20;
                 }).length;
                 break;
             case "20-39":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 20 && flt.value < 40;
                 }).length;
                 break;
             case "40-59":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 40 && flt.value < 60;
                 }).length;
                 break;
             case "60-79":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 60 && flt.value < 80;
                 }).length;
                 break;
             case "80-99":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 80 && flt.value < 100;
                 }).length;
                 break;
             case "100-119":
-                s = this.setScores.filter(flt => {
-                    return flt.value >= 100 && flt.value < 120;
-                }).length;
+                const s1 = this.allScores.filter(flt => {
+                    return flt.value > 99 && flt.value < 120;
+                });
+                console.log("100-119", s1);
+                s = s1.length;
                 break;
             case "120-139":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 120 && flt.value < 140;
                 }).length;
                 break;
             case "140-159":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 140 && flt.value < 160;
                 }).length;
                 break;
             case "160-180":
-                s = this.setScores.filter(flt => {
+                s = this.allScores.filter(flt => {
                     return flt.value >= 160;
                 }).length;
                 break;
@@ -59,7 +61,9 @@ export class GameStats {
                 break;
         }
 
-        return { ScoresCount: s, Lable: queryLable };
+        const result = { ScoresCount: s, Lable: queryLable }
+
+        return result;
 
     }
 
@@ -85,50 +89,52 @@ export class GameStats {
         return result;
     }
 
-    getScore = (set:number) => {
-        this.setScores = this.allScores.filter(flt => {
-            return flt.setId === set
-        });
-        return this.setScores.reduce((sum, current) => { return sum + current.value }, 0);
+    getScore = () => {
+        return this.allScores.reduce((sum, current) => { return sum + current.value }, 0);
     }
 
-    getDarts = (set:number): number => {
-        this.setScores = this.allScores.filter(flt => {
-            return flt.setId === set
+
+    getCheckoutDarts = () :number[]  => {
+        const closingSets:IScore[] = this.allScores.filter(flt => {
+            return flt.isClosing
         });
-        return this.setScores.reduce((sum, current) => { return sum + current.darts }, 0);
+        const distinctSets = [...new Set(closingSets.map(x=> x.setId))];
+        let wonSets:number[] = [];
+        for (const iterator of distinctSets) {
+            const s = this.allScores.filter(flt =>  { return flt.setId === iterator}).reduce((sum,current) => {return sum + current.darts},0);
+            wonSets.push(s);
+        }
+        return wonSets;
+    }
+
+    getDarts = (): number => {
+
+        return this.allScores.reduce((sum, current) => { return sum + current.darts }, 0);
     }
 
     getClosings = (): IScore[] => {
         return this.allScores
-            .filter(flt => { return flt.isCLosing })
+            .filter(flt => { return flt.isClosing })
             ;
     }
 
-    getTon = (set:number): number => {
-        this.setScores = this.allScores.filter(flt => {
-            return flt.setId === set
-        });
+    getTon = (): number => {
 
-        return this.setScores.filter(flt => {
-            return flt.value >= 100
+        return this.allScores.filter(flt => {
+            return flt.value === 100
         }).length;
     }
 
-    getPlusTon = (set:number): number => {
-        this.setScores = this.allScores.filter(flt => {
-            return flt.setId === set
-        });
-        return this.setScores.filter(flt => {
-            return flt.value > 100
+    getPlusTon = (): number => {
+
+        return this.allScores.filter(flt => {
+            return flt.value > 100 && flt.value < 180
         }).length;
     }
 
-    get180s = (set:number): number => {
-        this.setScores = this.allScores.filter(flt => {
-            return flt.setId === set
-        });
-        return this.setScores.filter(flt => {
+    get180s = (): number => {
+
+        return this.allScores.filter(flt => {
             return flt.value === 180
         }).length;
     }

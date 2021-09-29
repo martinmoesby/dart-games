@@ -168,6 +168,7 @@ const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScore
             break;
         default:
             sc = s;
+            c = current - sc === 0
             break;
     }
 
@@ -177,7 +178,7 @@ const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScore
         newTotalScore: current - sc,
         turnNumber: totalScoresCount + 1,
         setId: set,
-        isCLosing:c
+        isClosing:c
     }
 
     return score;

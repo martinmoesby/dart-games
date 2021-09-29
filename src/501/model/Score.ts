@@ -4,5 +4,5 @@ export interface IScore{
     setId:number,
     turnNumber:number,
     newTotalScore: number,
-    isCLosing:boolean
+    isClosing:boolean
 }

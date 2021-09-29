@@ -57,7 +57,7 @@ const Five0OneGame = () => {
 
 
                             } else {
-                                setAlert({ showAlert: true, message: "Please enter a number or *1,*2,*3 for closing in 1,2 or 3 darts" });
+                                setAlert({ showAlert: true, message: "Please enter a number or *1,*2,*3 for checkout in 1, 2 or 3 darts" });
                                 return;
                             }
                         }
