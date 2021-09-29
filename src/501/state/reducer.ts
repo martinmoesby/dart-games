@@ -97,7 +97,7 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
                     newAddScoreState.status = Status.FInished;
                     newAddScoreState.winner = 2
                 };
-            } else if (newAddScoreState.roundsTypeBestOf === 0) {
+            } else if (newAddScoreState.roundsTypeBestOf === 1) {
                 if (newAddScoreState.player1!.wonSets + newAddScoreState.player2!.wonSets >= newAddScoreState.totalSets)
                 {
                     newAddScoreState.status = Status.FInished;
@@ -150,17 +150,21 @@ export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneG
 const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScoresCount: number, set: number): IScore => {
     let sc: number = 0;
     let d: number = 3;
+    let c:boolean = false;
     switch (s) {
         case "*1":
             d = 1;
             sc = current;
+            c=true;
             break;
         case "*2":
             d = 2;
             sc = current;
+            c=true;
             break;
         case "*3":
             sc = current;
+            c=true;
             break;
         default:
             sc = s;
@@ -172,7 +176,8 @@ const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScore
         darts: d,
         newTotalScore: current - sc,
         turnNumber: totalScoresCount + 1,
-        setId: set
+        setId: set,
+        isCLosing:c
     }
 
     return score;
@@ -190,7 +195,7 @@ export const setPlayer = (player: IPlayer): SetPlayer => ({
     payload: player
 });
 
-export const setGameSettings = (score: 301 | 501 | 701 | 1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number, startPlayerId:number): SetGameSettings => ({
+export const setGameSettings = (score: 170|301|501|701|1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number, startPlayerId:number): SetGameSettings => ({
     type: ActionType.SetGameSettings,
     payload: { rounds, score, tiebreak, tiebreakAllROunds, roundsType, startPlayerId }
 });

@@ -28,7 +28,7 @@ export interface SetGameRounds {
 
 export interface SetGameSettings {
     type:ActionType.SetGameSettings,
-    payload:{ score : 301|501|701|1001, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number, startPlayerId:number }
+    payload:{ score : 170|301|501|701|1001, rounds:number, tiebreak:number, tiebreakAllROunds:boolean, roundsType:number, startPlayerId:number }
 }
 
 export interface NewRound {

@@ -6,7 +6,7 @@ export interface IFive0OneGameState {
     player2: IPlayer | null,
     totalSets : number,
     activeSet : number,
-    gameScore : 301|501|701|1001,
+    gameScore : 170|301|501|701|1001,
     activePlayerId: number,
     status : Status,
     tiebrakValue: number,

@@ -3,5 +3,6 @@ export interface IScore{
     darts:number,
     setId:number,
     turnNumber:number,
-    newTotalScore: number
+    newTotalScore: number,
+    isCLosing:boolean
 }

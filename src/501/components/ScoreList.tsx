@@ -23,7 +23,7 @@ const ScoreItem = (score:IScore) => {
 
 }
 
-const ScoreList = (props:IScoreListProps) => {
+const ScoreList:React.FC<IScoreListProps> = (props:IScoreListProps) => {
 
     const { state } = React.useContext(Five0OneContext);
 

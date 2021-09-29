@@ -11,7 +11,7 @@ interface IFive0OneGameSettingsProps {
 const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> = (props) => {
 
     const { state, dispatch } = React.useContext(Five0OneContext)
-    const [score, setScore] = React.useState<301 | 501 | 701| 1001>(501);
+    const [score, setScore] = React.useState<170|301 | 501 | 701| 1001>(501);
     const [roundType, setRoundType] = React.useState<number>(0);
     const [randomPlayerId, setRandOmplayerId] = React.useState<number|null>(null);
     // const [tbAllRounds, setTBAllRounds] = React.useState<boolean>(false);
@@ -50,7 +50,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
 
     const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         event.preventDefault();
-        const value = +event.target.value as 301 | 501 | 701 | 1001;
+        const value = +event.target.value as 170|301|501|701|1001;
         setScore(value);
     }
 
@@ -99,6 +99,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                         <InputGroup>
                             <InputGroup.Text>Start score</InputGroup.Text>
                             <Form.Select defaultValue={state.gameScore} onChange={handleScoreOnchange}>
+                                <option value={170}>170</option>
                                 <option value={301}>301</option>
                                 <option value={501}>501</option>
                                 <option value={701}>701</option>
