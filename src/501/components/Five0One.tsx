@@ -55,7 +55,6 @@ const Five0One = (_: IFive0OneProps) => {
                         :
                         <div className="text-center">
                             <Five0OneGameStats player={state.player1!} selectedSet = {selectedSet} isWinner={state.winner === 1} />
-                            <hr />
                             <Five0OneGameStats player={state.player2!} selectedSet= {selectedSet} isWinner={state.winner === 2}/>
                             {/* <div className="row text-start">
                                 <div className="col-2 h6 pt-2">Vis runde</div>
