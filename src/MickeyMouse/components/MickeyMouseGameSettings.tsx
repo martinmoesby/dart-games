@@ -1,6 +1,8 @@
 import * as React from 'react';
+import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
 import { MickyMouseContext } from '../state/context';
-import { setRounds } from '../state/reducer';
+import { setGameSettings, startGame } from '../state/reducer';
+import UserInput, { IUserInputProps } from './UserInput';
 
 export interface IMickeyMouseGameSettingsProps {
     // onSetsChange: (value: string) => void,
@@ -10,49 +12,105 @@ export interface IMickeyMouseGameSettingsProps {
 const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsProps> = (props) => {
 
 
-    const { dispatch } = React.useContext(MickyMouseContext);
+    const { dispatch, state } = React.useContext(MickyMouseContext);
 
     const setsInputRef = React.useRef<HTMLInputElement>(null);
     const hitsInputRef = React.useRef<HTMLInputElement>(null);
 
-    const setChangedHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-        // const value = event.target.value;
-        event.preventDefault();
-        dispatch(setRounds(+setsInputRef.current!.value));
+    const handleSubmit = (event:React.FormEvent) => {
+        event.preventDefault()
+        if (setsInputRef.current)
+            dispatch(setGameSettings(+setsInputRef.current.value))
     }
 
-    const hitChangedHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-        event.preventDefault()
+    const handleStartGameClick = (event:React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault();
+        dispatch(startGame());
     }
     
-    
+    const p1Props: IUserInputProps = {
+        color: "green",
+        placeholdertext: "Angiv Grøn spiller/hold",
+        iconSize: 24,
+        playerId: 1,
+    }
+
+    const p2Props: IUserInputProps = {
+        playerId: 2,
+        color: "red",
+        placeholdertext: "Angiv Rød spiller/hold",
+        iconSize: 24,
+    }
+
     
 
     return (
         <React.Fragment>
-            <div className="row my-2 d-flex justify-content-between">
-                <div className="col-5">
-                    <div className="input-group">
-                        <div className="input-group-prepend">
-                            <span className="input-group-text" id="basic-addon">
-                                Runder (1-11)?
-                            </span>
-                        </div>
-                        <input min="1" ref={setsInputRef} onChange={setChangedHandler}  max="11" type="number" className="form-control" id="gamesets" placeholder="1" ></input>
-                    </div>
-                </div>
-                {/* <div className="col-1" /> */}
-                <div className="col-5">
-                    <div className="input-group">
-                        <div className="input-group-prepend">
-                            <span className="input-group-text" id="basic-addon">
-                                Darts krævet (3-7):
-                            </span>
-                        </div>
-                        <input ref={hitsInputRef} onChange={hitChangedHandler} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3"></input>
-                    </div>
-                </div>
-            </div>
+            <Row className="mb-2">
+                <Col xs={6} >
+                    <UserInput {...p1Props} />
+                </Col>
+                <Col xs={6}>
+                    <UserInput {...p2Props} />
+                </Col>
+            </Row>
+            <Form onSubmit={handleSubmit}>
+                <Row className="mb-2">
+                    <Col xs={6}>
+                        <InputGroup>
+                            <InputGroup.Text>Runder (1-11)?</InputGroup.Text>
+                            <FormControl min="1" max="11" type="number" ref={setsInputRef} id="gamesets" placeholder="1" />
+                        </InputGroup>
+
+                    </Col>
+                    <Col xs={6}>
+                        <InputGroup>
+                            <InputGroup.Text>Darts krævet (3-7):</InputGroup.Text>
+                            <FormControl ref={hitsInputRef} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3" />
+                        </InputGroup>
+                    </Col>
+
+                </Row>
+            
+            </Form>
+            <Row className="mt-4">
+                <Col xs={6} className="px-4">
+                    <Alert variant="success" className={state.player1 ? "visible" : "invisible"}>
+                        <Alert.Heading>Spiller 1</Alert.Heading>
+                        <h1>
+                            {state.player1?.name}
+                        </h1>
+                        <hr />
+                        <p className="mb-0">
+                            Target hit requirement: {state.player1?.hitRequirement}
+                        </p>
+                    </Alert>
+                </Col>
+
+                <Col xs={6}>
+                    <Alert variant="danger" className={state.player2 ? "visible" : "invisible"}>
+                        <Alert.Heading>Spiller 2</Alert.Heading>
+                        <h1>
+                            {state.player2?.name}
+                        </h1>
+                        <hr />
+                        <p className="mb-0">
+                            Target hit requirement: {state.player2?.hitRequirement}
+                        </p>
+                    </Alert>
+
+                </Col>
+            </Row>
+
+            {state.player1 && state.player2 ?
+                <Row className="mt-3 d-flex justify-content-between">
+                    <Col xs={12} className="text-center">
+                        <Button onClick={handleStartGameClick} className="px-5 py-4" variant="success"><h1>START SPIL</h1></Button>
+                    </Col>
+                </Row> 
+            :
+            null}
+
         </React.Fragment>
     );
 };

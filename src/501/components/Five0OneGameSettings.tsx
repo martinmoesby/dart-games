@@ -42,11 +42,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
 
     const handleRoundType = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setRoundType(+event.currentTarget.value);
-
     }
-    // const handleTiebreakAllRoundsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    //     setTBAllRounds(event.currentTarget.checked);
-    // }
 
     const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         event.preventDefault();
@@ -168,9 +164,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                     </Row> 
                     : null
                 }
-                <Row className="text-center">
 
-                </Row>
             </Form>
         </React.Fragment>
     )

@@ -56,14 +56,6 @@ const Five0One = (_: IFive0OneProps) => {
                         <div className="text-center">
                             <Five0OneGameStats player={state.player1!} selectedSet = {selectedSet} isWinner={state.winner === 1} />
                             <Five0OneGameStats player={state.player2!} selectedSet= {selectedSet} isWinner={state.winner === 2}/>
-                            {/* <div className="row text-start">
-                                <div className="col-2 h6 pt-2">Vis runde</div>
-                                <div className="col-10 text-start">
-                                    <div className="btn-group">                            
-                                        {setButtons}
-                                    </div>
-                                </div>
-                            </div> */}
                             {gameSaved ? 
                             null :
                             <Boot.Button onClick={saveGame} >Gem spil i database</Boot.Button>

@@ -1,6 +1,6 @@
 import { IPlayer } from "../model/Player";
 import { IHit, ITarget } from "../model/Target";
-import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameRounds, ResetGame, NewGame, SwitchPlayer } from "./actions";
+import { ActionType, HitPlayerTarget, MickeyMouseGameActions, RemoveTargetHit, SetPlayer1, SetPlayer2 , SetGameSettings, ResetGame, NewGame, SwitchPlayer, StartGame } from "./actions";
 import { IMickeyMouseGameState, initialMickeyMouseGameState } from "./state";
 import { Status } from '../../common/Status';
 
@@ -28,13 +28,11 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
         case ActionType.SetPlayer1:
             state.player1 = action.payload;
             state.player1.targets = initPlayerTargets(state.player1);
-            state.GameStatus = (state.player1 && state.player2 ? Status.InProgress : Status.NotStarted)
             return {...state}
             
         case ActionType.SetPlayer2:
             state.player2 = action.payload;
             state.player2.targets = initPlayerTargets(state.player2);
-            state.GameStatus = (state.player1 && state.player2 ? Status.InProgress : Status.NotStarted)
             return {...state};
 
         case ActionType.HitPlayerTarget:
@@ -141,11 +139,16 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
               
               return newRemoveHitState;
 
-        case ActionType.SetGameRounds:
+        case ActionType.SetGameSettings:
             return { 
                 ...state,
                 TotalRounds: action.payload,
             }
+        case ActionType.StartGame:
+          return {
+            ...state,
+            GameStatus:Status.InProgress
+          }
         default:
             return state;
     }
@@ -208,8 +211,8 @@ export const removeHit = (hit: IHit): RemoveTargetHit => ({
     payload: hit
 });
 
-export const setRounds = (noOfRounds:number) : SetGameRounds => ({
-    type:ActionType.SetGameRounds,
+export const setGameSettings = (noOfRounds:number) : SetGameSettings => ({
+    type:ActionType.SetGameSettings,
     payload:noOfRounds
 });
 
@@ -225,4 +228,8 @@ export const newGame = () : NewGame => ({
 export const switchPlayer = (playerid:number) : SwitchPlayer => ({
   type: ActionType.SwitchPlayer,
   payload:playerid
+});
+
+export const startGame = () :StartGame => ({
+  type:ActionType.StartGame
 });

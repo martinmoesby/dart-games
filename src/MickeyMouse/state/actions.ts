@@ -5,7 +5,7 @@ export enum ActionType {
     SetPlayer1,
     SetPlayer2,
     StartGame,
-    SetGameRounds,
+    SetGameSettings,
     SetPlayerTarget,
     HitPlayerTarget,
     RemovePlayerHit,
@@ -29,8 +29,8 @@ export interface StartGame {
     type: ActionType.StartGame;
 }
 
-export interface SetGameRounds {
-    type: ActionType.SetGameRounds,
+export interface SetGameSettings {
+    type: ActionType.SetGameSettings,
     payload:number
 }
 
@@ -64,4 +64,4 @@ export interface NewGame {
     type:ActionType.NewGame
 }
 
-export type MickeyMouseGameActions = SetPlayer1 | SetPlayer2 | StartGame | SetPlayerTarget | HitPlayerTarget | RemoveTargetHit| ResetGame | SetGameRounds | NewGame |SwitchPlayer;
+export type MickeyMouseGameActions = SetPlayer1 | SetPlayer2 | StartGame | SetPlayerTarget | HitPlayerTarget | RemoveTargetHit| ResetGame | SetGameSettings | NewGame |SwitchPlayer;

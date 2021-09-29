@@ -43,7 +43,7 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
                     </button>
                 </div>
 
-                <div className="col-8 py-2 my-2">
+                <div className="col-8 py-2 my-2 inline block">
                     {
                         targetButtons
                     }

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { InputGroup, FormControl, Button } from 'react-bootstrap';
 import *  as Icon from 'react-bootstrap-icons';
 import { IPlayer } from '../model/Player';
 import { MickyMouseContext } from '../state/context';
@@ -18,7 +19,7 @@ const UserInput: React.FunctionComponent<IUserInputProps> = (props) => {
 
     const handleSubmit = (event:React.FormEvent) => {
         event.preventDefault();
-
+        console.log("Submitting button");
         if (!pName.current?.value)
          return;
 
@@ -45,17 +46,29 @@ const UserInput: React.FunctionComponent<IUserInputProps> = (props) => {
 
     return (
         <React.Fragment>
-            <div className="input-group">
-                <div className="input-group-prepend">
-                    <span className="input-group-text" id="basic-addon">
-                        <Icon.PersonCircle color={props.color} size={props.iconSize} />
-                    </span>
-                </div>
-                <input ref={pName} type="text" id={props.playerId.toString()} className="form-control" placeholder={props.placeholdertext} minLength={1} />
-                <div className="input-group-append">
-                    <button className="btn btn-secondary" type="button" onClick={handleSubmit} >Gem...</button>
-                </div>
-            </div>
+                        <InputGroup>
+            <InputGroup.Text 
+                style={{width:"10%"}}
+                id="playerName">
+                <Icon.PersonCircle color={props.color} size={24}/>
+            </InputGroup.Text>
+            <FormControl
+                style={{width:"65%"}}
+                type="text"
+                ref={pName}
+                placeholder={props.placeholdertext}
+                aria-label="Navn"
+                aria-describedby="playername"
+                id={props.playerId.toString()}
+                minLength={1}
+                />
+            <Button variant="outline-success" 
+                style={{width:"10%"}}
+                onClick={handleSubmit}>
+                <Icon.HandThumbsUpFill size={24} />
+
+            </Button>
+            </InputGroup>
         </React.Fragment>
     )
 };

@@ -44,28 +44,28 @@ const Player = (props: IPlayerProps) => {
         <React.Fragment>
             <InputGroup>
             <InputGroup.Text 
-                style={{width:"15%"}}
+                style={{width:"10%"}}
                 id="playerName">
-                <Icons.PersonCircle color={iconColor} />
+                <Icons.PersonCircle color={iconColor} size={24}/>
             </InputGroup.Text>
             <FormControl
-                style={{width:"50%"}}
+                style={{width:"65%"}}
                 ref={refValueName}
                 placeholder={placeHolder}
                 disabled={disabled}
                 aria-label="Navn"
                 aria-describedby="playername" />
             <FormControl
-                style={{width:"25%"}}
+                style={{width:"15%"}}
                 ref={refValueHandicap}
                 placeholder="Handicap"
                 disabled={disabled}
                 aria-label="Handicap"
                 aria-describedby="playername" />
-            <Button variant="info" 
+            <Button variant="outline-success" 
                 style={{width:"10%"}}
                 onClick={onSavePlayersHandler}>
-                <Icons.HandThumbsUp className="text-success" />
+                <Icons.HandThumbsUpFill size={24} />
 
             </Button>
             </InputGroup>
