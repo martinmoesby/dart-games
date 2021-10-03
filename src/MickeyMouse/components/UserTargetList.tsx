@@ -23,16 +23,16 @@ const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
 
     return (
         <React.Fragment>
-            <div className="pt-3 px-2 pb-2 position-relative border rounded border-success bg-white">
+            <div className="position-relative border rounded border-success bg-white p-1">
             
-                <Curtain bg="#000" opacity={0.7} visible={active} />
+                <Curtain bg="#000" opacity={0.2} visible={active} />
                 
-                <div className="row d-flex justify-content-between">
+                <div className="row justify-content-between">
                     <div className="col-6"><h2 className="text-black">{player?.name}</h2></div>
-                    <div className="col-2 mx-5 rounded bg-black text-white text-center pt-1" title="Nuværende score"><h2>{player?.wonSets}</h2></div>
-                    <div className="col-auto pt-1 cursor" title="Afbryd spil?"><Icons.XSquareFill color="red" size="18" onClick={() => dispatch(newGame())} /></div>
+                    <div className="col-4 rounded bg-black text-white text-center pt-1" title="Nuværende score"><h2>{player?.wonSets}</h2></div>
+                    <div className="col-1 offset-md-1" title="Afbryd spil?"><Icons.XSquareFill color="red" size="36" onClick={() => dispatch(newGame())} /></div>
                 </div>
-                <div className="">
+                <div className="position-relative" style={{top:-10}}>
                 { targets?.sort((a:ITarget,b:ITarget) => a.id - b.id).map((targetObj:ITarget, index:number) => {
                     return <UserTargets key={index}  playerId = {playerid} target={targetObj} hitsPrTarget={player?.hitRequirement} />
                 })}

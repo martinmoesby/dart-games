@@ -43,8 +43,8 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
 
     const OtherStats = () => {
         return (<React.Fragment>
-            <StatColumn label="Avg pr Dart" value={avgScoreprDart.toString()} />
-            <StatColumn label="Avg" value={(+avgScoreprDart * 3).toFixed(2)} />
+            <StatColumn label="Avg. darts / leg" value={stats.getAveragerCheckoutDarts()} />
+            <StatColumn label="Avg. score" value={(+avgScoreprDart * 3).toFixed(2)} />
             <StatColumn label="Darts" value={setDarts.toString()} />
         </React.Fragment>);
     }
@@ -58,6 +58,12 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
         );
     }
 
+    const Badge = (props:{value:string}) => {
+        return (<React.Fragment>
+            <span className="badge bg-danger text-light border border-dark text-center" style={{paddingLeft:0, paddingRight:0, width: 75 }}>{props.value}</span>
+        </React.Fragment>);
+    }
+
     const setDartBadges = [];
     const setClosingBadges = [];
     const setScoreGroups = [];
@@ -67,35 +73,42 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
     const avgScoreprDart: string = (setScore / setDarts).toFixed(2);
 
     for (const iterator of stats.getCheckoutDarts()) {
-        setDartBadges.push(<span className="badge pill text-center bg-dark text-white py-2 mx-1" style={{ width: 65 }}>{iterator}</span>)
+        setDartBadges.push(<Badge value={iterator.toString()} /> )
     }
 
     for (const iterator of stats.getClosings()) {
-        setClosingBadges.push(<span className="badge pill text-center bg-dark text-white py-2 mx-1" style={{ width: 65 }}>{iterator.value}</span>);
+        setClosingBadges.push(<Badge value={iterator.value.toString()} />);
     }
 
     for (const iterator of stats.getScoreGroups()) {
-        setScoreGroups.push(<h5 className="badge bg-warning text-dark px-2 py-3 mx-1" >{iterator.Lable} : {iterator.ScoresCount}</h5>)
+        setScoreGroups.push(<span className="bg-warning text-dark px-2 py-2 mx-1 rounded" >{iterator.Lable} : {iterator.ScoresCount}</span>)
     }
 
 
     return (
         <React.Fragment>
-            <div className="p-2 border rounded border-danger mb-3">
+            <div className="container p-2 border rounded border-danger mb-3 text-light">
+
                 <div className="row text-start">
 
                     <div className="col-2">
 
-                        <div className="row justify-content-between my-4">
-                            <div className="col-auto h2">{name}</div>
-                            <div className="col-auto h2">{wonSets}</div>
+                        <div className="row justify-content-between">
+                            <div className="col-auto h1">{name}</div>
                         </div>
 
                         <div className="row">
-                            {props.isWinner ?
-                                <Icons.TrophyFill size={128} color="gold" />
-                                : <Icons.TrophyFill size={128} color="silver" />
-                            }
+                            <div className="position-relative">
+                                <div className="col-12">
+                                    {props.isWinner ?
+                                        <Icons.TrophyFill size={142} color="gold"/>
+                                        : <Icons.TrophyFill size={142} color="silver" />
+                                    }
+                                </div>
+                                <div className="position-absolute text-black text-center" style={{top:0, left:0, width:165, fontSize:"3.5rem", fontWeight:"bold"}}>
+                                    {wonSets}
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -103,12 +116,12 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
 
                         <div className="row text-start pb-3 mb-1 pt-2">
                             <div className="row mb-2">
-                                <div className="col-2 text-end h4">Darts</div>
-                                <div className="col-10 text-start h4">{setDartBadges}</div>
+                                <div className="col-3 text-end h1">Darts</div>
+                                <div className="col-9 text-start h1">{setDartBadges}</div>
                             </div>
                             <div className="row">
-                                <div className="col-2 text-end h4">Check Out</div>
-                                <div className="col-10 text-start h4">{setClosingBadges}</div>
+                                <div className="col-3 text-end h1">Check Out</div>
+                                <div className="col-9 text-start h1">{setClosingBadges}</div>
                             </div>
                         </div>
 
@@ -126,10 +139,10 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
 
                 </div>
 
-                <div className="row mt-1 pt-2">
-                    <div className="col-2 h6 text-start">Scoring groups</div>
+                {/* <div className="row mt-1 pt-2">
+                    <div className="col-2"></div>
                     <div className="col-10 text-start">{setScoreGroups}</div>
-                </div>
+                </div> */}
             </div>
         </React.Fragment>
     );

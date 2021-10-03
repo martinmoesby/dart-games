@@ -1,215 +1,310 @@
 import { Status } from "../../common/Status";
 import { IPlayer } from "../model/Player";
 import { IScore } from "../model/Score";
-import { ActionType, AddGameScore, Five0OneGameActions, NewRound, SetGameSettings, SetPlayer, StartGame, SwitchPlayers } from "./actions";
-import { IFive0OneGameState } from "./state";
+import {
+  ActionType,
+  AddGameScore,
+  Five0OneGameActions,
+  NewGame,
+  NewRound,
+  NextGame,
+  SetGameSettings,
+  SetPlayer,
+  StartGame,
+  SwitchPlayers,
+} from "./actions";
+import { IFive0OneGameState, initialFive0OneGameState } from "./state";
 
-export function five0OneGameReducer(state: IFive0OneGameState, action: Five0OneGameActions): IFive0OneGameState {
+export function five0OneGameReducer(
+  state: IFive0OneGameState,
+  action: Five0OneGameActions
+): IFive0OneGameState {
+  switch (action.type) {
+    case ActionType.SetPlayer:
+      const setPlayerState = { ...state };
+      if (action.payload.id === 1) {
+        return {
+          ...setPlayerState,
+          player1: action.payload,
+        };
+      }
+      if (action.payload.id === 2) {
+        return {
+          ...setPlayerState,
+          player2: action.payload,
+        };
+      }
 
-    switch (action.type) {
+      return state;
 
-        case ActionType.SetPlayer:
-            const setPlayerState = { ...state }
-            if (action.payload.id === 1) {
-                return {
-                    ...setPlayerState,
-                    player1: action.payload
-                }
-            }
-            if (action.payload.id === 2) {
-                return {
-                    ...setPlayerState,
-                    player2: action.payload
-                }
-            }
+    case ActionType.SetGameSettings:
+      const p1Hcp = state.player1!.handicap;
+      const p2Hcp = state.player2!.handicap;
+      const s = {
+        ...state,
+        roundStartPlayerId: action.payload.startPlayerId,
+        activePlayerId: action.payload.startPlayerId,
+        totalSets: action.payload.rounds,
+        gameScore: action.payload.score,
+        tiebrakValue: action.payload.tiebreak,
+        roundsTypeBestOf: action.payload.roundsType,
+        tiebreakAllRounds: action.payload.tiebreakAllROunds,
+        status: Status.InProgress,
+        player1: {
+          ...state.player1!,
+          currentScore: action.payload.score - p1Hcp,
+        },
+        player2: {
+          ...state.player2!,
+          currentScore: action.payload.score - p2Hcp,
+        },
+      };
+      return s;
 
-            return state
+    case ActionType.StartGame:
+      return state;
 
-        case ActionType.SetGameSettings:
-            const p1Hcp = state.player1!.handicap;
-            const p2Hcp = state.player2!.handicap;
-            const s = {
-                ...state,
-                roundStartPlayerId:action.payload.startPlayerId,
-                activePlayerId:action.payload.startPlayerId,
-                totalSets: action.payload.rounds,
-                gameScore: action.payload.score,
-                tiebrakValue: action.payload.tiebreak,
-                roundsTypeBestOf: action.payload.roundsType,
-                tiebreakAllRounds: action.payload.tiebreakAllROunds,
-                status: Status.InProgress,
-                player1: {
-                    ...state.player1!,
-                    currentScore: action.payload.score - p1Hcp
-                },
-                player2: {
-                    ...state.player2!,
-                    currentScore: action.payload.score - p2Hcp
-                }
-            }
-            return s;
+    case ActionType.AddPlayerScore:
+      const newAddScoreState: IFive0OneGameState = { ...state }; // shallow copy
 
-        case ActionType.StartGame:
-            return state;
+      const newScores =
+        action.payload.playerId === 1
+          ? [...newAddScoreState.player1!.scores]
+          : [...newAddScoreState.player2!.scores];
 
-        case ActionType.AddPlayerScore:
+      const playerCurrentScore =
+        action.payload.playerId === 1
+          ? newAddScoreState.player1!.currentScore
+          : newAddScoreState.player2!.currentScore;
+      const newScore = createScore(
+        action.payload.score,
+        playerCurrentScore,
+        newScores.length,
+        newAddScoreState.activeSet
+      );
+      newScores.push(newScore);
 
-            const newAddScoreState: IFive0OneGameState = { ...state }; // shallow copy
+      const newPlayerCurrentScore = playerCurrentScore - newScore.value;
 
-            const newScores = action.payload.playerId === 1 ?
-                [...newAddScoreState.player1!.scores] :
-                [...newAddScoreState.player2!.scores];
+      if (action.payload.playerId === 1) {
+        newAddScoreState.player1 = {
+          ...newAddScoreState.player1!, // Shallow copy
+          currentScore: newPlayerCurrentScore,
+          scores: newScores,
+          wonSets:
+            newPlayerCurrentScore === 0
+              ? newAddScoreState.player1!.wonSets + 1
+              : newAddScoreState.player1!.wonSets,
+        };
+      }
 
-            const playerCurrentScore = action.payload.playerId === 1 ? newAddScoreState.player1!.currentScore : newAddScoreState.player2!.currentScore;
-            const newScore = createScore(action.payload.score, playerCurrentScore, newScores.length, newAddScoreState.activeSet);
-            newScores.push(newScore);
+      if (action.payload.playerId === 2) {
+        newAddScoreState.player2 = {
+          ...newAddScoreState.player2!,
+          currentScore: playerCurrentScore - newScore.value,
+          scores: newScores,
+          wonSets:
+            newPlayerCurrentScore === 0
+              ? newAddScoreState.player2!.wonSets + 1
+              : newAddScoreState.player2!.wonSets,
+        };
+      }
+      newAddScoreState.activePlayerId = action.payload.playerId === 1 ? 2 : 1;
 
-            const newPlayerCurrentScore = playerCurrentScore - newScore.value;
+      if (newPlayerCurrentScore === 0) newAddScoreState.roundOver = true;
 
-            if (action.payload.playerId === 1) {
-                newAddScoreState.player1 = {
-                    ...newAddScoreState.player1!, // Shallow copy
-                    currentScore: newPlayerCurrentScore,
-                    scores: newScores,
-                    wonSets : newPlayerCurrentScore === 0 ? newAddScoreState.player1!.wonSets +1 : newAddScoreState.player1!.wonSets
-                };
-            };
+      if (newAddScoreState.roundsTypeBestOf === 0) {
+        if (
+          newAddScoreState.player1!.wonSets >
+          newAddScoreState.totalSets / 2
+        ) {
+          newAddScoreState.status = Status.FInished;
+          newAddScoreState.winner = 1;
+        } else if (
+          newAddScoreState.player2!.wonSets >
+          newAddScoreState.totalSets / 2
+        ) {
+          newAddScoreState.status = Status.FInished;
+          newAddScoreState.winner = 2;
+        }
+      } else if (newAddScoreState.roundsTypeBestOf === 1) {
+        if (
+          newAddScoreState.player1!.wonSets +
+            newAddScoreState.player2!.wonSets >=
+          newAddScoreState.totalSets
+        ) {
+          newAddScoreState.status = Status.FInished;
+          newAddScoreState.winner =
+            newAddScoreState.player1!.wonSets >
+            newAddScoreState.player2!.wonSets
+              ? 1
+              : 2;
+        }
+      }
 
-            if (action.payload.playerId === 2) {
-                newAddScoreState.player2 = {
-                    ...newAddScoreState.player2!,
-                    currentScore: playerCurrentScore - newScore.value,
-                    scores: newScores,
-                    wonSets : newPlayerCurrentScore === 0 ? newAddScoreState.player2!.wonSets +1 : newAddScoreState.player2!.wonSets
-                };
-            };
-            newAddScoreState.activePlayerId = action.payload.playerId === 1 ? 2 : 1;
+      return newAddScoreState;
 
-            if (newPlayerCurrentScore === 0)
-                newAddScoreState.roundOver = true;
+    case ActionType.NextRound:
+      const p1Hcp_ = state.player1!.handicap;
+      const p2Hcp_ = state.player2!.handicap;
 
-            if (newAddScoreState.roundsTypeBestOf === 0)
-            {
-                if (newAddScoreState.player1!.wonSets > newAddScoreState.totalSets / 2) {
-                    newAddScoreState.status = Status.FInished;
-                    newAddScoreState.winner = 1
-                } else if (newAddScoreState.player2!.wonSets > newAddScoreState.totalSets / 2) {
-                    newAddScoreState.status = Status.FInished;
-                    newAddScoreState.winner = 2
-                };
-            } else if (newAddScoreState.roundsTypeBestOf === 1) {
-                if (newAddScoreState.player1!.wonSets + newAddScoreState.player2!.wonSets >= newAddScoreState.totalSets)
-                {
-                    newAddScoreState.status = Status.FInished;
-                    newAddScoreState.winner = newAddScoreState.player1!.wonSets > newAddScoreState.player2!.wonSets ? 1 : 2
-                }
-            }
+      const roundStartPlayerId = state.roundStartPlayerId === 1 ? 2 : 1;
 
-            return newAddScoreState;
+      const nextRoundState = {
+        ...state,
+        roundOver: false,
+        activeSet: state.activeSet + 1,
+        roundStartPlayerId: roundStartPlayerId,
+        activePlayerId: roundStartPlayerId,
+      };
 
-        case ActionType.NewRound:
-            const p1Hcp_ = state.player1!.handicap;
-            const p2Hcp_ = state.player2!.handicap;
+      nextRoundState.player1 = {
+        ...state.player1!,
+        currentScore: state.gameScore - p1Hcp_,
+      };
 
-            const roundStartPlayerId = state.roundStartPlayerId === 1 ? 2 : 1;
+      nextRoundState.player2 = {
+        ...state.player2!,
+        currentScore: state.gameScore - p2Hcp_,
+      };
 
-            const newRoundState = {...state
-                ,roundOver:false
-                ,activeSet: state.activeSet+1
-                ,roundStartPlayerId: roundStartPlayerId
-                ,activePlayerId: roundStartPlayerId
-            };
+      return nextRoundState;
 
-            newRoundState.player1 = {...state.player1!
-                ,currentScore: state.gameScore - p1Hcp_
-            }
+    case ActionType.NextGame:
+      const nextGameP1:IPlayer ={...state.player1!, wonSets:0, currentScore: state.gameScore - state.player1!.handicap, scores:[]}
+      const nextGameP2:IPlayer ={...state.player2!, wonSets:0, currentScore: state.gameScore - state.player1!.handicap, scores:[]}
 
-            newRoundState.player2 = {...state.player2!
-                ,currentScore: state.gameScore - p2Hcp_
-            }
+      const nextGameState:IFive0OneGameState = {
+        ...state,
+        roundOver: false,
+        status:Status.InProgress,
+        activeSet: 1,
+        roundStartPlayerId: 1,
+        activePlayerId: 1,
+        player1: nextGameP1,
+        player2: nextGameP2
+      };
 
-            return newRoundState;
+      return nextGameState;
 
-        case ActionType.SwitchPlayer:
-            // const swithPlayerState = {...state};
-            // const tempPlayer = {...swithPlayerState.player2!};
-            // swithPlayerState.player2 = {...swithPlayerState.player1!};
-            // swithPlayerState.player1 =  tempPlayer;
+    case ActionType.NewGame:
+        const newGameState:IFive0OneGameState = {...initialFive0OneGameState,
+            status: Status.NotStarted,
+            player1:null,
+            player2:null
+        }
+        return newGameState;
 
-            // return swithPlayerState;
-            return state;
-        default:
-            return state;
-    }
+    case ActionType.SwitchPlayer:
+      // const swithPlayerState = {...state};
+      // const tempPlayer = {...swithPlayerState.player2!};
+      // swithPlayerState.player2 = {...swithPlayerState.player1!};
+      // swithPlayerState.player1 =  tempPlayer;
+
+      // return swithPlayerState;
+      return state;
+    default:
+      return state;
+  }
 }
 
 // const checkForWinner = () => {
 
 // }
 
-const createScore = (s: number | "*1" | "*2" | "*3", current: number, totalScoresCount: number, set: number): IScore => {
-    let sc: number = 0;
-    let d: number = 3;
-    let c:boolean = false;
-    switch (s) {
-        case "*1":
-            d = 1;
-            sc = current;
-            c=true;
-            break;
-        case "*2":
-            d = 2;
-            sc = current;
-            c=true;
-            break;
-        case "*3":
-            sc = current;
-            c=true;
-            break;
-        default:
-            sc = s;
-            c = current - sc === 0
-            break;
-    }
+const createScore = (
+  s: number | "*1" | "*2" | "*3",
+  current: number,
+  totalScoresCount: number,
+  set: number
+): IScore => {
+  let sc: number = 0;
+  let d: number = 3;
+  let c: boolean = false;
+  switch (s) {
+    case "*1":
+      d = 1;
+      sc = current;
+      c = true;
+      break;
+    case "*2":
+      d = 2;
+      sc = current;
+      c = true;
+      break;
+    case "*3":
+      sc = current;
+      c = true;
+      break;
+    default:
+      sc = s;
+      c = current - sc === 0;
+      break;
+  }
 
-    const score: IScore = {
-        value: sc,
-        darts: d,
-        newTotalScore: current - sc,
-        turnNumber: totalScoresCount + 1,
-        setId: set,
-        isClosing:c
-    }
+  const score: IScore = {
+    value: sc,
+    darts: d,
+    newTotalScore: current - sc,
+    turnNumber: totalScoresCount + 1,
+    setId: set,
+    isClosing: c,
+  };
 
-    return score;
+  return score;
 };
 
 // Public helper functions
 
-export const addPlayerScore = (playerId: number, score: number | "*1" | "*2" | "*3"): AddGameScore => ({
-    type: ActionType.AddPlayerScore,
-    payload: { playerId, score }
-})
-
-export const setPlayer = (player: IPlayer): SetPlayer => ({
-    type: ActionType.SetPlayer,
-    payload: player
+export const addPlayerScore = (
+  playerId: number,
+  score: number | "*1" | "*2" | "*3"
+): AddGameScore => ({
+  type: ActionType.AddPlayerScore,
+  payload: { playerId, score },
 });
 
-export const setGameSettings = (score: 170|301|501|701|1001, rounds: number, tiebreak: number, tiebreakAllROunds: boolean, roundsType: number, startPlayerId:number): SetGameSettings => ({
-    type: ActionType.SetGameSettings,
-    payload: { rounds, score, tiebreak, tiebreakAllROunds, roundsType, startPlayerId }
+export const setPlayer = (player: IPlayer): SetPlayer => ({
+  type: ActionType.SetPlayer,
+  payload: player,
+});
+
+export const setGameSettings = (
+  score: 170 | 301 | 501 | 701 | 1001,
+  rounds: number,
+  tiebreak: number,
+  tiebreakAllROunds: boolean,
+  roundsType: number,
+  startPlayerId: number
+): SetGameSettings => ({
+  type: ActionType.SetGameSettings,
+  payload: {
+    rounds,
+    score,
+    tiebreak,
+    tiebreakAllROunds,
+    roundsType,
+    startPlayerId,
+  },
 });
 
 export const startGame = (): StartGame => ({
-    type: ActionType.StartGame
+  type: ActionType.StartGame,
 });
 
-export const newRound = (player:IPlayer) : NewRound => ({
-    type:ActionType.NewRound,
-    payload:player
+export const newRound = (player: IPlayer): NewRound => ({
+  type: ActionType.NextRound,
+  payload: player,
 });
 
-export const switchPlayers = () : SwitchPlayers => ({
-    type:ActionType.SwitchPlayer
+export const nextGame = (): NextGame => ({
+  type: ActionType.NextGame,
+});
+
+export const newGame = (): NewGame => ({
+  type: ActionType.NewGame,
+});
+
+export const switchPlayers = (): SwitchPlayers => ({
+  type: ActionType.SwitchPlayer,
 });

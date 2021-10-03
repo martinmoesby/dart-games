@@ -33,8 +33,9 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
 
     return (
         <React.Fragment>
-            <div className="row d-flex justify-content-start" style={{marginTop:8}}>
-                <div className="col-auto btn-group py-2 mr-1">
+            <div className="row d-flex justify-content-start h1" style={{marginTop:"1.4rem"}}>
+
+                <div className="col-3 btn-group">
                     <button type="button" className="btn btn-success" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
                         <Icons.PlusCircle size="26" /> 
                     </button>
@@ -43,11 +44,12 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
                     </button>
                 </div>
 
-                <div className="col-8 py-2 my-2 inline block">
+                <div className="col-8 mt-2">
                     {
                         targetButtons
                     }
                 </div>
+
             </div>
         </React.Fragment>
     )

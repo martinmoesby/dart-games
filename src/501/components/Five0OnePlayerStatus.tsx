@@ -1,5 +1,5 @@
 import React from 'react';
-import * as Icons from 'react-bootstrap-icons';
+import { Checkout } from '../model/Checkouts';
 import { IPlayer } from '../model/Player';
 import ScoreListItem from './ScoreListItem';
 
@@ -14,6 +14,9 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     const { player, currentSet, activePlayerId } = props;
 
+    const checkOutClass = new Checkout();
+    const checkoutText = checkOutClass.getCheckOut(player.currentScore);
+
     let lastScore: number = 0;
     let totalDarts: number = 0;
 
@@ -26,16 +29,16 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     return (
         <React.Fragment>
-            <div className={activePlayerId === player.id ? "position-relative border rounded bg-white border-success" : "position-relative border rounded border-danger bg-dark"}>
+            <div className={activePlayerId !== player.id ? "position-relative" : "position-relative border rounded border-danger bg-black"}>
 
                 {/* <Curtain bg="#f00" opacity={0.1} visible={activePlayerId === player.id} /> */}
 
                 <div className="row d-flex justify-items-between p-3">
 
-                    <div className="col-2">
-                        {player.id === props.activePlayerId ? <Icons.PersonPlusFill size={32} color="lime" /> : <Icons.PersonDashFill size={32} color="darkgreen" />}
-                    </div>
-                    <div className={activePlayerId === player.id ? "col text-success" : "col h2 text-muted"}><h1>{player.name}</h1></div>
+                    {/* <div className="col-2">
+                        {player.id === props.activePlayerId ? <Icons.StarFill size={48} color="lime" /> : null }
+                    </div> */}
+                    <div className={activePlayerId === player.id ? "col text-success" : "col text-muted"}><h1 style={activePlayerId === player.id ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1></div>
                     <div className="col-2 text-right text-info h5">({player.handicap})</div>
                 </div>
 
@@ -43,12 +46,11 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                     <div className="col-12 d-flex justify-content-between ">
 
                         <div className="col-6">
-                            <span className="text-success" style={{ fontSize: "4rem" }}>
+                            <span className="text-success" style={{ fontSize: "5rem" }}>
                                 {player.wonSets}
                             </span>
                         </div>
-
-                        <div className="col-1 pt-4"><Icons.PersonLinesFill size="24" color="green" /></div>
+                        
                         <div className="col-5">
                             {player.scores.filter(flt => {
                                 return flt.setId === currentSet
@@ -62,12 +64,15 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                 </div>
 
                 <div className="row mt-1 justify-content-between px-4" style={{marginRight:"3px"}}>
-                        <div className="col-4 text-start text-info" style={{ fontSize: "5rem" }}>{totalDarts}</div>
+                        <div className="col-4 text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
                         <div className="col-4 offset-md-2 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
                 </div>
 
                 <div className="row my-1">
-                    <div className="text-center text-success" style={{ fontSize: "12rem" }}>{player.currentScore}</div>
+                    <div className="text-center text-warning" style={{ fontSize: "14rem" }}>{player.currentScore}</div>
+                </div>
+                <div className="row my-1">
+                    <div className="text-center text-info h1">&nbsp;{checkoutText}</div>
                 </div>
             </div>
         </React.Fragment>

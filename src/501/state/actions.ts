@@ -7,7 +7,8 @@ export enum ActionType {
     SetGameSettings,
     SwitchPlayer,
     AddPlayerScore,
-    NewRound,
+    NextRound,
+    NextGame,
     NewGame,
 }
 
@@ -32,7 +33,7 @@ export interface SetGameSettings {
 }
 
 export interface NewRound {
-    type:ActionType.NewRound,
+    type:ActionType.NextRound,
     payload:IPlayer
 }
 
@@ -44,4 +45,12 @@ export interface SwitchPlayers {
     type: ActionType.SwitchPlayer
 }
 
-export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame | SwitchPlayers;
+export interface NewGame {
+    type: ActionType.NewGame
+}
+
+export interface NextGame {
+    type: ActionType.NextGame
+}
+
+export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame | SwitchPlayers | NextGame |NewGame;

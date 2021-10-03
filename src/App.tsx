@@ -1,17 +1,22 @@
-import React from 'react';
+import React from "react";
+import { BrowserRouter as Router, Link, Route, Switch } from "react-router-dom";
+import "./App.css";
+import MickeyMouse from "./MickeyMouse/components/Mickeymouse";
+import Five0One from "./501/components/Five0One";
+import About from "./About";
+import { Container, Nav, Offcanvas } from "react-bootstrap";
 import * as Icons from 'react-bootstrap-icons';
-import { BrowserRouter as Router, Link, Route, Switch } from 'react-router-dom';
-import './App.css';
-import MickeyMouse from './MickeyMouse/components/Mickeymouse';
-import Five0One from './501/components/Five0One';
-import About from './About';
-
+import DartGames from "./common/DartGames";
 const App: React.FC = () => {
+  const [show, setShow] = React.useState<boolean>(false);
+
+  const handleClose = () => {
+    setShow(false);
+  };
+
   return (
-
     <Router>
-
-      <header>
+      {/* <header>
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <h1><Link to="/" className="navbar-brand px-3"><Icons.Bullseye size="24" color="yellow" className="m-3"/>Dart games</Link></h1>
 
@@ -27,7 +32,7 @@ const App: React.FC = () => {
               <li className="nav-item">
                 <Link className="nav-link" to="/about">Om...</Link>
               </li>
-              {/* <li className="nav-item dropdown">
+              <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                   Dropdown
                 </a>
@@ -40,28 +45,50 @@ const App: React.FC = () => {
               </li>
               <li className="nav-item">
                 <a className="nav-link disabled" href="#">Disabled</a>
-              </li>  */}
+              </li>  
             </ul>
           </div>
         </nav>
+      </header> */}
+      <header>
+        <nav className="navbar navbar-dark bg-dark">
+            <button className="btn btn-default btn-sm" onClick={() => setShow(true)}><span className="navbar-toggler-icon"></span></button>
+            <Link to="/" className="btn btn-default btn-sm"><Icons.House size={24} color="#FFF" /> </Link>            
+          {/* 
+          <Icons.Layers size={16} color="yellow"  /> */}
+        </nav>
       </header>
-    
-      <div className="container">
+        <Container fluid>
+        <Offcanvas show={show} onHide={handleClose} backdropClassName="bg-black">
+          {/* <Offcanvas.Header closeButton className="bg-dark text-light" color="#fff" >
+            <Offcanvas.Title>
+              <h1>Available Games</h1>
+            </Offcanvas.Title>
+          </Offcanvas.Header> */}
+          <Offcanvas.Body className="bg-dark text-light">
+            <Nav defaultActiveKey="/" className="flex-column">
+              <Nav.Link href="/mickeymouse" eventKey="link-1">
+                <h3 className="border rounded  text-center p-3 text-success">Mickey Mouse</h3>
+              </Nav.Link>
+              <Nav.Link href="/game501" eventKey="link-2">
+                <h3 className="border rounded  text-center p-3 text-success">501</h3>
+              </Nav.Link>
+              {/* <Nav.Link eventKey="disabled" disabled>
+                Disabled
+              </Nav.Link> */}
+            </Nav>
+          </Offcanvas.Body>
+        </Offcanvas>
 
         <Switch>
-          
           <Route exact path="/">
-            <h1 className="h1">Vælg spil</h1>
-            <p>
-              <Link to="/mickeymouse" className="btn btn-success btn-lg m-4 p-4">MICKYMOUSE</Link>
-              <Link to="/game501" className="btn btn-success btn-lg m-4 p-4">501 SPIL</Link>
-            </p>
+            <DartGames />
           </Route>
-          
+
           <Route path="/mickeymouse">
             <MickeyMouse />
           </Route>
-          
+
           <Route path="/game501">
             <Five0One />
           </Route>
@@ -70,11 +97,9 @@ const App: React.FC = () => {
             <About />
           </Route>
         </Switch>
-
-      </div>
-      
+        </Container>
     </Router>
   );
-}
+};
 
 export default App;

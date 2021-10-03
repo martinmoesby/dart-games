@@ -13,10 +13,8 @@ const LegendItem = (props: ILegendProps) => {
     const { text } = props;
 
     return (
-        <div className="row" style={{ marginTop: 11 }}>
-            <div className="py-2">
-                <h3 className="text-center">{text}</h3>
-            </div>
+        <div style={{ marginTop: 31, marginBottom:16 }}>
+            <h1 className="text-center">{text}</h1>
         </div>
     );
 
@@ -34,15 +32,13 @@ const MickeyMouseLegend: React.FC = () => {
         );
     };
 
-    const switchButtonVIsibleClasses = `btn btn-success mt-1" ${state.GameStatus === Status.InProgress ? "visible" : "invisible" }`;
+    const switchButtonVIsibleClasses = `btn btn-success mt-5" ${state.GameStatus === Status.InProgress ? "visible" : "invisible" }`;
 
     return (
         <React.Fragment>
-            <div className="col-auto bg-black rounded pb-2">
-                <div className="row mb-3">
-                    <div className="text-center pt-2"><h3><Icons.Bullseye size="36" color="lime" /></h3></div>
-                </div>
-                <div className="text-white">
+            <div className="col-auto bg-black rounded pb-2 text-center">
+                <div className="h5 text-warning pt-2 mb-4">{state.CurrentRound} of {state.TotalRounds}</div>
+                <div className="text-white" >
                 {middleColum}
                 <LegendItem text="D" />
                 <LegendItem text="T" />

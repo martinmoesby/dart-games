@@ -39,7 +39,6 @@ export class GameStats {
                 const s1 = this.allScores.filter(flt => {
                     return flt.value > 99 && flt.value < 120;
                 });
-                console.log("100-119", s1);
                 s = s1.length;
                 break;
             case "120-139":
@@ -94,6 +93,12 @@ export class GameStats {
     }
 
 
+    /// Calculate the average used darts for won sets in a match.....
+    averageCheckoutDartsUsed = () => {
+        
+    }
+
+
     getCheckoutDarts = () :number[]  => {
         const closingSets:IScore[] = this.allScores.filter(flt => {
             return flt.isClosing
@@ -105,6 +110,18 @@ export class GameStats {
             wonSets.push(s);
         }
         return wonSets;
+    }
+
+    getAveragerCheckoutDarts = () :string => {
+        const darts = this.getCheckoutDarts();
+        console.log(darts);
+
+        if (darts.length === 0)
+            return "";
+        const x = darts.length;
+        const sumAllDarts = darts.reduce((sum, current) => { return sum + current}, 0);
+
+        return( sumAllDarts/x).toFixed(2);
     }
 
     getDarts = (): number => {

@@ -1,76 +1,108 @@
-import React, { useReducer, useState } from 'react'
-import * as Boot from 'react-bootstrap';
+import React, { useReducer, useState } from "react";
+import * as Boot from "react-bootstrap";
+import * as Icons from "react-bootstrap-icons";
+import { Status } from "../../common/Status";
+import { Five0OneContext } from "../state/context";
+import { five0OneGameReducer, nextGame, newGame  } from "../state/reducer";
+import { initialFive0OneGameState } from "../state/state";
+import Five0OneGame from "./Five0OneGame";
+import Five0OneGameSettings from "./Five0OneGameSettings";
+// import Five0OneDataservice from "../../services/DataService";
+import Five0OneGameStats from "./Five0OneGameStatistics";
 
-import { Status } from '../../common/Status';
-import { Five0OneContext } from '../state/context';
-import { five0OneGameReducer } from '../state/reducer';
-import { initialFive0OneGameState } from '../state/state';
-import Five0OneGame from './Five0OneGame';
-import Five0OneGameSettings from './Five0OneGameSettings';
-import Five0OneDataservice from '../../services/DataService';
-import Five0OneGameStats from './Five0OneGameStatistics';
-
-export interface IFive0OneProps {
-
-}
+export interface IFive0OneProps {}
 
 const Five0One = (_: IFive0OneProps) => {
-    
-    const [state, dispatch] = useReducer(five0OneGameReducer, initialFive0OneGameState);
-    const [gameSaved, setGameSaved] = useState<boolean>(false);
-    const [selectedSet, setSelectedSet] = useState<number>(1);
+  const [state, dispatch] = useReducer(
+    five0OneGameReducer,
+    initialFive0OneGameState
+  );
+  const [selectedSet, setSelectedSet] = useState<number>(1);
 
-    
-    const saveGame = async () => {
+//   const [gameSaved, setGameSaved] = useState<boolean>(false);
+//   const saveGame = async () => {
+//     await Five0OneDataservice.create(state)
+//       .then(() => {
+//         setGameSaved(true);
+//       })
+//       .catch((error) => {
+//         console.error(error);
+//       });
+//   };
 
-        await Five0OneDataservice.create(state)
-        .then(() => {
-            
-            setGameSaved(true);
+  const setButtons = [];
 
-        }).catch(error => {
-            console.error(error);
-        });
-
-    }
-
-    const setButtons = [];
-
-    for (let index = 0; index < state.totalSets; index++) {
-        setButtons.push(
-            <button key={index} className="btn btn-secondary btn px-3" onClick={()=> setSelectedSet(index+1)}>{index +1}</button>
-        );
-    };
-
-    return (
-        <Five0OneContext.Provider value={{ state, dispatch }} >
-            <Boot.Container fluid>
-                <Boot.Row className="mt-3">
-                    <Boot.Col xs={12}>
-                        {state.status === Status.InProgress ?
-                            <Five0OneGame />
-                        :
-                        state.status === Status.NotStarted ?
-                            <Five0OneGameSettings />
-                        :
-                        <div className="text-center">
-                            <Five0OneGameStats player={state.player1!} selectedSet = {selectedSet} isWinner={state.winner === 1} />
-                            <Five0OneGameStats player={state.player2!} selectedSet= {selectedSet} isWinner={state.winner === 2}/>
-                            {gameSaved ? 
-                            null :
-                            <Boot.Button onClick={saveGame} >Gem spil i database</Boot.Button>
-                            }
-                        </div>
-                        }
-                    </Boot.Col>
-                </Boot.Row>
-
-            </Boot.Container>
-        </Five0OneContext.Provider>
+  for (let index = 0; index < state.totalSets; index++) {
+    setButtons.push(
+      <button
+        key={index}
+        className="btn btn-secondary btn px-3"
+        onClick={() => setSelectedSet(index + 1)}
+      >
+        {index + 1}
+      </button>
     );
+  }
 
-
-}
-
+  return (
+    <Five0OneContext.Provider value={{ state, dispatch }}>
+      <Boot.Container fluid={true}>
+        <Boot.Row className="mt-3">
+          <Boot.Col xs={12}>
+            {state.status === Status.InProgress ? (
+              <Five0OneGame />
+            ) : state.status === Status.NotStarted ? (
+              <Five0OneGameSettings />
+            ) : (
+              <div className="text-center">
+                <Five0OneGameStats
+                  player={state.player1!}
+                  selectedSet={selectedSet}
+                  isWinner={state.winner === 1}
+                />
+                <Five0OneGameStats
+                  player={state.player2!}
+                  selectedSet={selectedSet}
+                  isWinner={state.winner === 2}
+                />
+                {/* {gameSaved ? null : (
+                  <Boot.Button onClick={saveGame}>
+                    Gem spil i database
+                  </Boot.Button>
+                )} */}
+                <div className="container">
+                  <div className="row d-flex justify-content-between">
+                    <button className="col-4 btn btn-danger text-light"  onClick={()=> dispatch(newGame())}>
+                      <div className="row">
+                        <div className="col-4 text-start">
+                          <Icons.ArrowLeftCircle size={48} />
+                        </div>
+                        <div className="col-8">
+                          <h1>New game...</h1>
+                          <p className="small muted">with new contestants</p>
+                        </div>
+                      </div>
+                    </button>
+                    <button className="col-4 btn btn-success text-light" onClick={()=> dispatch(nextGame())}>
+                      <div className="row">
+                        <div className="col-8">
+                          <h1>Next game...</h1>
+                          <p className="small muted">with same contestants</p>
+                        </div>
+                        <div className="col-4 text-end">
+                          <Icons.ArrowRightCircle size={48} />
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </Boot.Col>
+        </Boot.Row>
+      </Boot.Container>
+    </Five0OneContext.Provider>
+  );
+};
 
 export default Five0One;
