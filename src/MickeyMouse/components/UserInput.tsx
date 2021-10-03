@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { InputGroup, FormControl, Button } from 'react-bootstrap';
+import { InputGroup, FormControl } from 'react-bootstrap';
 import *  as Icon from 'react-bootstrap-icons';
 import { IPlayer } from '../model/Player';
 import { MickyMouseContext } from '../state/context';
