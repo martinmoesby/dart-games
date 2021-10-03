@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { InputGroup, FormControl, Button } from "react-bootstrap";
+import { InputGroup, FormControl } from "react-bootstrap";
 import * as Icons from 'react-bootstrap-icons';
 import { IPlayer } from "../model/Player";
 import { Five0OneContext } from "../state/context";
@@ -20,14 +20,30 @@ const Player = (props: IPlayerProps) => {
     const refValueHandicap = useRef<HTMLInputElement>(null);
 
 
-    const onSavePlayersHandler = (event: React.MouseEvent<HTMLButtonElement>) => {
-        event.preventDefault();
+    // const onSavePlayersHandler = (event: React.MouseEvent<HTMLButtonElement>) => {
+    //     event.preventDefault();
         
-        if (!refValueName.current?.value)
-            return;
+    //     if (!refValueName.current?.value)
+    //         return;
 
-        if (refValueName.current)
-        {    
+    //     if (refValueName.current)
+    //     {    
+    //         const p:IPlayer = {
+    //             name: refValueName.current.value,
+    //             handicap: refValueHandicap.current ? +refValueHandicap.current.value : 0,
+    //             id : playerId,
+    //             scores:[],
+    //             wonSets : 0,
+    //             currentScore : 0
+    //         }
+    //         dispatch(setPlayer(p));
+    //     }
+    // }
+    const handleKeyPress = (event: React.KeyboardEvent) => {
+        console.log(event);
+
+        if (event.key === "Enter") {
+            if (refValueName.current) {
             const p:IPlayer = {
                 name: refValueName.current.value,
                 handicap: refValueHandicap.current ? +refValueHandicap.current.value : 0,
@@ -38,8 +54,8 @@ const Player = (props: IPlayerProps) => {
             }
             dispatch(setPlayer(p));
         }
+        }
     }
-
     return (
         <React.Fragment>
             <InputGroup>
@@ -54,6 +70,7 @@ const Player = (props: IPlayerProps) => {
                 placeholder={placeHolder}
                 disabled={disabled}
                 aria-label="Navn"
+                onKeyPress={handleKeyPress}
                 aria-describedby="playername" />
             <FormControl
                 style={{width:"15%"}}
@@ -61,13 +78,14 @@ const Player = (props: IPlayerProps) => {
                 placeholder="Handicap"
                 disabled={disabled}
                 aria-label="Handicap"
+                onKeyPress={handleKeyPress}
                 aria-describedby="playername" />
-            <Button variant="outline-success" 
+            {/* <Button variant="outline-success" 
                 style={{width:"10%"}}
                 onClick={onSavePlayersHandler}>
                 <Icons.HandThumbsUpFill size={24} />
 
-            </Button>
+            </Button> */}
             </InputGroup>
         </React.Fragment>
     )

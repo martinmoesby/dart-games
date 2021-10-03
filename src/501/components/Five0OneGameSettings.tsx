@@ -1,8 +1,10 @@
 import * as React from 'react';
 import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
+import * as Icons from 'react-bootstrap-icons';
 import { Five0OneContext } from '../state/context';
-import { setGameSettings } from '../state/reducer';
+import { setGameSettings, switchPlayers } from '../state/reducer';
 import Player, { IPlayerProps } from './Player';
+import t20 from '../../images/AdobeStock_263449908.jpeg';
 // import { Five0OneContext } from '../state/context';
 
 interface IFive0OneGameSettingsProps {
@@ -67,45 +69,57 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
     }
 
     return (
-        <React.Fragment>
-            <Row className="mb-2">
-                <Col xs={6} >
-                    <Player {...p1Props} />
-                </Col>
-                <Col xs={6}>
-                    <Player {...p2Props} />
-                </Col>
-            </Row>
-            <Form onSubmit={handleSubmit}>
-                <Row className="mb-2">
-                    <Col xs={6}>
+      <React.Fragment>
+        <Row className="mb-2 d-flex justify-content-center">
+          <Col xs={4}>
+            <Player {...p1Props} />
+          </Col>
+          <Col xs={1}></Col>
+          <Col xs={4}>
+            <Player {...p2Props} />
+          </Col>
+        </Row>
+        <Form onSubmit={handleSubmit}>
+          <Row className="mb-2 d-flex justify-content-center">
+            <Col xs={4}>
+              <InputGroup>
+                <InputGroup.Text>Legs&nbsp;</InputGroup.Text>
+                <Form.Select
+                  defaultValue={state.roundsTypeBestOf}
+                  onChange={handleRoundType}
+                >
+                  <option value={0}>Best of</option>
+                  <option value={1}>All </option>
+                </Form.Select>
+                <FormControl
+                  type="number"
+                  ref={refRounds}
+                  defaultValue={state.totalSets}
+                  placeholder="5-17"
+                ></FormControl>
+              </InputGroup>
+            </Col>
 
-                        <InputGroup>
-                            <InputGroup.Text >Runder&nbsp;</InputGroup.Text>
-                            <Form.Select defaultValue={state.roundsTypeBestOf} onChange={handleRoundType}>
-                                <option value={0}>Bedst af</option>
-                                <option value={1}>Alle</option>
-                            </Form.Select>
-                            <FormControl type="number" ref={refRounds} defaultValue={state.totalSets} placeholder="5-17" ></FormControl>
-                        </InputGroup>
-                    </Col>
+            <Col xs={1}></Col>
 
+            <Col xs={4}>
+              <InputGroup>
+                <InputGroup.Text>Game</InputGroup.Text>
+                <Form.Select
+                  defaultValue={state.gameScore}
+                  onChange={handleScoreOnchange}
+                >
+                  <option value={170}>170</option>
+                  <option value={301}>301</option>
+                  <option value={501}>501</option>
+                  <option value={701}>701</option>
+                  <option value={1001}>1001</option>
+                </Form.Select>
+              </InputGroup>
+            </Col>
+          </Row>
 
-                    <Col xs={6}>
-                        <InputGroup>
-                            <InputGroup.Text>Start score</InputGroup.Text>
-                            <Form.Select defaultValue={state.gameScore} onChange={handleScoreOnchange}>
-                                <option value={170}>170</option>
-                                <option value={301}>301</option>
-                                <option value={501}>501</option>
-                                <option value={701}>701</option>
-                                <option value={1001}>1001</option>
-                            </Form.Select>
-                        </InputGroup>
-                    </Col>
-                </Row>
-
-                {/* <Row>
+          {/* <Row>
                     <Col xs={6}>
                         <InputGroup>
                             <InputGroup.Text>Tiebreak</InputGroup.Text>
@@ -116,58 +130,73 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                     </Col>
                 </Row> */}
 
-                <Row className="mt-4">
-                    <Col xs={6} className="px-4">
-                        <Alert variant="success" className={state.player1 ? "visible" : "invisible"}>
-                            <Alert.Heading>Spiller 1</Alert.Heading>
-                            <h1>
-                                {state.player1?.name}
-                            </h1>
-                            <hr />
-                            <p className="mb-0">
-                                handicap: {state.player1?.handicap}
-                            </p>
-                        </Alert>
-                    </Col>
+          <Row className="my-3 pt-3 pd-flex justify-content-center border-0 border-top border-success">
+            <Col xs={4}>
+              <Alert
+                variant="success"
+                className={state.player1 ? "visible" : "invisible"}
+              >
+                <Alert.Heading>Spiller 1</Alert.Heading>
+                <h1>{state.player1?.name}</h1>
+                <hr />
+                <p className="mb-0">handicap: {state.player1?.handicap}</p>
+              </Alert>
+            </Col>
+            <Col xs={1} className="text-center pt-5">
+              <Icons.ArrowLeftRight
+                color="white"
+                size={56}
+                className="btn btn-success rounded rounded-circle"
+                onClick={() => dispatch(switchPlayers())}
+              />
+            </Col>
+            <Col xs={4}>
+              <Alert
+                variant="danger"
+                className={state.player2 ? "visible" : "invisible"}
+              >
+                <Alert.Heading>Spiller 2</Alert.Heading>
+                <h1>{state.player2?.name}</h1>
+                <hr />
+                <p className="mb-0">handicap: {state.player2?.handicap}</p>
+              </Alert>
+            </Col>
+          </Row>
 
-                    <Col xs={6}>
-                        <Alert variant="danger" className={state.player2 ? "visible" : "invisible"}>
-                            <Alert.Heading>Spiller 2</Alert.Heading>
-                            <h1>
-                                {state.player2?.name}
-                            </h1>
-                            <hr />
-                            <p className="mb-0">
-                                handicap: {state.player2?.handicap}
-                            </p>
-                        </Alert>
-
-                    </Col>
-                </Row>
-
-                {state.player1 && state.player2 ?
-
-                    <Row className="text-center mt-3">
-                        <hr />
-                        <Col className="d-flex justify-content-between">
-                            <Button onClick={handleRandomStarterClick} variant="warning" className="p-4"><h1>Vilkårlig starter?</h1></Button>
-                            <Col xs={2} className={randomPlayerId ? "visible text-center" : "invisible"}>
-                                <Alert variant="info">
-                                    <Alert.Heading>Spiller {randomPlayerId}</Alert.Heading>
-                                    <h1>
-                                        {randomPlayerId === 2 ? state.player2?.name :  state.player1?.name}
-                                    </h1>
-                                </Alert>
-                            </Col>
-                            <Button onClick={handleSubmit} className="px-5" variant="success"><h1>START SPIL</h1></Button>
-                        </Col>
-                    </Row> 
-                    : null
-                }
-
-            </Form>
-        </React.Fragment>
-    )
+          {state.player1 && state.player2 ? (
+            <Row className="text-center mt-1 d-flex justify-content-center">
+              <Col xs={4} className="text-end">
+                <Button onClick={handleRandomStarterClick} variant="warning" className="px-5 py-4" style={{width:300}}>
+                  <h1>Random starter</h1>
+                </Button>
+              </Col>
+              <Col
+                xs={1}
+                className={randomPlayerId ? "visible text-center" : "invisible"}
+              >
+                <Alert variant="info">
+                  <h3>
+                    {randomPlayerId === 2
+                      ? state.player2?.name
+                      : state.player1?.name}
+                  </h3>
+                </Alert>
+              </Col>
+              <Col xs={4} className="text-start">
+                <Button onClick={handleSubmit} variant="success" className="px-5 py-4" style={{width:300}}>
+                  <h1>Start Game</h1>
+                </Button>
+              </Col>
+            </Row>
+          ) : null}
+        </Form>
+        <Row>
+            <Col className="text-center mt-5">
+                <img src={t20} alt="Tripple 20" className="rounded rounded-circle"/>
+            </Col>
+        </Row>
+      </React.Fragment>
+    );
 };
 
 export default Five0OneGameSettings;

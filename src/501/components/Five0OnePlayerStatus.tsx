@@ -15,6 +15,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
     const { player, currentSet, activePlayerId } = props;
 
     const checkOutClass = new Checkout();
+    
     const checkoutText = checkOutClass.getCheckOut(player.currentScore);
 
     let lastScore: number = 0;
@@ -74,7 +75,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                     <div className="text-center text-warning" style={{ fontSize: "14rem" }}>{player.currentScore}</div>
                 </div>
                 <div className="row my-1">
-                    <div className="text-center text-info h1">&nbsp;{checkoutText}</div>
+                    <div className="text-center text-info h1">{checkoutText ? `Suggestion - ${checkoutText}`: null}</div>
                 </div>
             </div>
         </React.Fragment>

@@ -196,13 +196,13 @@ export function five0OneGameReducer(
         return newGameState;
 
     case ActionType.SwitchPlayer:
-      // const swithPlayerState = {...state};
-      // const tempPlayer = {...swithPlayerState.player2!};
-      // swithPlayerState.player2 = {...swithPlayerState.player1!};
-      // swithPlayerState.player1 =  tempPlayer;
+        const swithPlayerState = {...state};
+        const tempPlayer = {...swithPlayerState.player2!};
+        swithPlayerState.player2 = {...swithPlayerState.player1!};
+        swithPlayerState.player1 =  tempPlayer;
 
-      // return swithPlayerState;
-      return state;
+        return swithPlayerState;
+      
     default:
       return state;
   }

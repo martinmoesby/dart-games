@@ -5,14 +5,13 @@ import { Link } from "react-router-dom";
 // import AdobeStock5 from '../images/AdobeStock_81005666.jpeg';
 // import AdobeStock1 from '../images/AdobeStock_19711212.jpeg';
 // import AdobeStock2 from '../images/AdobeStock_263449908.jpeg'
-import AdobeStock3 from '../images/AdobeStock_453518764.jpeg';
+import AdobeStock3 from "../images/AdobeStock_453518764.jpeg";
 
 const DartGames = () => {
-
   return (
     <React.Fragment>
-       <Container className="text-white" >
-       {/*   <Carousel>
+      <Container className="text-white">
+        {/*   <Carousel>
             <Carousel.Item className="text-center">
                     <img
                         className="d-block"
@@ -81,17 +80,15 @@ const DartGames = () => {
             </Carousel.Item>
           </Carousel> */}
         <Row>
-            <Col xs={12}>              
-            <img
-                className="d-block"
-                src={AdobeStock3}
-                alt="Fifth slide"
-              />
-              </Col>
+          <Col xs={12}>
+            <img className="d-block" src={AdobeStock3} alt="Fifth slide" />
+          </Col>
           <Col>
             <h1>Dart Games</h1>
             <p>Welcome to Dartgames.</p>
-            <Link to="/mickeymouse" className="btn btn-default text-white"><h3>Mickey Mouse</h3></Link>
+            <Link to="/mickeymouse" className="btn btn-default text-white">
+              <h3>Mickey Mouse</h3>
+            </Link>
             <p>
               Curabitur nisl magna, eleifend id vehicula vitae, ornare vitae
               lacus. Quisque rutrum, libero nec dictum vestibulum, augue erat
@@ -104,25 +101,24 @@ const DartGames = () => {
               at augue sed ipsum convallis lacinia a vitae augue. Morbi at
               malesuada lacus, et rhoncus quam.
             </p>
-            <Link to="/game501" className="btn btn-default text-white"><h3>501</h3></Link>
+            <Link to="/game501" className="btn btn-default text-white">
+              <h3>501</h3>
+            </Link>
             <p>
-              Aenean metus risus, tincidunt non lacus vel, tincidunt aliquet
-              quam. Pellentesque accumsan aliquam sagittis. Pellentesque
-              habitant morbi tristique senectus et netus et malesuada fames ac
-              turpis egestas. In eu sem tristique, porta nisl sit amet, dapibus
-              nulla. Sed quis augue ullamcorper, ultrices orci id, consequat
-              quam. Mauris congue erat sit amet urna commodo, in consequat orci
-              commodo. Pellentesque ac semper massa. Pellentesque rhoncus elit
-              id dolor vehicula ornare. Vestibulum venenatis est nulla, ut
-              convallis augue convallis quis. Sed fermentum sem eget viverra
-              convallis. Vivamus vel massa rutrum, molestie purus et,
-              sollicitudin justo. Integer congue tortor in quam ullamcorper
-              scelerisque. Duis blandit, felis id volutpat varius, dolor leo
-              pellentesque eros, vel euismod enim lorem eu augue. Quisque in
-              hendrerit mi.
+              Rules for How to Play 501 Darts The game starts by either flipping
+              a coin or closest to the bulls eye to determine who goes first.
+              Going first does have an advantage in this game as the first one
+              to go out will win the game without the opponent having a chance
+              to rebuttal. Each team will throw 3 darts per round but you must
+              score a double by hitting any number on the very outside ring or
+              the inner bulls eye to start the game and to end the game. Your
+              first double does count as a score but no other throws before you
+              hit your first double will count. Most players typically have a
+              strategy of aiming for triple 20s during the middle of the game
+              instead of going for a bulls eye.
             </p>
           </Col>
-          <div className="footer">©2021 Martin Moesby</div>
+          <div className="footer mt-5 border-0 border-top">©2021 Martin Moesby</div>
         </Row>
       </Container>
     </React.Fragment>
