@@ -17,31 +17,31 @@ const UserInput: React.FunctionComponent<IUserInputProps> = (props) => {
     const { dispatch } = React.useContext(MickyMouseContext);
     const pName = React.useRef<HTMLInputElement>(null);
 
-    const handleSubmit = (event:React.FormEvent) => {
-        event.preventDefault();
-        console.log("Submitting button");
-        if (!pName.current?.value)
-         return;
-
-        const hitsRequiredEl = document.getElementById("targethits")! as HTMLInputElement;
-
-        const player : IPlayer = {
-            id : props.playerId,
-            name : pName.current!.value,
-            wonSets : 0,
-            targets:[],
-            hitRequirement:+(hitsRequiredEl.value ? hitsRequiredEl.value : 3)
+    const onKeyPressHandler = (event:React.KeyboardEvent) => {
+        if (event.key==="Enter") {
+            if (!pName.current?.value)
+            return;
+   
+           const hitsRequiredEl = document.getElementById("targethits")! as HTMLInputElement;
+   
+           const player : IPlayer = {
+               id : props.playerId,
+               name : pName.current!.value,
+               wonSets : 0,
+               targets:[],
+               hitRequirement:+(hitsRequiredEl.value ? hitsRequiredEl.value : 3)
+           }
+           
+           // Add dispatcher -dispather should also create the targets for this player
+           if (props.playerId === 1)
+               dispatch(setPlayer1(player));
+           else 
+               dispatch(setPlayer2(player));
+           
+           pName.current.value="";
+   
         }
-        
-        // Add dispatcher -dispather should also create the targets for this player
-        if (props.playerId === 1)
-            dispatch(setPlayer1(player));
-        else 
-            dispatch(setPlayer2(player));
-        
-        pName.current.value="";
     }
-
 
 
     return (
@@ -60,14 +60,9 @@ const UserInput: React.FunctionComponent<IUserInputProps> = (props) => {
                 aria-label="Navn"
                 aria-describedby="playername"
                 id={props.playerId.toString()}
+                onKeyPress={onKeyPressHandler}
                 minLength={1}
                 />
-            <Button variant="outline-success" 
-                style={{width:"10%"}}
-                onClick={handleSubmit}>
-                <Icon.HandThumbsUpFill size={24} />
-
-            </Button>
             </InputGroup>
         </React.Fragment>
     )

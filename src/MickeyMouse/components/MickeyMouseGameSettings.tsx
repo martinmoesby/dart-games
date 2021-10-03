@@ -3,7 +3,7 @@ import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bo
 import { MickyMouseContext } from '../state/context';
 import { setGameSettings, startGame } from '../state/reducer';
 import UserInput, { IUserInputProps } from './UserInput';
-
+import t20 from '../../images/AdobeStock_74500319.jpeg';
 export interface IMickeyMouseGameSettingsProps {
     // onSetsChange: (value: string) => void,
     // onTargetsChange: (valule: string) => void
@@ -58,14 +58,14 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
                 <Row className="mb-2">
                     <Col xs={6}>
                         <InputGroup>
-                            <InputGroup.Text>Runder (1-11)?</InputGroup.Text>
+                            <InputGroup.Text>Legs (1-11)?</InputGroup.Text>
                             <FormControl min="1" max="11" type="number" ref={setsInputRef} id="gamesets" placeholder="1" />
                         </InputGroup>
 
                     </Col>
                     <Col xs={6}>
                         <InputGroup>
-                            <InputGroup.Text>Darts krævet (3-7):</InputGroup.Text>
+                            <InputGroup.Text>Darts required (3-7):</InputGroup.Text>
                             <FormControl ref={hitsInputRef} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3" />
                         </InputGroup>
                     </Col>
@@ -76,7 +76,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
             <Row className="mt-4">
                 <Col xs={6} className="px-4">
                     <Alert variant="success" className={state.player1 ? "visible" : "invisible"}>
-                        <Alert.Heading>Spiller 1</Alert.Heading>
+                        <Alert.Heading>Player 1</Alert.Heading>
                         <h1>
                             {state.player1?.name}
                         </h1>
@@ -89,7 +89,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
 
                 <Col xs={6}>
                     <Alert variant="danger" className={state.player2 ? "visible" : "invisible"}>
-                        <Alert.Heading>Spiller 2</Alert.Heading>
+                        <Alert.Heading>Player 2</Alert.Heading>
                         <h1>
                             {state.player2?.name}
                         </h1>
@@ -105,12 +105,16 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
             {state.player1 && state.player2 ?
                 <Row className="mt-3 d-flex justify-content-between">
                     <Col xs={12} className="text-center">
-                        <Button onClick={handleStartGameClick} className="px-5 py-4" variant="success"><h1>START SPIL</h1></Button>
+                        <Button onClick={handleStartGameClick} className="px-5 py-4" variant="success"><h1>Start Game</h1></Button>
                     </Col>
                 </Row> 
             :
             null}
-
+        <Row>
+            <Col className="text-center mt-5">
+                <img src={t20} alt="Tripple 20" className="rounded rounded-circle"/>
+            </Col>
+        </Row>
         </React.Fragment>
     );
 };
