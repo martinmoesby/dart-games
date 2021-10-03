@@ -8,7 +8,7 @@ const MickeyMouseGame = () => {
 
   return (
     <React.Fragment>
-      <div className="row justify-content-between">
+      <div className="row justify-content-center">
         <div className="col-5 offset-md-1">
           <UserTargetList playerid={1} active={state.ActivePlayer === 1} />
         </div>

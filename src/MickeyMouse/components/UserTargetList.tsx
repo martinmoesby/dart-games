@@ -21,20 +21,23 @@ const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
 
     const targets = player?.targets;
 
+    const placement:"LEFT"|"RIGHT" = playerid === 1 ? "LEFT" : "RIGHT";
+
+
     return (
         <React.Fragment>
-            <div className="position-relative border rounded border-success bg-white p-1">
+            <div className="position-relative bg-black pl-1 h1">
             
-                <Curtain bg="#000" opacity={0.2} visible={active} />
+                <Curtain bg="#FFF" opacity={0.15} visible={active} />
                 
-                <div className="row justify-content-between">
-                    <div className="col-6"><h2 className="text-black">{player?.name}</h2></div>
-                    <div className="col-4 rounded bg-black text-white text-center pt-1" title="Nuværende score"><h2>{player?.wonSets}</h2></div>
-                    <div className="col-1 offset-md-1" title="Afbryd spil?"><Icons.XSquareFill color="red" size="36" onClick={() => dispatch(newGame())} /></div>
+                <div className="row justify-content-between" style={{margin:0, padding:0}}>
+                    <div className="col-8"><h1 style={ active ? {color:"lime"} :{color:"#CCC"} }>{player?.name}</h1></div>
+                    <div className="col-1 rounded bg-white text-black text-center" title="Nuværende score"><h1>{player?.wonSets}</h1></div>
+                    <div className="col-1 offset-md-2" title="Afbryd spil?"><Icons.XSquareFill color="red" size="36" onClick={() => dispatch(newGame())} /></div>
                 </div>
-                <div className="position-relative" style={{top:-10}}>
+                <div >
                 { targets?.sort((a:ITarget,b:ITarget) => a.id - b.id).map((targetObj:ITarget, index:number) => {
-                    return <UserTargets key={index}  playerId = {playerid} target={targetObj} hitsPrTarget={player?.hitRequirement} />
+                    return <UserTargets placement={placement} key={index}  playerId = {playerid} target={targetObj} hitsPrTarget={player?.hitRequirement} />
                 })}
                 </div>
             </div>

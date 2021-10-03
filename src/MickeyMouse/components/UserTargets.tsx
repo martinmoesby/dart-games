@@ -7,7 +7,8 @@ import { MickyMouseContext } from '../state/context';
 interface IUserTargetsProps {
     target: ITarget,
     hitsPrTarget?: number,
-    playerId:number
+    playerId:number,
+    placement:"LEFT"|"RIGHT"
 }
 
 const UserTargets: React.FC<IUserTargetsProps> = (props) => {
@@ -28,14 +29,16 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
     }
 
     for (let index = hitsPrTarget; index > 0; index--) {
-        targetButtons.push(<UserTarget key={index} active={target.count >= index } ></UserTarget>);
+        targetButtons.push(<UserTarget key={index} active={target.count >= index } text={props.target.value.toString()} ></UserTarget>);
     }
 
     return (
         <React.Fragment>
-            <div className="row d-flex justify-content-start h1" style={{marginTop:"1.4rem"}}>
+            {props.placement === "RIGHT" ?
 
-                <div className="col-3 btn-group">
+            <div className="row d-flex justify-content-start" style={{marginTop:18}}>
+
+                <div className="col-2 btn-group py-1">
                     <button type="button" className="btn btn-success" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
                         <Icons.PlusCircle size="26" /> 
                     </button>
@@ -44,13 +47,32 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
                     </button>
                 </div>
 
-                <div className="col-8 mt-2">
+                <div className="col-auto" style={{padding:0, paddingBottom:4}}>
                     {
                         targetButtons
                     }
                 </div>
 
+            </div> : 
+            <div className="row d-flex justify-content-end" style={{marginTop:18}}>
+
+            <div className="col-auto" style={{padding:0, paddingBottom:4}}>
+                {
+                    targetButtons
+                }
             </div>
+            <div className="col-2 btn-group py-1">
+                <button type="button" className="btn btn-success" disabled={isAddHitButtonActive} onClick={() => dispatch(targetHit(hit))}>
+                    <Icons.PlusCircle size="26" /> 
+                </button>
+                <button type="button" className="btn btn-danger" disabled={isremoveHitButtonActive} onClick={() => dispatch(removeHit(hit))}>
+                    <Icons.DashCircle size="26" />
+                </button>
+            </div>
+
+
+        </div>             
+            }
         </React.Fragment>
     )
 };

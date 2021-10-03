@@ -13,7 +13,7 @@ const LegendItem = (props: ILegendProps) => {
     const { text } = props;
 
     return (
-        <div style={{ marginTop: 31, marginBottom:16 }}>
+        <div style={{ marginTop: 0, marginBottom:28 }}>
             <h1 className="text-center">{text}</h1>
         </div>
     );
@@ -32,12 +32,12 @@ const MickeyMouseLegend: React.FC = () => {
         );
     };
 
-    const switchButtonVIsibleClasses = `btn btn-success mt-5" ${state.GameStatus === Status.InProgress ? "visible" : "invisible" }`;
+    const switchButtonVIsibleClasses = `btn mt-5" ${state.GameStatus === Status.InProgress ? "visible" : "invisible" }`;
 
     return (
         <React.Fragment>
             <div className="col-auto bg-black rounded pb-2 text-center">
-                <div className="h5 text-warning pt-2 mb-4">{state.CurrentRound} of {state.TotalRounds}</div>
+                <div className="h5 text-warning pt-2 mb-5">{state.CurrentRound} of {state.TotalRounds}</div>
                 <div className="text-white" >
                 {middleColum}
                 <LegendItem text="D" />
@@ -45,11 +45,12 @@ const MickeyMouseLegend: React.FC = () => {
                 <LegendItem text="B" />
                 </div>
                 
-                <button className={switchButtonVIsibleClasses} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
-                    {state.ActivePlayer === 1 ?
-                    <Icons.ArrowRight size="48" color="white" /> :
-                    <Icons.ArrowLeft size="48" color="white" />
+                <button className={switchButtonVIsibleClasses} style={{marginTop:12}} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
+                    {state.ActivePlayer === 2 ?
+                    <Icons.ArrowRightCircle size="48" color="lime" /> :
+                    <Icons.ArrowLeftCircle size="48" color="lime" />
                     }
+                    
                 </button>
             </div>
         </React.Fragment>
