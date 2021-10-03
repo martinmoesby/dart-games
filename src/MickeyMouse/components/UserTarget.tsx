@@ -1,5 +1,4 @@
 import React from 'react';
-import * as Icons from 'react-bootstrap-icons';
 
 interface IUserTargetProps {
     // targetid: number,
