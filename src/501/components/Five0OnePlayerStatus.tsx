@@ -42,8 +42,8 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                     <div className="col-2 text-right text-info h5">({player.handicap})</div>
                 </div>
 
-                <div className="row mt-1 p-4" style={{ height: "160px" }}>
-                    <div className="col-12 d-flex justify-content-between ">
+                <div className="row mt-1 px-4">
+                    <div className="col-12 d-flex justify-content-between">
 
                         <div className="col-6">
                             <span className="text-success" style={{ fontSize: "5rem" }}>
@@ -51,7 +51,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                             </span>
                         </div>
                         
-                        <div className="col-5">
+                        <div className="col-2 text-end" style={{height:160}}>
                             {player.scores.filter(flt => {
                                 return flt.setId === currentSet
                             }
@@ -63,9 +63,11 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                     </div>
                 </div>
 
-                <div className="row mt-1 justify-content-between px-4" style={{marginRight:"3px"}}>
-                        <div className="col-4 text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
-                        <div className="col-4 offset-md-2 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
+                <div className="row mt-1 px-4">
+                    <div className="col-12 d-flex justify-content-between">
+                        <div className="col-6 text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
+                        <div className="col-2 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
+                    </div>
                 </div>
 
                 <div className="row my-1">

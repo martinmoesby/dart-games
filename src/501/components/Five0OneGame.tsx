@@ -42,6 +42,8 @@ const Five0OneGame = () => {
             message: "Cannot score more than 180!!",
           });
         } else {
+          
+
           const playerScore =
             activePlayerId === 1
               ? player1!.currentScore
@@ -68,7 +70,14 @@ const Five0OneGame = () => {
               });
             }
           } else {
-            const score = +scoreValue.current.value;
+              let score:number =0;
+            if (scoreValue.current.value.indexOf('+') !== -1)
+            {
+                score =scoreValue.current.value.split("+").reduce((sum,current)=> { return  sum + Number(current)},0);
+            } else {
+                score = +scoreValue.current.value;
+            }
+
 
             if (invalidScores.indexOf(score) !== -1) {
               setAlert({ showAlert: true, message: "Invalid score" });
@@ -82,10 +91,10 @@ const Five0OneGame = () => {
               return;
             }
 
-            if (Number(scoreValue.current.value) === 0) {
+            if (score === 0) {
               dispatch(addPlayerScore(activePlayerId, 0));
             } else {
-              if (Number(scoreValue.current.value)) {
+              if (score) {
                 // score = +scoreValue.current.value;
                 dispatch(addPlayerScore(activePlayerId, score));
               } else {
