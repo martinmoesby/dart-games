@@ -66,7 +66,7 @@ const Five0OneGame = () => {
             //enteredScore === playerScore.toString()
           ) {
             score = scoreValue.current.value;
-            if (playerScore < 171 && checkouts.getCheckOut(playerScore))
+            if (playerScore < 171 && checkouts.tryCheckOut(playerScore))
             {
               dispatch(addPlayerScore(activePlayerId, score));
             } else {
@@ -83,7 +83,7 @@ const Five0OneGame = () => {
             } else {
                 score = +scoreValue.current.value;
             }
-            if (playerScore === score && !checkouts.getCheckOut(playerScore)) {
+            if (playerScore === score && !checkouts.tryCheckOut(playerScore)) {
               setAlert({
                 showAlert: true,
                 message: "Invalid - Checkout on " + playerScore.toString() + " not possible",

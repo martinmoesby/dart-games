@@ -41,6 +41,15 @@ export class Checkout {
         this.initCheckouts();
     }
 
+    tryCheckOut = (value:number) : boolean => {
+        this.initCheckouts();
+
+        const checkout = this.checkouts.filter(flt => {
+            return flt.value === value;
+        });
+        return checkout.length > 0;
+    }
+
     getCheckOut = (value:number) : string|null|undefined => {
 
         this.initCheckouts();
@@ -201,13 +210,14 @@ export class Checkout {
         this.checkouts.push(new CheckoutValue(43,[ new ChekcoutScore(3,""),new ChekcoutScore(20,"D")]));
         this.checkouts.push(new CheckoutValue(42,[ new ChekcoutScore(10,""),new ChekcoutScore(16,"D")]));
         this.checkouts.push(new CheckoutValue(41,[ new ChekcoutScore(9,""),new ChekcoutScore(16,"D")]));
+
         for (let index = 40; index > 1; index--) {
             if (index % 2 === 0) {
                 this.checkouts.push(new CheckoutValue(index,[new ChekcoutScore(index/2,"D")]));
             }
             else
             {
-                this.checkouts.push(new CheckoutValue(index,[new ChekcoutScore(index-1,""), new ChekcoutScore((index-1)/2,"D")]));
+                this.checkouts.push(new CheckoutValue(index,[new ChekcoutScore(1,""), new ChekcoutScore((index-1)/2,"D")]));
             }
         }
     }
