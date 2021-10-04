@@ -8,6 +8,7 @@ import {
   Overlay,
 } from "react-bootstrap";
 import { Status } from "../../common/Status";
+import { Checkout } from "../model/Checkouts";
 import { Five0OneContext } from "../state/context";
 import { addPlayerScore, newRound } from "../state/reducer";
 import PlayerStatus from "./Five0OnePlayerStatus";
@@ -26,6 +27,10 @@ const Five0OneGame = () => {
   const scoreValue = useRef<HTMLInputElement>(null);
   const { state, dispatch } = React.useContext(Five0OneContext);
   const { player1, player2, activePlayerId } = state;
+
+
+  const checkouts = new Checkout();
+
 
   const handleKeyPress = (event: React.KeyboardEvent) => {
     // reset the Alert box
@@ -50,23 +55,24 @@ const Five0OneGame = () => {
               : player2!.currentScore;
 
           const invalidScores = [
-            179, 178, 176, 175, 173, 172, 169, 166, 163, 159,
+            179, 178, 176, 175, 173, 172, 169, 166, 163, 
           ];
 
           let score: number | "*1" | "*2" | "*3" = 0;
-
           if (
             scoreValue.current.value === "*1" ||
             scoreValue.current.value === "*2" ||
-            scoreValue.current.value === "*3"
+            scoreValue.current.value === "*3" 
+            //enteredScore === playerScore.toString()
           ) {
-            if (playerScore < 171) {
-              score = scoreValue.current.value;
+            score = scoreValue.current.value;
+            if (playerScore < 171 && checkouts.getCheckOut(playerScore))
+            {
               dispatch(addPlayerScore(activePlayerId, score));
             } else {
               setAlert({
                 showAlert: true,
-                message: "Cannot close on more than 170!!",
+                message: "Invalid - Checkout on " + playerScore.toString() + " not possible",
               });
             }
           } else {
@@ -77,7 +83,13 @@ const Five0OneGame = () => {
             } else {
                 score = +scoreValue.current.value;
             }
-
+            if (playerScore === score && !checkouts.getCheckOut(playerScore)) {
+              setAlert({
+                showAlert: true,
+                message: "Invalid - Checkout on " + playerScore.toString() + " not possible",
+              });
+              return;
+            }
 
             if (invalidScores.indexOf(score) !== -1) {
               setAlert({ showAlert: true, message: "Invalid score" });
