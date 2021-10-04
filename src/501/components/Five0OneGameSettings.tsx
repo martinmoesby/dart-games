@@ -1,72 +1,94 @@
-import * as React from 'react';
-import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
-import * as Icons from 'react-bootstrap-icons';
-import { Five0OneContext } from '../state/context';
-import { setGameSettings, switchPlayers } from '../state/reducer';
-import Player, { IPlayerProps } from './Player';
-import t20 from '../../images/AdobeStock_263449908.jpeg';
+import * as React from "react";
+import {
+  Alert,
+  Button,
+  Col,
+  Form,
+  FormControl,
+  InputGroup,
+  Row,
+
+} from "react-bootstrap";
+import * as Icons from "react-bootstrap-icons";
+import { Five0OneContext } from "../state/context";
+import { setGameSettings, switchPlayers } from "../state/reducer";
+import Player, { IPlayerProps } from "./Player";
+import t20 from "../../images/AdobeStock_263449908.jpeg";
 // import { Five0OneContext } from '../state/context';
 
-interface IFive0OneGameSettingsProps {
-}
+interface IFive0OneGameSettingsProps {}
 
-const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> = (props) => {
-
-    const { state, dispatch } = React.useContext(Five0OneContext)
-    const [score, setScore] = React.useState<170|301 | 501 | 701| 1001>(501);
+const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> =
+  (props) => {
+    const { state, dispatch } = React.useContext(Five0OneContext);
+    const [score, setScore] = React.useState<170 | 301 | 501 | 701 | 1001>(501);
     const [roundType, setRoundType] = React.useState<number>(0);
-    const [randomPlayerId, setRandOmplayerId] = React.useState<number|null>(null);
+    const [randomPlayerId, setRandOmplayerId] = React.useState<number | null>(
+      null
+    );
     // const [tbAllRounds, setTBAllRounds] = React.useState<boolean>(false);
     const p1Props: IPlayerProps = {
-        iconColor: "red",
-        placeHolder: "Navn",
-        playerId: 1,
-        disabled: false
-    }
+      iconColor: "red",
+      placeHolder: "Navn",
+      playerId: 1,
+      disabled: false,
+    };
 
     const p2Props: IPlayerProps = {
-        ...p1Props,
-        iconColor: "green",
-        playerId: 2,
-    }
+      ...p1Props,
+      iconColor: "green",
+      playerId: 2,
+    };
 
     const refRounds = React.useRef<HTMLInputElement>(null);
     const refTiebreak = React.useRef<HTMLInputElement>(null);
 
-
     const handleSubmit = (event: React.FormEvent) => {
-        event.preventDefault();
-        const rounds = refRounds.current ? +refRounds.current.value : state.totalSets;
-        const tbValue = refTiebreak.current ? +refTiebreak.current.value : state.tiebrakValue;
-        dispatch(setGameSettings(score, rounds, tbValue, false, roundType, randomPlayerId ? randomPlayerId : 1));
-
-    }
+      event.preventDefault();
+      const rounds = refRounds.current
+        ? +refRounds.current.value
+        : state.totalSets;
+      const tbValue = refTiebreak.current
+        ? +refTiebreak.current.value
+        : state.tiebrakValue;
+      dispatch(
+        setGameSettings(
+          score,
+          rounds,
+          tbValue,
+          false,
+          roundType,
+          randomPlayerId ? randomPlayerId : 1
+        )
+      );
+    };
 
     const handleRoundType = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        setRoundType(+event.currentTarget.value);
-    }
+      setRoundType(+event.currentTarget.value);
+    };
 
-    const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        event.preventDefault();
-        const value = +event.target.value as 170|301|501|701|1001;
-        setScore(value);
-    }
+    const handleScoreOnchange = (
+      event: React.ChangeEvent<HTMLSelectElement>
+    ) => {
+      event.preventDefault();
+      const value = +event.target.value as 170 | 301 | 501 | 701 | 1001;
+      setScore(value);
+    };
 
+    const handleRandomStarterClick = (
+      event: React.MouseEvent<HTMLButtonElement>
+    ) => {
+      event.preventDefault();
 
-    const handleRandomStarterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        event.preventDefault();
-        
-
-        for (let index = 0; index < 1000; index++) {
-            let playerId: number = 1;
-                setTimeout(() => {
-                const rd = Math.floor(Math.random() * 100);
-                playerId = rd % 2 === 0 ? 1 : 2;
-                setRandOmplayerId(playerId);
-            },0)
-        }
-
-    }
+      for (let index = 0; index < 1000; index++) {
+        let playerId: number = 1;
+        setTimeout(() => {
+          const rd = Math.floor(Math.random() * 100);
+          playerId = rd % 2 === 0 ? 1 : 2;
+          setRandOmplayerId(playerId);
+        }, 500);
+      }
+    };
 
     return (
       <React.Fragment>
@@ -143,12 +165,14 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
               </Alert>
             </Col>
             <Col xs={1} className="text-center pt-5">
-              <Icons.ArrowLeftRight
-                color="white"
-                size={56}
-                className="btn btn-success rounded rounded-circle"
-                onClick={() => dispatch(switchPlayers())}
-              />
+              {state.player1 && state.player2 ? (
+                <Icons.ArrowLeftRight
+                  color="white"
+                  size={56}
+                  className="btn btn-danger rounded rounded-circle"
+                  onClick={() => dispatch(switchPlayers())}
+                />
+              ) : null}
             </Col>
             <Col xs={4}>
               <Alert
@@ -166,7 +190,12 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
           {state.player1 && state.player2 ? (
             <Row className="text-center mt-1 d-flex justify-content-center">
               <Col xs={4} className="text-end">
-                <Button onClick={handleRandomStarterClick} variant="warning" className="px-5 py-4" style={{width:300}}>
+                <Button
+                  onClick={handleRandomStarterClick}
+                  variant="success"
+                  className="px-5 py-4"
+                  style={{ width: 300 }}
+                >
                   <h1>Random starter</h1>
                 </Button>
               </Col>
@@ -174,16 +203,21 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                 xs={1}
                 className={randomPlayerId ? "visible text-center" : "invisible"}
               >
-                <Alert variant="info">
-                  <h3>
+                <Alert variant="info" className="py-5 mt-1">
+                  <h4>
                     {randomPlayerId === 2
                       ? state.player2?.name
                       : state.player1?.name}
-                  </h3>
+                  </h4>
                 </Alert>
               </Col>
               <Col xs={4} className="text-start">
-                <Button onClick={handleSubmit} variant="success" className="px-5 py-4" style={{width:300}}>
+                <Button
+                  onClick={handleSubmit}
+                  variant="success"
+                  className="px-5 py-4"
+                  style={{ width: 300 }}
+                >
                   <h1>Start Game</h1>
                 </Button>
               </Col>
@@ -191,12 +225,16 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
           ) : null}
         </Form>
         <Row>
-            <Col className="text-center mt-5">
-                <img src={t20} alt="Tripple 20" className="rounded rounded-circle"/>
-            </Col>
+          <Col className="text-center mt-5">
+            <img
+              src={t20}
+              alt="Tripple 20"
+              className="rounded rounded-circle"
+            />
+          </Col>
         </Row>
       </React.Fragment>
     );
-};
+  };
 
 export default Five0OneGameSettings;

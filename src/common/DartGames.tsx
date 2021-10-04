@@ -1,5 +1,5 @@
 import React from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row, Tab, Tabs } from "react-bootstrap";
 import { Link } from "react-router-dom";
 // import AdobeStock4 from '../images/AdobeStock_74500319.jpeg';
 // import AdobeStock5 from '../images/AdobeStock_81005666.jpeg';
@@ -86,39 +86,62 @@ const DartGames = () => {
           <Col>
             <h1>Dart Games</h1>
             <p>Welcome to Dartgames.</p>
-            <Link to="/mickeymouse" className="btn btn-default text-white">
-              <h3>Mickey Mouse</h3>
-            </Link>
-            <p>
-              Curabitur nisl magna, eleifend id vehicula vitae, ornare vitae
-              lacus. Quisque rutrum, libero nec dictum vestibulum, augue erat
-              eleifend leo, at sodales velit velit vitae sapien. Donec ut
-              euismod nisl. Proin varius ultricies tempus. Integer tempor
-              vulputate dolor, quis finibus libero luctus maximus. Fusce blandit
-              euismod laoreet. Morbi molestie condimentum pharetra. Nullam
-              commodo augue lorem. In hac habitasse platea dictumst. Sed
-              molestie arcu turpis, tempus faucibus diam sollicitudin sed. Proin
-              at augue sed ipsum convallis lacinia a vitae augue. Morbi at
-              malesuada lacus, et rhoncus quam.
-            </p>
-            <Link to="/game501" className="btn btn-default text-white">
-              <h3>501</h3>
-            </Link>
-            <p>
-              Rules for How to Play 501 Darts The game starts by either flipping
-              a coin or closest to the bulls eye to determine who goes first.
-              Going first does have an advantage in this game as the first one
-              to go out will win the game without the opponent having a chance
-              to rebuttal. Each team will throw 3 darts per round but you must
-              score a double by hitting any number on the very outside ring or
-              the inner bulls eye to start the game and to end the game. Your
-              first double does count as a score but no other throws before you
-              hit your first double will count. Most players typically have a
-              strategy of aiming for triple 20s during the middle of the game
-              instead of going for a bulls eye.
-            </p>
           </Col>
-          <div className="footer mt-5 border-0 border-top">©2021 Martin Moesby</div>
+        </Row>
+        <Row>
+          <Tabs
+            defaultActiveKey="mickeymouse"
+            id="uncontrolled-tab-example"
+            className="mb-3"
+          >
+            <Tab eventKey="mickeymouse" title="Mickey Mouse" tabClassName="text-white bg-transparent">
+              <Link to="/mickeymouse" className="btn btn-link text-white">
+                <h3>Mickey Mouse</h3>
+              </Link>
+              <p>
+                In Mickey Mouse dart, you must close out the numbers from twelve
+                to twenty, as well as, any three doubles, triples, and the
+                bullseye. To close out a number means to hit it three times. The
+                hits do not need to be in the same round. Each player will take
+                turns throwing their three darts in an attempt to close out all
+                the numbers. Any dart that lands in a double or triple of an
+                open number may be used to close out that number or used towards
+                closing doubles and triples. If a double or triple is used to
+                help close out a number, it is worth two or three points
+                respectively. Play continues until one of the players closes out
+                all of their numbers
+              </p>
+            </Tab>
+            <Tab eventKey="501" title="501" tabClassName="text-white bg-transparent">
+              <Link to="/game501" className="btn btn-link text-white">
+                <h3>501</h3>
+              </Link>
+              <p>
+                To play 501 darts the rules are simple, both players or teams
+                start with a score of 501 points. Each player then takes
+                alternating turns at throwing their darts at the dartboard. The
+                points scored are removed from the total, and then the opposing
+                player/team does the same. The first to reach zero wins the
+                game. To complete the game you must double-out. This adds a bit
+                more skill to the game as well as strategy when it comes to
+                planning a finish. Usually, a coin is tossed to determine the
+                starting order. Alternatively, you can each throw a dart at the
+                board and whoever has the closest dart to the bullseye starts
+                first.
+              </p>
+              <p>
+                To win the game, you have to double-out. When doubling-in, you
+                are free to hit any double target on the board to get things
+                started. When doubling out, you need to hit a double that will
+                land you precisely on zero points to win the game. It is
+                essential that you do not hit more points than what you have
+                remaining, this will result in a bust, and your turn will be
+                over. The center bull is the highest target you can double-out
+                on, being worth 50 points. After that would be the double 20
+                with is worth 40 points.
+              </p>
+            </Tab>
+          </Tabs>
         </Row>
       </Container>
     </React.Fragment>

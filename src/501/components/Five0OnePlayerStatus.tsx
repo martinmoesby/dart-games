@@ -30,7 +30,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     return (
         <React.Fragment>
-            <div className={activePlayerId !== player.id ? "position-relative" : "position-relative border rounded border-danger bg-black"}>
+            <div className={activePlayerId !== player.id ? "position-relative" : "position-relative border rounded border-warning bg-black"}>
 
                 {/* <Curtain bg="#f00" opacity={0.1} visible={activePlayerId === player.id} /> */}
 
@@ -52,7 +52,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                             </span>
                         </div>
                         
-                        <div className="col-2 text-end" style={{height:160}}>
+                        <div className="col-6 text-end" style={{height:160}}>
                             {player.scores.filter(flt => {
                                 return flt.setId === currentSet
                             }
@@ -67,7 +67,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                 <div className="row mt-1 px-4">
                     <div className="col-12 d-flex justify-content-between">
                         <div className="col-6 text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
-                        <div className="col-2 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
+                        <div className="col-6 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
                     </div>
                 </div>
 
