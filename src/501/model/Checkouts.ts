@@ -16,17 +16,17 @@ export class ChekcoutScore  {
 
 export class CheckoutValue  {
     value:number = 0;
-    scores:ChekcoutScore[] = [];
+    scores:ChekcoutScore[]|null = [];
 
 
-    constructor (value:number, scores:ChekcoutScore[]) {
+    constructor (value:number, scores:ChekcoutScore[]|null) {
         this.value=value;
         this.scores = scores;
     }
 
 
     toString = () => {
-        return this.scores.map(item => {
+        return this.scores?.map(item => {
             return `${item.toString()} `;
         }).reduce((total:string, current:string, index:number) => {
             return total + ' ' + current;
@@ -41,20 +41,20 @@ export class Checkout {
         this.initCheckouts();
     }
 
-    getCheckOut = (value:number) : string|null => {
+    getCheckOut = (value:number) : string|null|undefined => {
 
         this.initCheckouts();
 
         const checkout = this.checkouts.filter(flt => {
             return flt.value === value;
         });
-        try {
-        if (checkout.length === 0) return null;
 
-        return checkout[0].toString();
-        } catch (error) {
-        console.error(error);
-        return null;
+        try {
+            if (checkout.length === 0) return null;
+                return checkout[0].toString();
+            } 
+        catch (error) {
+            return null;
         }
 
     }
@@ -201,7 +201,15 @@ export class Checkout {
         this.checkouts.push(new CheckoutValue(43,[ new ChekcoutScore(3,""),new ChekcoutScore(20,"D")]));
         this.checkouts.push(new CheckoutValue(42,[ new ChekcoutScore(10,""),new ChekcoutScore(16,"D")]));
         this.checkouts.push(new CheckoutValue(41,[ new ChekcoutScore(9,""),new ChekcoutScore(16,"D")]));
-
+        for (let index = 40; index > 1; index--) {
+            if (index % 2 === 0) {
+                this.checkouts.push(new CheckoutValue(index,[new ChekcoutScore(index/2,"D")]));
+            }
+            else
+            {
+                this.checkouts.push(new CheckoutValue(index,[new ChekcoutScore(index-1,""), new ChekcoutScore((index-1)/2,"D")]));
+            }
+        }
     }
     
 }
