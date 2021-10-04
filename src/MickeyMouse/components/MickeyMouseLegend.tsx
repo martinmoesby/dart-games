@@ -45,7 +45,7 @@ const MickeyMouseLegend: React.FC = () => {
                 <LegendItem text="B" />
                 </div>
                 
-                <button className={switchButtonVIsibleClasses} style={{marginTop:12}} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
+                <button className={switchButtonVIsibleClasses} style={{marginTop:10}} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
                     {state.ActivePlayer === 2 ?
                     <Icons.ArrowRightCircle size="48" color="lime" /> :
                     <Icons.ArrowLeftCircle size="48" color="lime" />

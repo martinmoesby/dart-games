@@ -17,7 +17,6 @@ class Five0OneDataservice {
     
     getAll() {
         const data = db.five0onegames();
-        console.log(data);
         return data;
     }
 
