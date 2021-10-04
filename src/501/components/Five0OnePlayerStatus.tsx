@@ -6,13 +6,14 @@ import ScoreListItem from './ScoreListItem';
 interface IPlayerStatusProps {
     player: IPlayer,
     activePlayerId: number,
-    currentSet: number
+    currentSet: number,
+    setOver:boolean
 }
 
 const PlayerStatus = (props: IPlayerStatusProps) => {
 
 
-    const { player, currentSet, activePlayerId } = props;
+    const { player, currentSet, activePlayerId, setOver } = props;
 
     const checkOutClass = new Checkout();
     
@@ -30,7 +31,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     return (
         <React.Fragment>
-            <div className={activePlayerId !== player.id ? "position-relative" : "position-relative border rounded border-warning bg-black"}>
+            <div className={activePlayerId !== player.id || setOver ? "position-relative" : "position-relative border rounded border-warning bg-black"}>
 
                 {/* <Curtain bg="#f00" opacity={0.1} visible={activePlayerId === player.id} /> */}
 
@@ -39,7 +40,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                     {/* <div className="col-2">
                         {player.id === props.activePlayerId ? <Icons.StarFill size={48} color="lime" /> : null }
                     </div> */}
-                    <div className={activePlayerId === player.id ? "col text-success" : "col text-muted"}><h1 style={activePlayerId === player.id ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1></div>
+                    <div className={activePlayerId === player.id && !setOver ? "col text-success" : "col text-muted"}><h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1></div>
                     <div className="col-2 text-right text-info h5">({player.handicap})</div>
                 </div>
 

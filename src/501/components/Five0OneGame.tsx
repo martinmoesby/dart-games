@@ -134,6 +134,7 @@ const Five0OneGame = () => {
                     player={player1!}
                     activePlayerId={activePlayerId}
                     currentSet={state.activeSet}
+                    setOver={state.roundOver}
                   />
                 </Col>
                 <Col xs={6}>
@@ -141,6 +142,7 @@ const Five0OneGame = () => {
                     player={player2!}
                     activePlayerId={activePlayerId}
                     currentSet={state.activeSet}
+                    setOver={state.roundOver}
                   />
                 </Col>
               </Row>
@@ -155,7 +157,7 @@ const Five0OneGame = () => {
                     onClick={handleNewRound}
                     autoFocus
                   >
-                    <h1>Next set...</h1>
+                    <h1>Next set</h1>
                   </Button>
                 </Col>
               </Row>
