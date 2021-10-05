@@ -3,8 +3,6 @@ import { ITarget } from '../model/Target';
 import { MickyMouseContext } from '../state/context';
 import UserTargets from './UserTargets';
 import Curtain from '../../common/Curtain';
-import { newGame } from '../state/reducer';
-import * as Icons from 'react-bootstrap-icons';
 
 interface ITargetListProps {
     playerid: number,
@@ -13,7 +11,7 @@ interface ITargetListProps {
 
 const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
 
-    const { state: { player1}, state:{player2}, dispatch } = useContext(MickyMouseContext);
+    const { state: { player1}, state:{player2} } = useContext(MickyMouseContext);
 
     const { playerid, active } = props;
     
@@ -31,9 +29,8 @@ const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
                 <Curtain bg="#FFF" opacity={0.135} visible={active} />
                 
                 <div className="row justify-content-between" style={{margin:0, padding:0}}>
-                    <div className="col-8"><h1 style={ active ? {color:"lime"} :{color:"#CCC"} }>{player?.name}</h1></div>
-                    <div className="col-1 rounded bg-white text-black text-center" title="Nuværende score"><h1>{player?.wonSets}</h1></div>
-                    <div className="col-1 offset-md-2" title="Afbryd spil?"><Icons.XSquareFill color="red" size="36" onClick={() => dispatch(newGame())} /></div>
+                    <div className="col-8 col-sm-6"><h1 style={ active ? {color:"lime"} :{color:"#CCC"} }>{player?.name}</h1></div>
+                    <div className="col-2 col-sm-3 text-start" title="Nuværende score"><h1 style={ active ? {color:"lime"} :{color:"#CCC"}}>{player?.wonSets}</h1></div>
                 </div>
                 <div >
                 { targets?.sort((a:ITarget,b:ITarget) => a.id - b.id).map((targetObj:ITarget, index:number) => {

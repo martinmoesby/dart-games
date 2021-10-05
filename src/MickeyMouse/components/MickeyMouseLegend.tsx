@@ -2,7 +2,6 @@ import * as React from 'react';
 import * as Icons from 'react-bootstrap-icons';
 import { MickyMouseContext } from '../state/context';
 import { switchPlayer } from '../state/reducer';
-import { Status } from '../../common/Status';
 
 interface ILegendProps {
     text: string | number
@@ -32,12 +31,10 @@ const MickeyMouseLegend: React.FC = () => {
         );
     };
 
-    const switchButtonVIsibleClasses = `btn mt-5" ${state.GameStatus === Status.InProgress ? "visible" : "invisible" }`;
-
     return (
         <React.Fragment>
-            <div className="col-auto bg-black rounded pb-2 text-center">
-                <div className="h5 text-warning pt-2 mb-5">{state.CurrentRound} of {state.TotalRounds}</div>
+            <div className="col-auto bg-black rounded pb-3 text-center">
+                <div className="h5 text-warning pt-3" style={{marginBottom:40}}>{state.CurrentRound}/{state.TotalRounds}</div>
                 <div className="text-white" >
                 {middleColum}
                 <LegendItem text="D" />
@@ -45,10 +42,10 @@ const MickeyMouseLegend: React.FC = () => {
                 <LegendItem text="B" />
                 </div>
                 
-                <button className={switchButtonVIsibleClasses} style={{marginTop:10}} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
+                <button className="btn btn-link" style={{marginTop:10, padding:0, paddingBottom:10}} onClick={() => dispatch(switchPlayer(state.ActivePlayer=== 1 ? 2 :1))}>
                     {state.ActivePlayer === 2 ?
-                    <Icons.ArrowRightCircle size="48" color="lime" /> :
-                    <Icons.ArrowLeftCircle size="48" color="lime" />
+                    <Icons.ArrowRightCircle size="44" color="lime" /> :
+                    <Icons.ArrowLeftCircle size="44" color="lime" />
                     }
                     
                 </button>

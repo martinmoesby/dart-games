@@ -37,6 +37,8 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
 
         case ActionType.HitPlayerTarget:
 
+            const hitTargetState = {...state}
+
             const newTargets = (action.payload.playerid === 1
                 ? [...state.player1!.targets]
                 : [...state.player2!.targets]);
@@ -55,34 +57,32 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
               /// check if there is a round winner....
               if (newTargets.filter(tg=> {return tg.count > 0}).length === 0) {
                 // update the current round counter
-                state.CurrentRound++;
+                hitTargetState.CurrentRound++;
+
+                // reset Players targetlists
+                hitTargetState.player1!.targets = initPlayerTargets(hitTargetState.player1!);
+                hitTargetState.player2!.targets = initPlayerTargets(hitTargetState.player2!);
+
                 // Check for the round winner
-                if (action.payload.playerid === 1) {
-                    state.LastRoundWinner = state.player1;
-                    state.player1!.wonSets++;
-                    // check if player has won at least half of the total rounds rounds
-                    if (state.player1!.wonSets > state.TotalRounds / 2) {
-                        state.GameStatus = Status.FInished;
-                        state.winner = state.player1!
-                        return {...state}
-                    }                    
-                    state.player1!.targets = initPlayerTargets(state.player1!);
-                    state.player2!.targets = initPlayerTargets(state.player2!);
-                }
-                if (action.payload.playerid === 2) {
-                    state.LastRoundWinner = state.player2;
-                    state.player2!.wonSets++;
-                    if (state.player2!.wonSets > state.TotalRounds / 2) {
-                        state.GameStatus = Status.FInished;
-                        state.winner = state.player2!
-                        return {...state}
-                    }
-                    state.player1!.targets = initPlayerTargets(state.player1!);
-                    state.player2!.targets = initPlayerTargets(state.player2!);
-                }
+                hitTargetState.LastRoundWinner = action.payload.playerid === 1 ? state.player1 : state.player2;
 
-                return {...state}
-
+                // increase wonsets
+                if (action.payload.playerid === 1 ) 
+                  hitTargetState.player1!.wonSets++ 
+                  else  hitTargetState.player2!.wonSets++ ;
+                
+                // check if player 1 has won at least half of the total rounds rounds
+                if (hitTargetState.player1!.wonSets > hitTargetState.TotalRounds / 2) {
+                  hitTargetState.GameStatus = Status.FInished;
+                  hitTargetState.winner = hitTargetState.player1!
+                }                    
+                // check if player 2 has won at least half of the total rounds rounds
+                if (hitTargetState.player2!.wonSets > hitTargetState.TotalRounds / 2) {
+                    hitTargetState.GameStatus = Status.FInished;
+                    hitTargetState.winner = hitTargetState.player2!
+                  }
+                // return the updated shallow copy state
+                  return hitTargetState;
               }
 
               const newState: IMickeyMouseGameState = { ...state }; // shallow copy
@@ -147,6 +147,7 @@ export function mickeyMousGameReducer(state: IMickeyMouseGameState, action: Mick
         case ActionType.StartGame:
           return {
             ...state,
+            TotalRounds:action.payload,
             GameStatus:Status.InProgress
           }
         default:
@@ -221,8 +222,9 @@ export const resetGame = (winner:IPlayer) : ResetGame => ({
     payload:{roundWinner: winner}
 });
 
-export const newGame = () : NewGame => ({
-    type: ActionType.NewGame
+export const newGame = (noOfRounds:number) : NewGame => ({
+    type: ActionType.NewGame,
+    payload:noOfRounds
 });
 
 export const switchPlayer = (playerid:number) : SwitchPlayer => ({
@@ -230,6 +232,7 @@ export const switchPlayer = (playerid:number) : SwitchPlayer => ({
   payload:playerid
 });
 
-export const startGame = () :StartGame => ({
-  type:ActionType.StartGame
+export const startGame = (noOfRounds:number) :StartGame => ({
+  type:ActionType.StartGame,
+  payload:noOfRounds
 });

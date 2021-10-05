@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { Alert, Button, Col, Form, FormControl, InputGroup, Row } from 'react-bootstrap';
+import { Alert, Button, Col, FormControl, InputGroup, Row } from 'react-bootstrap';
 import { MickyMouseContext } from '../state/context';
-import { setGameSettings, startGame } from '../state/reducer';
+import { startGame } from '../state/reducer';
 import UserInput, { IUserInputProps } from './UserInput';
 import t20 from '../../images/AdobeStock_74500319.jpeg';
 export interface IMickeyMouseGameSettingsProps {
@@ -17,15 +17,25 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
     const setsInputRef = React.useRef<HTMLInputElement>(null);
     const hitsInputRef = React.useRef<HTMLInputElement>(null);
 
-    const handleSubmit = (event:React.FormEvent) => {
-        event.preventDefault()
-        if (setsInputRef.current)
-            dispatch(setGameSettings(+setsInputRef.current.value))
-    }
+    // const handleSubmit = (event:React.FormEvent) => {
+    //     event.preventDefault()
+    //     if (setsInputRef.current)
+    //         dispatch(setGameSettings(+setsInputRef.current.value))
+    // }
 
     const handleStartGameClick = (event:React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        dispatch(startGame());
+
+        console.log(setsInputRef.current!.value);
+
+        if (setsInputRef.current)
+        {
+            dispatch(startGame(+setsInputRef.current.value));
+        } 
+        else
+        {
+            dispatch(startGame(1));
+        }
     }
     
     const p1Props: IUserInputProps = {
@@ -54,25 +64,22 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
                     <UserInput {...p2Props} />
                 </Col>
             </Row>
-            <Form onSubmit={handleSubmit}>
-                <Row className="mb-2">
-                    <Col xs={6}>
-                        <InputGroup>
-                            <InputGroup.Text>Legs (1-11)?</InputGroup.Text>
-                            <FormControl min="1" max="11" type="number" ref={setsInputRef} id="gamesets" placeholder="1" />
-                        </InputGroup>
+            <Row className="mb-2">
+                <Col xs={6}>
+                    <InputGroup>
+                        <InputGroup.Text>Legs (1-11)?</InputGroup.Text>
+                        <FormControl min="1" max="11" type="number" ref={setsInputRef} id="gamesets" placeholder="1" />
+                    </InputGroup>
 
-                    </Col>
-                    <Col xs={6}>
-                        <InputGroup>
-                            <InputGroup.Text>Darts required (3-7):</InputGroup.Text>
-                            <FormControl ref={hitsInputRef} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3" />
-                        </InputGroup>
-                    </Col>
+                </Col>
+                <Col xs={6}>
+                    <InputGroup>
+                        <InputGroup.Text>Darts required (3-7):</InputGroup.Text>
+                        <FormControl ref={hitsInputRef} min="3" max="7" type="number" className="form-control" id="targethits" placeholder="3" />
+                    </InputGroup>
+                </Col>
 
-                </Row>
-            
-            </Form>
+            </Row>
             <Row className="mt-4">
                 <Col xs={6} className="px-4">
                     <Alert variant="success" className={state.player1 ? "visible" : "invisible"}>

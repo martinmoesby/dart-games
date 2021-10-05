@@ -27,6 +27,7 @@ export interface SetPlayer2 {
 // This starts the game with o sets pr player and a full set of targets for each player
 export interface StartGame {
     type: ActionType.StartGame;
+    payload:number
 }
 
 export interface SetGameSettings {
@@ -61,7 +62,8 @@ export interface SwitchPlayer {
 }
 
 export interface NewGame {
-    type:ActionType.NewGame
+    type:ActionType.NewGame,
+    payload:number
 }
 
 export type MickeyMouseGameActions = SetPlayer1 | SetPlayer2 | StartGame | SetPlayerTarget | HitPlayerTarget | RemoveTargetHit| ResetGame | SetGameSettings | NewGame |SwitchPlayer;

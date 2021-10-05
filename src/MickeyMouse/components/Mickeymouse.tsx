@@ -33,12 +33,12 @@ const MickeyMouse: React.FC = () => {
                                 <MickeyMouseGameSettings />
                             :
                             <React.Fragment>
-                                <div className="col-12 text-center my-5 py-5"> 
+                                <div className="col-12 text-center my-5 py-5 text-light"> 
                                     <Icons.TrophyFill size="128" color="Gold" />
-                                    <h1 className="mt-4">Vinder: {state.winner!.name}</h1>
+                                    <h1 className="mt-4">Winner: {state.winner!.name}</h1>
                                 </div>
                                 <div className="text-center">
-                                    <button onClick={() => dispatch(newGame())} className="btn btn-success btn-lg m-4 p-4">NYT SPIL</button>
+                                    <button onClick={() => dispatch(newGame(state.TotalRounds))} className="btn btn-success btn-lg m-4 p-4">New game</button>
                                 </div>
                             </React.Fragment>
                             }
