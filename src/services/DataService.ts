@@ -1,4 +1,4 @@
-import { push, remove, update, child } from "firebase/database";
+import { push, remove, update, child, get } from "firebase/database";
 import { IFive0OneGameState } from "../501/state/state";
 import database  from "./Firebase";
 
@@ -16,7 +16,7 @@ const db = new database();
 class Five0OneDataservice {
     
     getAll() {
-        const data = db.five0onegames();
+        const data = get(db.five0onegames());
         return data;
     }
 
