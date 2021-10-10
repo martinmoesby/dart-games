@@ -14,12 +14,14 @@ import {
   StartGame,
   SwitchPlayers,
 } from "./actions";
+
 import { IFive0OneGameState, initialFive0OneGameState } from "./state";
 
 export function five0OneGameReducer(
   state: IFive0OneGameState,
   action: Five0OneGameActions
 ): IFive0OneGameState {
+  
   switch (action.type) {
     case ActionType.SetPlayer:
       const setPlayerState = { ...state };
