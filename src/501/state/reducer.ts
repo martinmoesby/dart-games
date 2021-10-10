@@ -8,6 +8,7 @@ import {
   NewGame,
   NewRound,
   NextGame,
+  RemoveLastScore,
   SetGameSettings,
   SetPlayer,
   StartGame,
@@ -202,6 +203,37 @@ export function five0OneGameReducer(
         swithPlayerState.player1 =  tempPlayer;
         return swithPlayerState;
       
+    case ActionType.RemoveLastScore:
+        console.log("Reducer state before removed score:", state);
+        
+        const p1:IPlayer = {...state.player1!};
+        const p1Scores = [...state.player1!.scores];
+        const p2 = {...state.player2!};
+        const p2Scores = [...state.player2!.scores];
+        const activeplayerId = state.activePlayerId === 1 ? 2 :1;
+
+        if (state.activePlayerId === 1) {
+          const removedItem = p2Scores.pop();
+          p2.currentScore = p2.currentScore! + removedItem!.value;
+          p2.scores={...p2Scores};
+
+        } else if (state.activePlayerId === 2 ) {
+          
+          const removedItem = p1Scores.pop();
+          p1.currentScore! = p1.currentScore!+removedItem!.value;
+          p1.scores={...p1Scores};
+
+
+        }
+        
+        const removeScoreState = {
+          ...state,
+          activePlayerId: activeplayerId,
+          player1: { ...p1, scores: [ ...p1Scores ] },
+          player2: { ...p2, scores: [ ...p2Scores ] },
+        };
+        console.log("Reducer state after removed score:", removeScoreState);
+        return removeScoreState;
     default:
       return state;
   }
@@ -306,4 +338,8 @@ export const newGame = (): NewGame => ({
 
 export const switchPlayers = (): SwitchPlayers => ({
   type: ActionType.SwitchPlayer,
+});
+
+export const removeLastScore = (): RemoveLastScore =>({
+  type: ActionType.RemoveLastScore
 });

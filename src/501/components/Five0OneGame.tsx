@@ -10,7 +10,7 @@ import {
 import { Status } from "../../common/Status";
 import { Checkout } from "../model/Checkouts";
 import { Five0OneContext } from "../state/context";
-import { addPlayerScore, newRound } from "../state/reducer";
+import { addPlayerScore, newRound, removeLastScore } from "../state/reducer";
 import PlayerStatus from "./Five0OnePlayerStatus";
 import ScoreList from "./ScoreList";
 
@@ -28,8 +28,10 @@ const Five0OneGame = () => {
   const { state, dispatch } = React.useContext(Five0OneContext);
   const { player1, player2, activePlayerId } = state;
 
+  console.log("Active player in Main", activePlayerId);
 
   const checkouts = new Checkout();
+
 
 
   const handleKeyPress = (event: React.KeyboardEvent) => {
@@ -129,7 +131,17 @@ const Five0OneGame = () => {
     const wonByPlayer = player1!.currentScore === 0 ? player1! : player2!;
     dispatch(newRound(wonByPlayer));
   };
+  const showCancelScoreButton = ():boolean => {
+    if (state.activePlayerId === 1)
+        return state.player2!.scores.length > 0;
+    if (state.activePlayerId === 2)
+        return state.player1!.scores.length > 0;
+    return false;
+  }
 
+  const cancelLastScore = () => {
+      dispatch(removeLastScore())
+  }
   return (
     <React.Fragment>
       <Container fluid={true}>
@@ -189,6 +201,7 @@ const Five0OneGame = () => {
                     }
                     autoFocus
                   />
+                {showCancelScoreButton() ? <Row className="mt-1"><Col xs={12} className="text-center" ><Button onClick={cancelLastScore} variant="danger" className="btn btn-sm" title="WARNING - use with CARE!!!" >Undo {activePlayerId === 1 ? player2!.name : player1!.name}'s last score</Button></Col></Row> : null}
                   <Overlay
                     target={scoreValue.current}
                     show={alert.showAlert}

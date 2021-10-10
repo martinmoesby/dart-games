@@ -10,6 +10,7 @@ export enum ActionType {
     NextRound,
     NextGame,
     NewGame,
+    RemoveLastScore
 }
 
 export interface SetPlayer {
@@ -53,4 +54,8 @@ export interface NextGame {
     type: ActionType.NextGame
 }
 
-export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame | SwitchPlayers | NextGame |NewGame;
+export interface RemoveLastScore {
+    type:ActionType.RemoveLastScore,
+}
+
+export type Five0OneGameActions = SetPlayer | AddGameScore | SetGameSettings | NewRound | StartGame | SwitchPlayers | NextGame |NewGame | RemoveLastScore;

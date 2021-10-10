@@ -25,7 +25,10 @@ const ScoreItem = (score:IScore) => {
 
 const ScoreList:React.FC<IScoreListProps> = (props:IScoreListProps) => {
 
-    const { state } = React.useContext(Five0OneContext);
+    const { state} = React.useContext(Five0OneContext);
+    const { setId } = props;
+
+
 
     const scores = props.playerId === 1 ? state.player1!.scores : state.player2!.scores;
 
@@ -33,11 +36,12 @@ const ScoreList:React.FC<IScoreListProps> = (props:IScoreListProps) => {
         <React.Fragment>
             {
                 scores.filter(fltr => {
-                    return fltr.setId === props.setId
+                    return fltr.setId === setId
                 }).map((sc, index) => {
                     return <ScoreItem key={index} {...sc} />
                 })
             }
+
         </React.Fragment>
 
     )
