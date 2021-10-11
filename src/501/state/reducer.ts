@@ -52,6 +52,7 @@ export function five0OneGameReducer(
         tiebrakValue: action.payload.tiebreak,
         roundsTypeBestOf: action.payload.roundsType,
         tiebreakAllRounds: action.payload.tiebreakAllROunds,
+        showSuggestions: action.payload.showSuggestions,
         status: Status.InProgress,
         player1: {
           ...state.player1!,
@@ -308,7 +309,8 @@ export const setGameSettings = (
   tiebreak: number,
   tiebreakAllROunds: boolean,
   roundsType: number,
-  startPlayerId: number
+  startPlayerId: number,
+  showSuggestions:boolean
 ): SetGameSettings => ({
   type: ActionType.SetGameSettings,
   payload: {
@@ -318,6 +320,7 @@ export const setGameSettings = (
     tiebreakAllROunds,
     roundsType,
     startPlayerId,
+    showSuggestions
   },
 });
 

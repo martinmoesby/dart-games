@@ -79,7 +79,7 @@ export class Checkout {
         this.checkouts.push( new CheckoutValue(161,[ new ChekcoutScore(20,"T"),new ChekcoutScore(17,"T"), new ChekcoutScore("Bull","D") ]));
         this.checkouts.push( new CheckoutValue(160,[ new ChekcoutScore(20,"T"),new ChekcoutScore(20,"T"), new ChekcoutScore(20,"D") ]));
 
-        this.checkouts.push( new CheckoutValue(158,[ new ChekcoutScore(20,"T"),new ChekcoutScore(16,"T"), new ChekcoutScore("Bull","D") ]));
+        this.checkouts.push( new CheckoutValue(158,[ new ChekcoutScore(20,"T"),new ChekcoutScore(20,"T"), new ChekcoutScore(19,"D") ]));
         this.checkouts.push( new CheckoutValue(157,[ new ChekcoutScore(20,"T"),new ChekcoutScore(19,"T"), new ChekcoutScore(20,"D") ]));
         this.checkouts.push( new CheckoutValue(156,[ new ChekcoutScore(20,"T"),new ChekcoutScore(20,"T"), new ChekcoutScore(18,"D") ]));
         this.checkouts.push( new CheckoutValue(155,[ new ChekcoutScore(20,"T"),new ChekcoutScore(19,"T"), new ChekcoutScore(19,"D") ]));

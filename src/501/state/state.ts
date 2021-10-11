@@ -11,6 +11,7 @@ export interface IFive0OneGameState {
     status : Status,
     tiebrakValue: number,
     tiebreakAllRounds : boolean,
+    showSuggestions:boolean,
     roundsTypeBestOf : number, // 0 = BestOf, 1 = AllROunds
     roundOver:boolean,
     roundStartPlayerId:number
@@ -27,6 +28,7 @@ export const initialFive0OneGameState: IFive0OneGameState = {
     status: Status.NotStarted,
     tiebrakValue:171,
     tiebreakAllRounds:false,
+    showSuggestions:true,
     roundsTypeBestOf:0,
     roundOver:false,
     roundStartPlayerId:1,

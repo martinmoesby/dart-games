@@ -23,6 +23,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
     const { state, dispatch } = React.useContext(Five0OneContext);
     const [score, setScore] = React.useState<170 | 301 | 501 | 701 | 1001>(501);
     const [roundType, setRoundType] = React.useState<number>(0);
+    const [showSuggestions, setShowSuggestions] = React.useState<boolean>(true);
     const [randomPlayerId, setRandOmplayerId] = React.useState<number | null>(
       null
     );
@@ -58,7 +59,8 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
           tbValue,
           false,
           roundType,
-          randomPlayerId ? randomPlayerId : 1
+          randomPlayerId ? randomPlayerId : 1,
+          showSuggestions
         )
       );
     };
@@ -139,6 +141,15 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
                 </Form.Select>
               </InputGroup>
             </Col>
+          </Row>
+          <Row className="mb-2 d-flex justify-content-center">
+              <Col xs={4}>
+                <InputGroup>
+                  <InputGroup.Checkbox onChange={() => setShowSuggestions(!showSuggestions)} checked={showSuggestions}/>
+                  <InputGroup.Text >Show check out suggestions</InputGroup.Text> 
+                </InputGroup>
+              </Col>
+              <Col xs={5}>&nbsp;</Col>
           </Row>
 
           {/* <Row>

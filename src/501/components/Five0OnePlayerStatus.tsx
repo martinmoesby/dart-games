@@ -7,7 +7,8 @@ interface IPlayerStatusProps {
     player: IPlayer,
     activePlayerId: number,
     currentSet: number,
-    setOver:boolean
+    setOver:boolean,
+    showSuggestions:boolean
 }
 
 const PlayerStatus = (props: IPlayerStatusProps) => {
@@ -28,6 +29,8 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
         lastScore = currentSetScores[currentSetScores.length - 1].value
         totalDarts = currentSetScores.reduce((sum, current) => sum + current.darts, 0);
     }
+
+    console.log(props.showSuggestions, player.currentScore>41);
 
     return (
         <React.Fragment>
@@ -75,9 +78,9 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                 <div className="row my-1">
                     <div className="text-center text-warning" style={{ fontSize: "14rem" }}>{player.currentScore}</div>
                 </div>
-                <div className="row my-1">
+                {props.showSuggestions && player.currentScore>41 ? <div className="row my-1">
                     <div className="text-center text-info h1">{checkoutText ? `Suggestion - ${checkoutText}`: null}</div>
-                </div>
+                </div> : null}
             </div>
         </React.Fragment>
     );

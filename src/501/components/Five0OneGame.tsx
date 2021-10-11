@@ -125,6 +125,11 @@ const Five0OneGame = () => {
       }
       scoreValue.current!.value = "";
     }
+    if (event.key === "-" && showCancelScoreButton())  {
+      event.preventDefault();
+      scoreValue.current!.value="";
+      dispatch(removeLastScore());
+    }
   };
 
   const handleNewRound = () => {
@@ -139,9 +144,9 @@ const Five0OneGame = () => {
     return false;
   }
 
-  const cancelLastScore = () => {
-      dispatch(removeLastScore())
-  }
+  // const cancelLastScore = () => {
+  //     dispatch(removeLastScore())
+  // }
   return (
     <React.Fragment>
       <Container fluid={true}>
@@ -159,6 +164,7 @@ const Five0OneGame = () => {
                     activePlayerId={activePlayerId}
                     currentSet={state.activeSet}
                     setOver={state.roundOver}
+                    showSuggestions = {state.showSuggestions}
                   />
                 </Col>
                 <Col xs={6}>
@@ -167,6 +173,7 @@ const Five0OneGame = () => {
                     activePlayerId={activePlayerId}
                     currentSet={state.activeSet}
                     setOver={state.roundOver}
+                    showSuggestions = {state.showSuggestions}
                   />
                 </Col>
               </Row>
@@ -201,7 +208,7 @@ const Five0OneGame = () => {
                     }
                     autoFocus
                   />
-                {showCancelScoreButton() ? <Row className="mt-1"><Col xs={12} className="text-center" ><Button onClick={cancelLastScore} variant="danger" className="btn btn-sm" title="WARNING - use with CARE!!!" >Undo {activePlayerId === 1 ? player2!.name : player1!.name}'s last score</Button></Col></Row> : null}
+                {showCancelScoreButton() ? <Row className="mt-1"><Col xs={12} className="text-center" ><span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span></Col></Row> : null}
                   <Overlay
                     target={scoreValue.current}
                     show={alert.showAlert}
