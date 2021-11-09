@@ -1,7 +1,7 @@
 import React from 'react';
-import { useHistory } from 'react-router-dom';
-import { Auth0Provider } from '@auth0/auth0-react';
-
+import { Route, RouteProps, useHistory  } from "react-router-dom";
+import { Auth0Provider , withAuthenticationRequired } from "@auth0/auth0-react";
+import { Spinner } from 'react-bootstrap';
 
 const AuthProvider:React.FC = ({children}) => {
 
@@ -26,3 +26,13 @@ const AuthProvider:React.FC = ({children}) => {
 }
 
 export default AuthProvider;
+
+
+export const ProtectedRoute:React.FC<RouteProps> = ({ component, ...args }) => (
+  <Route
+    component={withAuthenticationRequired(component!, {
+      onRedirecting: () => <Spinner variant="primary" size="sm" animation="border" />,
+    })}
+    {...args}
+  />
+);

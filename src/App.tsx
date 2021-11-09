@@ -1,6 +1,6 @@
-import React from "react";
-import { BrowserRouter as Router,Link,Route, Switch } from "react-router-dom";
-import { Container, Nav } from "react-bootstrap";
+import React, { useReducer } from "react";
+import { BrowserRouter as Router, Link, Route, Switch } from "react-router-dom";
+import { Container } from "react-bootstrap";
 import * as Icons from 'react-bootstrap-icons';
 
 import About from "./common/About";
@@ -15,15 +15,30 @@ import Five0One from "./501/components/Five0One";
 
 import "./App.css";
 import { useAuth0 } from "@auth0/auth0-react";
+import { ProtectedRoute } from './Auth0Provider';
 import Calendar from "./club/components/Calendar";
+import ClubSlideInMenu from "./club/components/ClubSlideInMenu";
+import Main from './club/components/Main'
+import CreateClub from './club/components/manage/Create';
+import { clubmanagerReducer } from "./club/state/reducer";
+import { initialCLubManagerState } from "./club/state/state";
+import { ClubmanagerContext } from "./club/state/context";
 
 const App: React.FC = () => {
 
-  const { user, isAuthenticated } = useAuth0();
+  const [state, dispatch] = useReducer(clubmanagerReducer, initialCLubManagerState);
+
+  const { user, isAuthenticated, getAccessTokenSilently } = useAuth0();
 
   const [showRight, setShowRight] = React.useState<boolean>(false);
   const [showLeft, setShowLeft] = React.useState<boolean>(false);
   
+  if (isAuthenticated) {
+    getAccessTokenSilently().then(response => {
+      localStorage.setItem("toten", response);
+    })
+  }
+
   const handleClose = (side:"LEFT"|"RIGHT"):void => {
     switch  (side) {
       case "LEFT":
@@ -35,6 +50,7 @@ const App: React.FC = () => {
   };
 
   return (
+    <ClubmanagerContext.Provider value={{ state, dispatch }} >
     <Router>
       <NavigationBar setShowLeft={setShowLeft} setShowRight={setShowRight}> 
         {isAuthenticated ? <Link to="/profile" className="text-muted small"><Icons.PersonBoundingBox color="#666" size={18} xlinkTitle={user?.nickname} /></Link> : null }
@@ -45,29 +61,10 @@ const App: React.FC = () => {
       </SlideInPane>
 
       <SlideInPane onHide={()=> handleClose("RIGHT")} show={showRight} position="RIGHT" title="Klub">
-        <Nav defaultActiveKey="/" className="d-flex">
-            <Nav.Link href="/" eventKey="tur-01" className="text-muted">
-              <Icons.Building size={64} color="#99F" />
-              <br/><span className="small text-white">Klub</span>
-            </Nav.Link>
-          <Nav.Link href="/calendar" eventKey="cal-01" className="text-muted">
-              <Icons.Calendar2Date size={64} color="#9F9" />
-              <br/><span className="small text-white" >Kalender</span>
-            </Nav.Link>
-
-            <Nav.Link href="/club" eventKey="club-01" className="text-muted">
-              <Icons.People size={64} color="#F99"/>
-              <br/><span className="small text-white" >Medlemmer</span>
-            </Nav.Link>
-
-            <Nav.Link href="/events" eventKey="tur-01" className="text-muted">
-              <Icons.Bullseye size={64} color="lime" />
-              <br/><span className="small text-white" >Turneringer</span>
-            </Nav.Link>
-      </Nav>
+        <ClubSlideInMenu />
       </SlideInPane>
 
-      <Container fluid>
+      <Container fluid className="text-light">
 
         <Switch>
           <Route exact path="/">
@@ -85,13 +82,24 @@ const App: React.FC = () => {
           <Route path="/about">
             <About />
           </Route>
-          <Route path="/calendar">
+
+          <ProtectedRoute path="/calendar">
             <Calendar />
-          </Route>
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/club">
+            <Main />
+          </ProtectedRoute>
+
+          <ProtectedRoute path="/club/create">
+            <CreateClub />
+          </ProtectedRoute>
+
         </Switch>
       </Container>
       <Footer />
     </Router>
+    </ClubmanagerContext.Provider>
   );
 };
 
