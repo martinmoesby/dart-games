@@ -28,12 +28,7 @@ const Five0OneGame = () => {
   const { state, dispatch } = React.useContext(Five0OneContext);
   const { player1, player2, activePlayerId } = state;
 
-  console.log("Active player in Main", activePlayerId);
-
   const checkouts = new Checkout();
-
-
-
   const handleKeyPress = (event: React.KeyboardEvent) => {
     // reset the Alert box
     setAlert({ showAlert: false, message: "" });
@@ -68,7 +63,7 @@ const Five0OneGame = () => {
             //enteredScore === playerScore.toString()
           ) {
             score = scoreValue.current.value;
-            if (playerScore < 171 && checkouts.tryCheckOut(playerScore))
+            if (playerScore < 171 && checkouts.tryCheckOut(playerScore)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
             {
               dispatch(addPlayerScore(activePlayerId, score));
             } else {
@@ -77,14 +72,55 @@ const Five0OneGame = () => {
                 message: "Invalid - Checkout on " + playerScore.toString() + " not possible",
               });
             }
-          } else {
-              let score:number =0;
-            if (scoreValue.current.value.indexOf('+') !== -1)
+          } 
+          
+          else 
+          
+          {
+            let score:number = 0;
+            // Check if 1st character is a '/'.. if it is - the entered score is the current score minus whatever is after the '/', ie. 
+            // the players current score is 78, entered value is /32, which means that the player is now at 32 and has therefore scored 78 - 32 = 46, so the entered score should be transleted to 46
+            // if ONLY a '/' is entered , the current score should be halved...
+            if (scoreValue.current.value === '/') {
+              if (playerScore % 2 === 1) {
+                setAlert({
+                  showAlert: true,
+                  message: "Invalid - cannot halve " + playerScore.toString(),
+                });
+                return;
+              }
+              score = playerScore / 2;
+            } 
+            else 
             {
-                score =scoreValue.current.value.split("+").reduce((sum,current)=> { return  sum + Number(current)},0);
-            } else {
-                score = +scoreValue.current.value;
+              if (scoreValue.current.value.charAt(0) === '/') {
+                console.log(Number(scoreValue.current.value.slice(1)), playerScore);
+
+                score = playerScore - Number(scoreValue.current.value.slice(1));
+                if (score > 171 || invalidScores.indexOf(score) !== -1) {
+                  setAlert({
+                    showAlert: true,
+                    message: "Invalid score: " + score.toString(),
+                  });
+                  return;
+  
+                }
+
+              }
+              else 
+              {
+                if (scoreValue.current.value.indexOf('+') !== -1)
+                {
+                  console.log("Score begins with '/'");
+                  score = scoreValue.current.value.split("+").reduce((sum,current)=> { return  sum + Number(current)},0);
+                } 
+                else 
+                {
+                    score = +scoreValue.current.value;
+                }
+              }
             }
+
             if (playerScore === score && !checkouts.tryCheckOut(playerScore)) {
               setAlert({
                 showAlert: true,
@@ -94,7 +130,7 @@ const Five0OneGame = () => {
             }
 
             if (invalidScores.indexOf(score) !== -1) {
-              setAlert({ showAlert: true, message: "Invalid score" });
+              setAlert({ showAlert: true, message: "Invalid score: " + score.toString() });
               return;
             }
             if (playerScore - score < 2 && playerScore - score !== 0) {
@@ -208,7 +244,22 @@ const Five0OneGame = () => {
                     }
                     autoFocus
                   />
-                {showCancelScoreButton() ? <Row className="mt-1"><Col xs={12} className="text-center" ><span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span></Col></Row> : null}
+                {showCancelScoreButton() ? <Row className="mt-1">
+
+                                            <Col xs={3} className="text-center" >
+                                              <span className="text-muted" title="WARNING - use with CARE!!!" >To checkout with 1, 2 or 3 darts,- use *1, *2 or *3</span>
+                                            </Col>
+                                            <Col xs={3} className="text-center" >
+                                              <span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span>
+                                            </Col>
+                                            <Col xs={3} className="text-center" >
+                                              <span className="text-muted" title="WARNING - use with CARE!!!" >To set your final score - use '/x' to set your score to x (ie /32 sets your score to 32)</span>
+                                            </Col>
+                                            <Col xs={3} className="text-center" >
+                                              <span className="text-muted" title="WARNING - use with CARE!!!" >To automatically halve your current score  - use '/' without a number</span>
+                                            </Col>
+
+                                          </Row> : null}
                   <Overlay
                     target={scoreValue.current}
                     show={alert.showAlert}

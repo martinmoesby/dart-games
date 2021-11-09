@@ -30,8 +30,6 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
         totalDarts = currentSetScores.reduce((sum, current) => sum + current.darts, 0);
     }
 
-    console.log(props.showSuggestions, player.currentScore>41);
-
     return (
         <React.Fragment>
             <div className={activePlayerId !== player.id || setOver ? "position-relative" : "position-relative border rounded border-warning bg-black"}>

@@ -207,8 +207,6 @@ export function five0OneGameReducer(
         return swithPlayerState;
       
     case ActionType.RemoveLastScore:
-        console.log("Reducer state before removed score:", state);
-        
         const p1:IPlayer = {...state.player1!};
         const p1Scores = [...state.player1!.scores];
         const p2 = {...state.player2!};
@@ -235,7 +233,6 @@ export function five0OneGameReducer(
           player1: { ...p1, scores: [ ...p1Scores ] },
           player2: { ...p2, scores: [ ...p2Scores ] },
         };
-        console.log("Reducer state after removed score:", removeScoreState);
         return removeScoreState;
     default:
       return state;
