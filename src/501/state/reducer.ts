@@ -215,16 +215,18 @@ export function five0OneGameReducer(
 
         if (state.activePlayerId === 1) {
           const removedItem = p2Scores.pop();
-          p2.currentScore = p2.currentScore! + removedItem!.value;
-          p2.scores={...p2Scores};
+          if (removedItem) {
+            p2.currentScore = p2.currentScore! + removedItem!.value;
+            p2.scores={...p2Scores};
+          }
 
         } else if (state.activePlayerId === 2 ) {
           
           const removedItem = p1Scores.pop();
-          p1.currentScore! = p1.currentScore!+removedItem!.value;
-          p1.scores={...p1Scores};
-
-
+          if (removedItem) {
+            p1.currentScore! = p1.currentScore!+removedItem!.value;
+            p1.scores={...p1Scores};
+          }
         }
         
         const removeScoreState = {

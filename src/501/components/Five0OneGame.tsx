@@ -94,9 +94,9 @@ const Five0OneGame = () => {
             else 
             {
               if (scoreValue.current.value.charAt(0) === '/') {
-                console.log(Number(scoreValue.current.value.slice(1)), playerScore);
-
                 score = playerScore - Number(scoreValue.current.value.slice(1));
+                // console.log(Number(scoreValue.current.value.slice(1)), playerScore, score );
+
                 if (score > 171 || invalidScores.indexOf(score) !== -1) {
                   setAlert({
                     showAlert: true,
@@ -105,6 +105,8 @@ const Five0OneGame = () => {
                   return;
   
                 }
+                if (score < 0)
+                  return;
 
               }
               else 
@@ -232,6 +234,7 @@ const Five0OneGame = () => {
               <Row>
                 <Col xs={12} className="pt-3">
                   <FormControl
+                    autoComplete="false"
                     ref={scoreValue}
                     type="text"
                     className="text-center"
