@@ -34,6 +34,6 @@ class GenericDataService<T> {
     }
 }
 
-export const ClubDataService =  new GenericDataService<Club>("clubs");
-export const UserDataService = new GenericDataService<ApplicationUser>("users");
+export const ClubDataService =  new GenericDataService<Club>("club");
+export const UserDataService = new GenericDataService<ApplicationUser>("user");
 

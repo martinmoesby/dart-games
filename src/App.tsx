@@ -35,7 +35,7 @@ const App: React.FC = () => {
   
   if (isAuthenticated) {
     getAccessTokenSilently().then(response => {
-      localStorage.setItem("toten", response);
+      localStorage.setItem("token", response);
     })
   }
 
@@ -83,15 +83,15 @@ const App: React.FC = () => {
             <About />
           </Route>
 
-          <ProtectedRoute path="/calendar">
+          <ProtectedRoute exact path="/calendar">
             <Calendar />
           </ProtectedRoute>
 
-          <ProtectedRoute path="/club">
+          <ProtectedRoute exact path="/club">
             <Main />
           </ProtectedRoute>
 
-          <ProtectedRoute path="/club/create">
+          <ProtectedRoute exact path="/club/create">
             <CreateClub />
           </ProtectedRoute>
 

@@ -1,13 +1,17 @@
 export interface ApplicationUser {
     userId:string,
     joinedClub:boolean,
-    name:string,
+    name?:string,
     email:string,
-    memberNumber:number
+    memberNumber?:number
 }
 
 export interface Club {
     name:string,
+    streetName?:string,
+    streetNumber?:string,
+    zip?:string,
+    city?:string,
     owner:ApplicationUser,
     members:ApplicationUser[]
 }
