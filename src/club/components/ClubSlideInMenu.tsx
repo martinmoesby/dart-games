@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Button, Form, FormControl, Nav, Row, Spinner } from 'react-bootstrap';
 import * as Icons from 'react-bootstrap-icons';
 import { Link } from 'react-router-dom';
-import Service from '../../services/DataService';
+import { UserDataService as Service } from '../service/genericService';
 import {ApplicationUser} from '../model/ClubModels';
 
 interface IClubSlideInMenuProps {
@@ -23,7 +23,7 @@ const ClubSlideInMenu: React.FC<IClubSlideInMenuProps> = (props) => {
           setIsLoading(true);
         console.log(user);
 
-        Service.get<ApplicationUser>("/user/" + user?.sub)
+        Service.get(user!.sub!)
           .then((response) => {
             console.log(response.data);
             if (response.data) {

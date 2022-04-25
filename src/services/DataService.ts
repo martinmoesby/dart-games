@@ -1,11 +1,12 @@
-import axios from 'axios'
+// import axios from 'axios'
 
-export default axios.create({
-  baseURL: "http://localhost:5000",
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
-  },
-});
+// export default axios.create({
+//   baseURL: "http://localhost:5000",
+//   headers: {
+//     Authorization: `Bearer ${localStorage.getItem("token")}`,
+//   },
+// });
 
 
 // Need to add an interceptor to properly inject the headers
+export {}
