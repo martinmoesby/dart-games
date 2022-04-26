@@ -1,15 +1,16 @@
-import React from "react";
+import React  from "react";
 import { Col, Container, Row } from "react-bootstrap";
+import Profile from './Profile';
 
 interface IMainProps {
 
 }
 
 const Main:React.FC<IMainProps> = (props) => {
-
+    
     return(<React.Fragment>
-        <h1>CLub Management</h1>
         <Container>
+            <h1>CLub Management</h1>
             <Row>
                 <Col xs={4}>
                     [Partial Members list here]
@@ -18,9 +19,8 @@ const Main:React.FC<IMainProps> = (props) => {
                     [Partial eventlist here]
                 </Col>
                 <Col xs={4}>
-                    [Partial Members list here]
+                    <Profile />
                 </Col>
-
             </Row>
         </Container>
     </React.Fragment>
