@@ -164,11 +164,13 @@ export function five0OneGameReducer(
 
       nextRoundState.player1 = {
         ...state.player1!,
+        scores:[],
         currentScore: state.gameScore - p1Hcp_,
       };
 
       nextRoundState.player2 = {
         ...state.player2!,
+        scores:[],
         currentScore: state.gameScore - p2Hcp_,
       };
 
