@@ -176,9 +176,9 @@ const Five0OneGame = () => {
   };
   const showCancelScoreButton = ():boolean => {
     if (state.activePlayerId === 1)
-        return state.player2!.scores.length > 0;
+        return state.player2!.scores.filter(item => item.setId === state.activeSet).length > 0;
     if (state.activePlayerId === 2)
-        return state.player1!.scores.length > 0;
+        return state.player1!.scores.filter(item => item.setId === state.activeSet).length > 0;
     return false;
   }
 
