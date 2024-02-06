@@ -59,11 +59,15 @@ const Five0One = (_: IFive0OneProps) => {
                   player={state.player1!}
                   selectedSet={selectedSet}
                   isWinner={state.winner === 1}
+                  opponentScore={state.player2!.scores}
+                  gameScore={state.gameScore}
                 />
                 <Five0OneGameStats
                   player={state.player2!}
                   selectedSet={selectedSet}
                   isWinner={state.winner === 2}
+                  opponentScore={state.player1!.scores}
+                  gameScore={state.gameScore}
                 />
                 {/* {gameSaved ? null : (
                   <Boot.Button onClick={saveGame}>

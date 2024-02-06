@@ -4,6 +4,8 @@ import { IScore } from "./Score";
 export class GameStats {
 
     private allScores: IScore[];
+    private opponentsScores: IScore[];
+    private gameScore:170|301|501|701|1001;
 
     private getScoreGroup = (queryLable: ScoreLable): ScoreGroup => {
 
@@ -66,9 +68,13 @@ export class GameStats {
 
     }
 
-    constructor(public player: IPlayer) {
+    constructor(public player: IPlayer, opponentsScores: IScore[], gameScore: 170|301|501|701|1001) {
         this.player = player;
         this.allScores = player.scores;
+        this.opponentsScores = opponentsScores;
+        this.gameScore = gameScore;
+
+        console.log("Game score required:", gameScore);
      }
 
     getAllDarts = ():{set:number, darts:number}[] => {
@@ -110,6 +116,23 @@ export class GameStats {
             wonSets.push(s);
         }
         return wonSets;
+    }
+
+    getOpponentsCheckoutScore = () :number[]  => {
+        const closingSets:IScore[] = this.allScores.filter(flt => {
+            return flt.isClosing
+        });
+        const distinctSets = [...new Set(closingSets.map(x=> x.setId))];
+        let checkoutScore:number[] = [];
+
+        for (const iterator of distinctSets) {
+            // const s = this.allScores.filter(flt =>  { return flt.setId === iterator}).reduce((sum,current) => {return sum + current.darts},0);
+            const opScore = this.opponentsScores.filter(flt => { return flt.setId === iterator}).reduce((sum,current) => {return sum + current.value},0);
+            console.log("GameScore remaining",this.gameScore - opScore, " - set:", iterator);
+
+            checkoutScore.push(this.gameScore - opScore);
+        }
+        return checkoutScore;
     }
 
     getAveragerCheckoutDarts = () :string => {

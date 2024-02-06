@@ -3,11 +3,14 @@ import * as Icons from 'react-bootstrap-icons';
 
 import { GameStats } from '../model/GameStats';
 import { IPlayer } from '../model/Player';
+import { IScore } from '../model/Score';
 
 interface IFive0OneGameStatsProps {
     player: IPlayer,
     selectedSet: number,
-    isWinner: boolean
+    isWinner: boolean,
+    opponentScore: IScore[],
+    gameScore: 170 | 301 | 501 | 701 | 1001
 }
 
 
@@ -18,7 +21,7 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
     const { name, wonSets } = player;
 
 
-    const stats = new GameStats(props.player);
+    const stats = new GameStats(props.player, props.opponentScore, props.gameScore );
 
     const StatColumn = (props: { label: string, value: string, enhance?: boolean | null }) => {
 
@@ -64,8 +67,15 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
         </React.Fragment>);
     }
 
+    const MiniBadge = (props:{value:string}) => {
+        return (<React.Fragment>
+            <span className="badge bg-warning text-dark border border-dark text-center" style={{paddingLeft:0, paddingRight:0, width: 75 }}>{props.value}</span>
+        </React.Fragment>);
+    }
+
     const setDartBadges = [];
     const setClosingBadges = [];
+    const setOpponetSCoreBadges = [];
     const setScoreGroups = [];
 
     const setScore: number = stats.getScore();
@@ -74,6 +84,10 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
 
     for (const iterator of stats.getCheckoutDarts()) {
         setDartBadges.push(<Badge value={iterator.toString()} /> )
+    }
+    
+    for (const iterator of stats.getOpponentsCheckoutScore()) {
+        setOpponetSCoreBadges.push(<MiniBadge value={iterator.toString()} /> )
     }
 
     for (const iterator of stats.getClosings()) {
@@ -122,6 +136,10 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
                             <div className="row">
                                 <div className="col-3 text-end h1">Check Out</div>
                                 <div className="col-9 text-start h1">{setClosingBadges}</div>
+                            </div>
+                            <div className="row">
+                                <div className="col-3 text-end h3">Opponent Score</div>
+                                <div className="col-9 text-start h3">{setOpponetSCoreBadges}</div>
                             </div>
                         </div>
 
