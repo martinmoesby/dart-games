@@ -1,9 +1,7 @@
+import { IPlayerBase } from "../../models/IPlayerBase";
 import { ITarget } from "./Target";
 
-export interface IPlayer {
-    id:number;
-    name: string;
+export interface IPlayer extends IPlayerBase {
     targets: ITarget[];
-    wonSets: number;
     hitRequirement : number
 }

@@ -1,10 +1,8 @@
+import { IPlayerBase } from "../../models/IPlayerBase";
 import { IScore } from "./Score";
 
-export interface IPlayer {
-    id:number,
-    name:string,
+export interface IPlayer extends IPlayerBase {
     handicap:number,
     currentScore:number,
-    wonSets: number,
     scores: IScore[]
 }

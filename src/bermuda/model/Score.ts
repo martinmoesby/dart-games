@@ -1,0 +1,78 @@
+export interface IScore {
+    value: number,
+    field : 15|16|"D"|17|"T"|18|19|41|20|"B"|null;
+    hits:number;
+    fieldOrder:number;
+    getScoreValue(): number;
+}
+
+export class Score implements IScore {
+    value:number = 0;
+    field: 15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B"|null = null;
+    hits: number = 0;
+    fieldOrder: number;
+
+    constructor(field :  15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B", value:number, hits:number) {
+        this.field = field;
+        this.hits = hits;
+        this.value = value;
+
+        switch (field) {
+            case 15:
+                this.fieldOrder=1;
+                break;
+            case 16:
+                this.fieldOrder=2;
+                break;
+            case "D":
+                this.fieldOrder=3;
+                break;
+            case 17:
+                this.fieldOrder=4;
+                break;
+            case "T":
+                this.fieldOrder=5;
+                break;
+            case 18:
+                this.fieldOrder=6;
+                break;
+            case 19:
+                this.fieldOrder=7;
+                break;
+            case 41:
+                this.fieldOrder=8;
+                break;
+            case 20:
+                this.fieldOrder=9;
+                break;
+            case "B":
+                this.fieldOrder=10;
+                break;
+        }
+
+    }
+
+    getScoreValue = () => {
+
+        if (this.field === ("T"||"D"))
+        {
+            return this.value;
+        }
+
+        if (this.field === ("B")) 
+        {
+            return this.hits * 25;
+        }
+
+        if(this.field === 41 && this.hits !== 0) 
+        {
+            return 41;
+        }
+        if (this.field === (15||16||17||18||19||20)) {
+            return this.hits * this.field;
+        }
+
+        return 0;
+    }
+
+}
