@@ -19,6 +19,7 @@ const Bermuda:React.FC = () => {
     return (
         <BermudaCOntext.Provider value={{ state, dispatch}}>
             <Container fluid>
+                <h3>Bermuda/Skovhugger/Halfing</h3>
                 <Row className="mt-0">
                     <Col xs={12}>
                     {state.GameStatus === Status.InProgress ?

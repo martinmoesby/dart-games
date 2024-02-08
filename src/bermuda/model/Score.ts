@@ -69,7 +69,8 @@ export class Score implements IScore {
             return 41;
         }
         if (this.field === (15||16||17||18||19||20)) {
-            return this.hits * this.field;
+            console.log("Getting score value:", this.hits ,this.field);
+            return this.hits * parseInt(this.field.toString());
         }
 
         return 0;

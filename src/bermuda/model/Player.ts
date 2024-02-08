@@ -36,7 +36,9 @@ export class Player implements IPlayer {
     }
 
     getScore = (): number  => {
-        return this.scores.reduce((sum, current) => { return sum + current.getScoreValue() }, 0);
+        if (this.scores.length !== 0)
+            return this.scores.reduce((sum, current) => { return sum + current.getScoreValue() }, 0);
+        return 0;
     }
 
 
