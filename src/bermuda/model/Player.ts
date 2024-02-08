@@ -4,7 +4,7 @@ import { IScore, Score } from "./Score";
 export interface IPlayer extends IPlayerBase {
     scores: IScore[],
     totalScore: number,
-    addScore(field: 15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B",hits:number | undefined, value:number | undefined) : void
+    addScore(score:IScore) : void
 }
 
 export class Player implements IPlayer {
@@ -40,16 +40,12 @@ export class Player implements IPlayer {
     }
 
 
-    addScore(field: 15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B",hits:number | undefined, value:number | undefined) {
-        var updatedItem = this.scores.find((element) => { return element.field === field});
+    addScore = (score:IScore):void => {
+
+        var updatedItem = this.scores.find((element) => { return element.field === score.field});
 
         if (updatedItem !== undefined) {
-            if (hits !== undefined) {
-                updatedItem.hits = hits;
-            }
-            if (value !== undefined) {
-                updatedItem.value = value;
-            }
+            updatedItem = score;
             this.totalScore = this.getScore();
         }
         

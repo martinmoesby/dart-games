@@ -1,3 +1,4 @@
+import { Status } from "../../common/Status";
 import { IPlayer } from "../model/Player";
 
 export interface IBermudaGameState {
@@ -7,6 +8,7 @@ export interface IBermudaGameState {
     activeRound:number,
     activePlayerId:number|null,
     activeField:number,
+    GameStatus:Status
 
 }
 
@@ -16,5 +18,6 @@ export const initialBermudaGameState:IBermudaGameState = {
     rounds:3,
     activeRound:1,
     activePlayerId:null,
-    activeField:1
+    activeField:1,
+    GameStatus:Status.NotStarted
 }

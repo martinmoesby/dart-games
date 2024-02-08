@@ -7,6 +7,7 @@ import { Status } from '../../common/Status';
 import { MickyMouseContext } from '../state/context';
 import { Col, Container, Row } from 'react-bootstrap';
 import MickeyMouseGame from './MickeyMouseGame';
+
 export interface IMickeyMouseProps {
     noOfhits: number,
     noOfSets: number,
