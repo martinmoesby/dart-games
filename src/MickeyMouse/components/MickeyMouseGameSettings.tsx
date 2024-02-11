@@ -56,6 +56,7 @@ const MickeyMouseGameSettings: React.FunctionComponent<IMickeyMouseGameSettingsP
 
     return (
         <React.Fragment>
+                        <Row><h1 style={{color:"#fff", textAlign:"center", marginBottom:20}}>Mickey Mouse</h1></Row>
             <Row className="mb-2">
                 <Col xs={6} >
                     <UserInput {...p1Props} />

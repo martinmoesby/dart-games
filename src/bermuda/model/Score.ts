@@ -1,21 +1,24 @@
 export interface IScore {
-    value: number,
+    value: number|undefined,
     field : 15|16|"D"|17|"T"|18|19|41|20|"B"|null;
-    hits:number;
     fieldOrder:number;
-    getScoreValue(): number;
+    initialScore:number
+    // getScoreValue(): number;
 }
 
 export class Score implements IScore {
-    value:number = 0;
+    value:number|undefined= undefined;
     field: 15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B"|null = null;
-    hits: number = 0;
     fieldOrder: number;
+    initialScore: number = 0;
 
-    constructor(field :  15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B", value:number, hits:number) {
+
+    constructor(field :  15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B", value:number|undefined, initialValue:number|undefined = undefined) {
         this.field = field;
-        this.hits = hits;
         this.value = value;
+
+        if (initialValue !== undefined)
+            this.initialScore = initialValue;
 
         switch (field) {
             case 15:
@@ -52,28 +55,28 @@ export class Score implements IScore {
 
     }
 
-    getScoreValue = () => {
+    // getScoreValue = () => {
 
-        if (this.field === ("T"||"D"))
-        {
-            return this.value;
-        }
+    //     if (this.field === ("T"||"D"))
+    //     {
+    //         return this.value;
+    //     }
 
-        if (this.field === ("B")) 
-        {
-            return this.hits * 25;
-        }
+    //     if (this.field === ("B")) 
+    //     {
+    //         return this.hits * 25;
+    //     }
 
-        if(this.field === 41 && this.hits !== 0) 
-        {
-            return 41;
-        }
-        if (this.field === (15||16||17||18||19||20)) {
-            console.log("Getting score value:", this.hits ,this.field);
-            return this.hits * parseInt(this.field.toString());
-        }
+    //     if(this.field === 41 && this.hits !== 0) 
+    //     {
+    //         return 41;
+    //     }
+    //     if (this.field === (15||16||17||18||19||20)) {
+    //         console.log("Getting score value:", this.hits ,this.field);
+    //         return this.hits * parseInt(this.field.toString());
+    //     }
 
-        return 0;
-    }
+    //     return 0;
+    // }
 
 }

@@ -3,53 +3,93 @@ import { IScore, Score } from "./Score";
 
 export interface IPlayer extends IPlayerBase {
     scores: IScore[],
-    totalScore: number,
-    addScore(score:IScore) : void
+    startScore:number,
+    addScore(score:IScore) : void,
+    totalScore(roundNumber:number) : number,
+    initScores() : void,
+    zeroScoreCount: number
 }
 
 export class Player implements IPlayer {
 
     id:number;
     name: string;
+    startScore: number = 0;
     wonSets: number=0;
     scores :IScore[] = [];
-    totalScore: number = 0;
+    zeroScoreCount: number = 0;
     
     constructor(id:number,name:string) {
-        this.scores = [];
         this.id = id;
         this.name = name;
         this.initScores();
     }
 
     initScores = () => {
-        this.scores.push(new Score(15,0,0));
-        this.scores.push(new Score(16,0,0));
-        this.scores.push(new Score("D",0,0));
-        this.scores.push(new Score(17,0,0));
-        this.scores.push(new Score("T",0,0));
-        this.scores.push(new Score(18,0,0));
-        this.scores.push(new Score(19,0,0));
-        this.scores.push(new Score(41,0,0));
-        this.scores.push(new Score(20,0,0));
-        this.scores.push(new Score("B",0,0));
-    }
+        console.log("Player ", this.id," - Scores:", this.scores);
 
-    getScore = (): number  => {
-        if (this.scores.length !== 0)
-            return this.scores.reduce((sum, current) => { return sum + current.getScoreValue() }, 0);
-        return 0;
-    }
+        this.scores =[];
+        console.log("Player ", this.id," - Scores:", this.scores);
 
+        this.scores.push(new Score(15,undefined,this.startScore));
+        this.scores.push(new Score(16,undefined));
+        this.scores.push(new Score("D",undefined));
+        this.scores.push(new Score(17,undefined));
+        this.scores.push(new Score("T",undefined));
+        this.scores.push(new Score(18,undefined));
+        this.scores.push(new Score(19,undefined));
+        this.scores.push(new Score(41,undefined));
+        this.scores.push(new Score(20,undefined));
+        this.scores.push(new Score("B",undefined));
+        console.log("Player ", this.id," - Scores:", this.scores);
+
+    }
 
     addScore = (score:IScore):void => {
+        console.log("Adding score to player:", this);
 
         var updatedItem = this.scores.find((element) => { return element.field === score.field});
 
         if (updatedItem !== undefined) {
-            updatedItem = score;
-            this.totalScore = this.getScore();
+            updatedItem.value = score.value;
+        }
+
+        if (score.value === 0) {
+            this.zeroScoreCount++;
+            console.log("Incrementing the Zero score count", this.zeroScoreCount);
+        }
+        else  
+        {
+            this.zeroScoreCount = 0;
+            console.log("Resetting the Zero score count", this.zeroScoreCount);
         }
         
+    }
+
+    totalScore = (roundNumber:number):number  => {
+
+        const totalScore: number = this.scores
+            .sort((a:IScore, b:IScore) => a.fieldOrder - b.fieldOrder)
+            .filter(item => item.fieldOrder <= roundNumber)
+            .reduce((sum, current) => {
+                return current.value === 0 ? 
+                    Number(((sum+current.initialScore)/2).toFixed(0)) : 
+                    current.value !== undefined ?
+                        sum += current.value + current.initialScore :
+                        sum += current.initialScore;
+
+            },0);
+        
+        
+        // .map((targetObj:IScore, index:number) => {
+        //     if (index <= roundNumber) {
+        //         if (targetObj.value === 0) {
+        //             sum = Number((sum/2).toFixed(0));
+        //         } else {
+        //             sum += targetObj.value;
+        //         } 
+        //     }
+        // });
+        return totalScore;
     }
 }

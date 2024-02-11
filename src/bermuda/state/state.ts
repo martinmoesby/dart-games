@@ -8,7 +8,8 @@ export interface IBermudaGameState {
     activeRound:number,
     activePlayerId:number|null,
     activeField:number,
-    GameStatus:Status
+    GameStatus:Status,
+    useRunningTotals:boolean
 
 }
 
@@ -17,7 +18,8 @@ export const initialBermudaGameState:IBermudaGameState = {
     player2:null,
     rounds:3,
     activeRound:1,
-    activePlayerId:null,
+    activePlayerId:1,
     activeField:1,
+    useRunningTotals:true,
     GameStatus:Status.NotStarted
 }
