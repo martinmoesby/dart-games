@@ -159,7 +159,9 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                 }
               })}
           </div>
-
+          <Row className='text-center'>
+              {player!.zeroScoreCount > 0 ? <h3 className='text-info'>Halfings: {player!.zeroScoreCount}</h3> : null}
+          </Row>
         </div>
       </React.Fragment>
     );

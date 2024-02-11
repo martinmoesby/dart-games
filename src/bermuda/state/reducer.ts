@@ -56,15 +56,25 @@ export function bermudaGameReduce (
         } else {
             addScoreNewPlayer.zeroScoreCount = 0;
         }
+        if (state.activePlayerId === 2)
+          addScoreState.activeField++;
 
         if (addScoreState.activeField > 10 || addScoreNewPlayer.zeroScoreCount === 3)
         {
-
-          if (state.player1!.totalScore(10) > state.player2!.totalScore(10) && addScoreNewPlayer.zeroScoreCount !== 3) {
+          if (addScoreNewPlayer.totalScore(10) > addScoreNewPlayer2.totalScore(10) && addScoreNewPlayer.zeroScoreCount !== 3) 
+          {
             addScoreNewPlayer.wonSets++;
           }
-          if (state.player1!.totalScore(10) < state.player2!.totalScore(10) || addScoreNewPlayer.zeroScoreCount === 3) {
+
+          if (addScoreNewPlayer2.totalScore(10) > addScoreNewPlayer.totalScore(10) || addScoreNewPlayer.zeroScoreCount === 3) 
+          {
             addScoreNewPlayer2.wonSets++;
+          }
+
+          if (addScoreNewPlayer.totalScore(10) === addScoreNewPlayer2.totalScore(10) && addScoreNewPlayer.zeroScoreCount)
+          {
+            addScoreNewPlayer2.wonSets++;
+            addScoreNewPlayer.wonSets++;
           }
 
         }
@@ -77,10 +87,8 @@ export function bermudaGameReduce (
           addScoreState.player2 = { ...addScoreNewPlayer };
           addScoreState.player1 = { ...addScoreNewPlayer2 };          
           addScoreState.activePlayerId = 1;
-          addScoreState.activeField++;
         }
-        console.log("Player status after added score:", addScoreNewPlayer);
-
+ 
         if (addScoreState.activeField > 10 || addScoreNewPlayer.zeroScoreCount === 3){
 
             addScoreState.GameStatus = Status.FInished;
@@ -122,7 +130,11 @@ export function bermudaGameReduce (
         return { ...nextRoundState };
 
       case ActionType.NewGame:
-        return { ...initialBermudaGameState };
+        const newGameState =  { ...initialBermudaGameState };
+        newGameState.player1=null;
+        newGameState.player2=null;
+
+        return newGameState;
 
       case ActionType.ResetGame:
         const resetGamePlayer1 = new Player(1, state.player2!.name);

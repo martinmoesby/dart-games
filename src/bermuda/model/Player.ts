@@ -26,11 +26,8 @@ export class Player implements IPlayer {
     }
 
     initScores = () => {
-        console.log("Player ", this.id," - Scores:", this.scores);
 
         this.scores =[];
-        console.log("Player ", this.id," - Scores:", this.scores);
-
         this.scores.push(new Score(15,undefined,this.startScore));
         this.scores.push(new Score(16,undefined));
         this.scores.push(new Score("D",undefined));
@@ -41,27 +38,38 @@ export class Player implements IPlayer {
         this.scores.push(new Score(41,undefined));
         this.scores.push(new Score(20,undefined));
         this.scores.push(new Score("B",undefined));
-        console.log("Player ", this.id," - Scores:", this.scores);
 
     }
 
     addScore = (score:IScore):void => {
-        console.log("Adding score to player:", this);
+        let point:number = 0;
+
+        if (score.field === "D" || score.field ==="T")
+            point = +score.value!;
+
+        if (score.field === "B")
+            point = +score.value! * 25;
+
+        if (score.field === 41)
+            point = +score.value! > 0 ? 41 : 0;
+
+        if (Number(score.field) >= 15 && Number(score.field) <= 20)
+        {
+            point = +score.value!*Number(score.field);
+        }
 
         var updatedItem = this.scores.find((element) => { return element.field === score.field});
 
         if (updatedItem !== undefined) {
-            updatedItem.value = score.value;
+            updatedItem.value = point;
         }
 
         if (score.value === 0) {
             this.zeroScoreCount++;
-            console.log("Incrementing the Zero score count", this.zeroScoreCount);
         }
         else  
         {
             this.zeroScoreCount = 0;
-            console.log("Resetting the Zero score count", this.zeroScoreCount);
         }
         
     }
