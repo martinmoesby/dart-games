@@ -12,7 +12,6 @@ import { Checkout } from "../model/Checkouts";
 import { Five0OneContext } from "../state/context";
 import { addPlayerScore, newRound, removeLastScore } from "../state/reducer";
 import PlayerStatus from "./Five0OnePlayerStatus";
-import ScoreList from "./ScoreList";
 
 const Five0OneGame = () => {
   interface IAlert {
