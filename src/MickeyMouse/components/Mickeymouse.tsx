@@ -7,6 +7,7 @@ import { Status } from '../../common/Status';
 import { MickyMouseContext } from '../state/context';
 import { Col, Container, Row } from 'react-bootstrap';
 import MickeyMouseGame from './MickeyMouseGame';
+
 export interface IMickeyMouseProps {
     noOfhits: number,
     noOfSets: number,
@@ -23,7 +24,7 @@ const MickeyMouse: React.FC = () => {
 
     return (
         <MickyMouseContext.Provider value={{ state, dispatch }} >
-                <Container fluid>
+                <Container >
                     <Row className="mt-0">
                         <Col xs={12}>
                             {state.GameStatus === Status.InProgress ?

@@ -94,6 +94,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
 
     return (
       <React.Fragment>
+        <Row><h1 style={{color:"#fff", textAlign:"center", marginBottom:20}}>501</h1></Row>
         <Row className="mb-2 d-flex justify-content-center">
           <Col xs={4}>
             <Player {...p1Props} />

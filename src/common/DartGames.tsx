@@ -141,6 +141,17 @@ const DartGames = () => {
                 with is worth 40 points.
               </p>
             </Tab>
+            <Tab eventKey="Halfing" title="Skovhugger" tabClassName="text-white bg-transparent">
+              <Link to="/bermuda" className="btn btn-link text-white">
+                <h3>Skovhugger / Halfing</h3>
+              </Link>
+              <p>
+                This game is for 2 or more players. To play the game, each player must in succession hit the fields 15, 16, any double, 17, any tripple, 18, 19, then score 41 with exactly 3 darts, then the fields 20 anf finally bull.
+                Scoring only counts for darts in the current field. If a field/value is not hit, the player halfs the score accumulated.
+                If Halfing happens 3 times in a row, the player is out oig the game.
+                The winner is the player, that has accumulated the highest score.
+              </p>
+            </Tab>
           </Tabs>
         </Row>
       </Container>

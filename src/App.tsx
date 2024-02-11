@@ -7,6 +7,7 @@ import About from "./About";
 import { Container, Nav, Offcanvas } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
 import DartGames from "./common/DartGames";
+import Bermuda from "./bermuda/components/Bermuda";
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
 
@@ -53,6 +54,11 @@ const App: React.FC = () => {
                   501
                 </h4>
               </Nav.Link>
+              <Nav.Link href="/bermuda" eventKey="link-2">
+                <h4 className="text-start p-3 text-secondary">
+                  Skovhugger
+                </h4>
+              </Nav.Link>
               {/* <Nav.Link eventKey="disabled" disabled>
                 Disabled
               </Nav.Link> */}
@@ -71,6 +77,10 @@ const App: React.FC = () => {
 
           <Route path="/game501">
             <Five0One />
+          </Route>
+
+          <Route path="/bermuda">
+            <Bermuda />
           </Route>
 
           <Route path="/about">
