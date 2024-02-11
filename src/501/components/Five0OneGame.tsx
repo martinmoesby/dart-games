@@ -189,11 +189,11 @@ const Five0OneGame = () => {
     <React.Fragment>
       <Container fluid={true}>
         <Row>
-          <Col xs={1}>
+          {/* <Col>
             <ScoreList playerId={1} setId={state.activeSet} />
-          </Col>
+          </Col> */}
 
-          <Col xs={10}>
+          <Col>
             {state.status === Status.FInished ? null : (
               <Row>
                 <Col xs={6}>
@@ -297,9 +297,9 @@ const Five0OneGame = () => {
               </Row>
             )}
           </Col>
-          <Col xs={1}>
+          {/* <Col>
             <ScoreList playerId={2} setId={state.activeSet} />
-          </Col>
+          </Col> */}
         </Row>
       </Container>
     </React.Fragment>

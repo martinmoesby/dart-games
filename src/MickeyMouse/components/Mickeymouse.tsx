@@ -24,7 +24,7 @@ const MickeyMouse: React.FC = () => {
 
     return (
         <MickyMouseContext.Provider value={{ state, dispatch }} >
-                <Container >
+                <Container fluid>
                     <Row className="mt-0">
                         <Col xs={12}>
                             {state.GameStatus === Status.InProgress ?

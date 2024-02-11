@@ -98,6 +98,11 @@ export class GameStats {
         return this.allScores.reduce((sum, current) => { return sum + current.value }, 0);
     }
 
+    getScorePerLeg = (leg:number):number => {
+        return this.allScores.filter(flt => {
+                return flt.setId === leg;
+            }).reduce((sum, current) => { return sum + current.value }, 0);
+    }
 
     /// Calculate the average used darts for won sets in a match.....
     averageCheckoutDartsUsed = () => {
@@ -193,6 +198,28 @@ export class GameStats {
         groups.push(this.getScoreGroup("160-180"));
 
         return groups;
+    }
+
+    getAverageScorePerLeg = (leg:number) :number => {
+        const dartsUsed =  this.allScores.filter(flt => {
+            return flt.setId === leg;
+        }).reduce((sum, current) => { return sum + current.darts }, 0);
+
+        const score:number = this.getScorePerLeg(leg);
+
+        if (dartsUsed===(null||undefined||0) || score === (null||undefined||0) )
+        return 0;
+
+        return Number((score / dartsUsed*3).toFixed(2));
+    }
+
+    getAverageScore = () :number => {
+        const dartsUsed:number =  this.allScores.reduce((sum, current) => { return sum + current.darts }, 0);
+        const score:number = this.getScore()
+        if (dartsUsed===(null||undefined||0) ||  score === (null||undefined||0) )
+            return 0;
+
+        return Number((score / dartsUsed*3 ).toFixed(2));
     }
 }
 

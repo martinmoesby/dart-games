@@ -9,23 +9,28 @@ interface IUserTargetsProps {
   hitsPrTarget?: number;
   playerId: number;
   placement: "LEFT" | "RIGHT";
+  isActive:boolean
 }
 
 interface IHitButtonsProps {
   isAddButtonActive: boolean;
   isRemoveButtonActive: boolean;
   hit: IHit;
+  isActive:boolean
 }
 
 const HitButtons = (props: IHitButtonsProps) => {
   const { dispatch } = useContext(MickyMouseContext);
-  const { isAddButtonActive, isRemoveButtonActive, hit } = props;
+  const { isAddButtonActive, isRemoveButtonActive, hit , isActive} = props;
+
+  const addColor = isActive ? "Lime" : "grey";
+  const removeColor = isActive ? "#F00" : "grey";
 
   return (
     <div className="justify-content-center col-auto px-1">
       <button
         type="button"
-        className="btn text-success"
+        className="btn" style={{color:addColor}}
         disabled={isAddButtonActive}
         onClick={() => dispatch(targetHit(hit))}
       >
@@ -33,7 +38,7 @@ const HitButtons = (props: IHitButtonsProps) => {
       </button>
       <button
         type="button"
-        className="btn text-danger"
+        className="btn" style={{color:removeColor}}
         disabled={isRemoveButtonActive}
         onClick={() => dispatch(removeHit(hit))}
       >
@@ -45,7 +50,7 @@ const HitButtons = (props: IHitButtonsProps) => {
 
 const UserTargets: React.FC<IUserTargetsProps> = (props) => {
   const { state } = useContext(MickyMouseContext);
-  let { hitsPrTarget, target, playerId } = props;
+  let { hitsPrTarget, target, playerId, isActive } = props;
 
   if (!hitsPrTarget) hitsPrTarget = 3;
 
@@ -78,20 +83,22 @@ const UserTargets: React.FC<IUserTargetsProps> = (props) => {
               hit={hit}
               isAddButtonActive={isAddHitButtonActive}
               isRemoveButtonActive={isremoveHitButtonActive}
+              isActive={isActive}
             />
-          <div className="col-auto" style={{ padding: 0, paddingBottom: 4 }}>
+          <div className="col-auto" style={{ padding: 0, paddingBottom:3 }}>
             {targetButtons}
           </div>
         </div>
       ) : (
         <div className="d-flex justify-content-end" style={{ marginTop: 18 }}>
-          <div className="col-auto" style={{ padding: 0, paddingBottom: 4 }}>
+          <div className="col-auto" style={{ padding: 0, paddingBottom:3 }}>
             {targetButtons}
           </div>
             <HitButtons
               hit={hit}
               isAddButtonActive={isAddHitButtonActive}
               isRemoveButtonActive={isremoveHitButtonActive}
+              isActive={isActive}
             />
         </div>
       )}

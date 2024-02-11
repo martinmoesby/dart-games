@@ -8,14 +8,14 @@ const MickeyMouseGame = () => {
 
   return (
     <React.Fragment>
-      <div className="row justify-content-center">
-        <div className="col-5 offset-md-1">
+      <div className="d-flex flex-row justify-content-center">
+        <div className="">
           <UserTargetList playerid={1} active={state.ActivePlayer === 1} />
         </div>
-        <div className="col-1">
+        <div className="px-0">
         <MickeyMouseLegend />
         </div>
-        <div className="col-5">
+        <div className="">
           <UserTargetList playerid={2} active={state.ActivePlayer === 2} />
         </div>
 

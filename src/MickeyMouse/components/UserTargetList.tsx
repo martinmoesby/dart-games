@@ -34,7 +34,7 @@ const TargetList: React.FunctionComponent<ITargetListProps> = (props) => {
                 </div>
                 <div >
                 { targets?.sort((a:ITarget,b:ITarget) => a.id - b.id).map((targetObj:ITarget, index:number) => {
-                    return <UserTargets placement={placement} key={index}  playerId = {playerid} target={targetObj} hitsPrTarget={player?.hitRequirement} />
+                    return <UserTargets placement={placement} key={index}  playerId = {playerid} target={targetObj} hitsPrTarget={player?.hitRequirement} isActive={active} />
                 })}
                 </div>
             </div>

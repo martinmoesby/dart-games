@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Checkout } from '../model/Checkouts';
 import { IPlayer } from '../model/Player';
 import ScoreListItem from './ScoreListItem';
+import { GameStats } from '../model/GameStats';
+import { Five0OneContext } from '../state/context';
 
 interface IPlayerStatusProps {
     player: IPlayer,
@@ -15,6 +17,7 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
 
     const { player, currentSet, activePlayerId, setOver } = props;
+    const { state: { gameScore }} = useContext(Five0OneContext);
 
     const checkOutClass = new Checkout();
     
@@ -25,6 +28,8 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
     const currentSetScores = player.scores.filter(flt => { return flt.setId === currentSet })
 
+    const gameStats = new GameStats(player,[], gameScore);
+
     if (currentSetScores.length > 0) {
         lastScore = currentSetScores[currentSetScores.length - 1].value
         totalDarts = currentSetScores.reduce((sum, current) => sum + current.darts, 0);
@@ -34,27 +39,38 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
         <React.Fragment>
             <div className={activePlayerId !== player.id || setOver ? "position-relative" : "position-relative border rounded border-warning bg-black"}>
 
-                {/* <Curtain bg="#f00" opacity={0.1} visible={activePlayerId === player.id} /> */}
-
-                <div className="row d-flex justify-items-between p-3">
-
-                    {/* <div className="col-2">
-                        {player.id === props.activePlayerId ? <Icons.StarFill size={48} color="lime" /> : null }
-                    </div> */}
-                    <div className={activePlayerId === player.id && !setOver ? "col text-success" : "col text-muted"}><h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1></div>
-                    <div className="col-2 text-right text-info h5">({player.handicap})</div>
+                <div className="d-flex justify-content-between p-3">
+                    <div className={activePlayerId === player.id && !setOver ? "text-success" : "text-muted"}>
+                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1>
+                    </div>
+                    <div className="text-right d-flex flex-column justify-items-between">
+                        <div className='text-info h5 text-end'>
+                            ({player.handicap})
+                        </div>
+                        <div className='h5 text-end'>
+                            (<span className='text-primary'>
+                                {gameStats.getAverageScore()} 
+                            </span>
+                            <span className='text-light mx-2'>/</span>
+                            <span className='text-secondary'>
+                                {gameStats.getAverageScorePerLeg(currentSet)}
+                            </span>
+                            )
+                        </div>    
+                        
+                    </div>
                 </div>
 
                 <div className="row mt-1 px-4">
-                    <div className="col-12 d-flex justify-content-between">
+                    <div className="d-flex justify-content-between">
 
-                        <div className="col-6">
+                        <div>
                             <span className="text-success" style={{ fontSize: "5rem" }}>
                                 {player.wonSets}
                             </span>
                         </div>
                         
-                        <div className="col-6 text-end" style={{height:160}}>
+                        <div className="text-end" style={{height:160}}>
                             {player.scores.filter(flt => {
                                 return flt.setId === currentSet
                             }
@@ -67,14 +83,14 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                 </div>
 
                 <div className="row mt-1 px-4">
-                    <div className="col-12 d-flex justify-content-between">
-                        <div className="col-6 text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
-                        <div className="col-6 text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
+                    <div className="d-flex justify-content-between">
+                        <div className="text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
+                        <div className="text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
                     </div>
                 </div>
 
                 <div className="row my-1">
-                    <div className="text-center text-warning" style={{ fontSize: "14rem" }}>{player.currentScore}</div>
+                    <div className="text-center text-warning" style={{ fontSize: "11rem" }}>{player.currentScore}</div>
                 </div>
                 {props.showSuggestions && player.currentScore>41 ? <div className="row my-1">
                     <div className="text-center text-info h1">{checkoutText ? `Suggestion - ${checkoutText}`: null}</div>
