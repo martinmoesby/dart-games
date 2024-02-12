@@ -41,13 +41,13 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
                 <div className="d-flex justify-content-between p-3">
                     <div className={activePlayerId === player.id && !setOver ? "text-success" : "text-muted"}>
-                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4.5rem"} : {fontSize:"4.5rem"}}>{player.name}</h1>
+                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4rem"} : {fontSize:"4rem"}}>{player.name}</h1>
                     </div>
                     <div className="text-right d-flex flex-column justify-items-between">
                         <div className='text-info h5 text-end'>
                             ({player.handicap})
                         </div>
-                        <div className='h5 text-end'>
+                        <div className='h6 text-end'>
                             (<span className='text-primary'>
                                 {gameStats.getAverageScore()} 
                             </span>
