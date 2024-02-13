@@ -3,7 +3,7 @@ import { Button, Col, Container, Row } from 'react-bootstrap';
 import * as Icons from 'react-bootstrap-icons';
 
 export interface IFive0OneKeyboardProps {
-    OnEnter(value: string | number): void
+    OnEnter(value: string): void
 }
 
 const Five0OneKeyboard = (props: IFive0OneKeyboardProps) => {
@@ -12,24 +12,27 @@ const Five0OneKeyboard = (props: IFive0OneKeyboardProps) => {
 
     const { OnEnter } = props;
 
-    const handleOnEnter = (value: number) => {
+    const handleOnEnter = (value: string) => {
         OnEnter(value);
     }
 
     const enterNumericPadValue = (value: string) => {
-        console.log(value);
-        enterNumericPadString(numericPadString + value);
-        console.log(numericPadString);
+        
+        let newEnteredValue = numericPadString + value;
+        if (Number(newEnteredValue) > 180)
+            newEnteredValue = "180";
+
+        enterNumericPadString(newEnteredValue);
     }
 
     const passNumericPadValue = () => {
         OnEnter(numericPadString);
-        enterNumericPadString(' ');
+        enterNumericPadString('');
     }
 
     const passNumericPadValueAsRemaining = () => {
         OnEnter('/' + numericPadString);
-        enterNumericPadString(' ');
+        enterNumericPadString('');
     }
 
     const enterCloseWithDarts = (value: number) => {
@@ -37,8 +40,9 @@ const Five0OneKeyboard = (props: IFive0OneKeyboardProps) => {
     }
 
     const clearEnteredValue = () => {
-        enterNumericPadString(' ');
+        enterNumericPadString('');
     }
+    
     const backstepScore = () => {
         OnEnter("-");
     }
@@ -48,82 +52,46 @@ const Five0OneKeyboard = (props: IFive0OneKeyboardProps) => {
             <Container>
                 <Row>
 
-                    <Col xs={2} className='d-flex flex-column gap-1' >
-                        <Button variant='success' className='' onClick={() => handleOnEnter(180)}>180</Button>
-                        <Button variant='success' className='' onClick={() => handleOnEnter(140)}>140</Button>
-                        <Button variant='success' className='' onClick={() => handleOnEnter(100)}>100</Button>
-                        <Button variant='success' className='' onClick={() => handleOnEnter(60)}>60</Button>
-                        {/* <Button variant='success' className='' onClick={() => handleOnEnter(26)}>26</Button> */}
+                    <Col xs={3} className='d-flex flex-column justify-content-between gap-1' >
+                        <Button variant='success' className='border-light' onClick={() => handleOnEnter("180")} style={{flexGrow:1}}>180</Button>
+                        <Button variant='success' className='' onClick={() => handleOnEnter("140")} style={{flexGrow:1}}>140</Button>
+                        <Button variant='success' className='' onClick={() => handleOnEnter("100")} style={{flexGrow:1}}>100</Button>
+                        <Button variant='success' className='' onClick={() => handleOnEnter("60")} style={{flexGrow:1}}>60</Button>
                     </Col>
 
-                    <Col xs={6}>
-
-                            <Row className='d-flex flex-row'>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("1")} size='lg'>1</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("2")} size='lg'>2</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("3")} size='lg'>3</Button>
-                                </Col>
-                            </Row>
-                            <Row className='d-flex flex-row mt-1'>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("4")}>4</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("5")}>5</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("6")}>6</Button>
-                                </Col>
-                            </Row>
-                            <Row className='d-flex flex-row mt-1'>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("7")}>7</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("8")}>8</Button>
-                                </Col>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("9")}>9</Button>
-                                </Col>
-                            </Row>
-                            <Row className='d-flex flex-row mt-1'>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='secondary' onClick={() => enterNumericPadValue("0")}>0</Button>
-                                </Col>
-                            </Row>
-                            <Row className='mt-1'>
-                                <Col xs={8}>
-                                    <h2 className='text-warning border rounded bg-dark text-center'>&nbsp;{numericPadString}</h2>
-                                </Col>
-                                <Col xs={4}>
-                                    <Button variant='dark' onClick={clearEnteredValue}><Icons.Trash size={24} /></Button>
-                                </Col>
-                            </Row>
-                    </Col>
-                    <Col xs={2} >
-                            <Row>
-                                <Col className='d-flex flex-column gap-1'>
-                                    <Button variant='success' onClick={passNumericPadValue}>Scored</Button>
-                                </Col>
-                            </Row>
-                            <Row className='mt-1'>
-                                <Col className='d-flex flex-column gap-1'>
-
-                                    <Button variant='warning' onClick={passNumericPadValueAsRemaining}>Left</Button>
-                                </Col>
-                            </Row>
+                    <Col xs={6} className='d-flex flex-column justify-content-between gap-2'>
+                            
+                        <div className='d-flex flex-row justify-content-between gap-2'>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("1")} size='lg'>1</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("2")} size='lg'>2</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("3")} size='lg'>3</Button>
+                        </div>
+                        <div className='d-flex flex-row justify-content-between gap-2'>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("4")} size='lg'>4</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("5")} size='lg'>5</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("6")} size='lg'>6</Button>
+                        </div>
+                        <div className='d-flex flex-row justify-content-between gap-2'>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("7")} size='lg'>7</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("8")} size='lg'>8</Button>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("9")} size='lg'>9</Button>
+                        </div>
+                        <div className='d-flex flex-row justify-content-between gap-2'>
+                            <Button variant='secondary' style={{ width: "100%" }} onClick={() => enterNumericPadValue("0")} size='lg'>0</Button>
+                        </div>
+                        <div className='d-flex flex-row justify-content-between gap-2'>
+                                <Button variant='success' onClick={passNumericPadValue} style={{flexGrow:1}} >Scored</Button>
+                                <h4 className='text-warning text-center mt-1' style={{flexGrow:8}} >&nbsp;{numericPadString}</h4>
+                                <Button variant='dark' onClick={clearEnteredValue} style={{flexGrow:0.25}}><Icons.BackspaceFill size={18} /></Button>
+                                <Button variant='warning' onClick={passNumericPadValueAsRemaining} style={{flexGrow:1}}>Left</Button>
+                        </div>
                     </Col>
 
-                    <Col xs={2} className='d-flex justify-content-start flex-column gap-3'>
-                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(1)}>*1</Button>
-                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(3)}>*2</Button>
-                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(2)}>*3</Button>
-                        <Button variant='danger' className='' onClick={backstepScore}><Icons.Backspace size={24} /></Button>
+                    <Col xs={3} className='d-flex justify-content-between flex-column gap-2'>
+                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(1)} style={{flexGrow:1}}>*1</Button>
+                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(3)} style={{flexGrow:1}}>*2</Button>
+                        <Button variant='info' className='' onClick={() => enterCloseWithDarts(2)} style={{flexGrow:1}}>*3</Button>
+                        <Button variant='danger' className='' onClick={backstepScore} style={{flexGrow:1}}><Icons.Backspace size={24} /></Button>
                     </Col>
 
                 </Row>

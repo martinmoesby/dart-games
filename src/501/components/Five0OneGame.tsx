@@ -36,7 +36,9 @@ const Five0OneGame = () => {
     setAlert({ showAlert: false, message: "" });
 
     if (event.key === "Enter") {
-      submitScore();
+      if (scoreValue.current) {
+        submitScore(scoreValue.current.value);
+      }
     }
 
     if (event.key === "-" && showCancelScoreButton()) {
@@ -45,21 +47,19 @@ const Five0OneGame = () => {
     }
   };
 
-  const submitScore = () => {
+  const submitScore = (value: string) => {
     setAlert({ showAlert: false, message: "" });
 
-    if (scoreValue.current) {
+    if (value) {
       if (
-        Number(scoreValue.current.value) &&
-        Number(scoreValue.current.value) > 180
+        Number(value) &&
+        Number(value) > 180
       ) {
         setAlert({
           showAlert: true,
           message: "Cannot score more than 180!!",
         });
       } else {
-
-
         const playerScore =
           activePlayerId === 1
             ? player1!.currentScore
@@ -71,12 +71,12 @@ const Five0OneGame = () => {
 
         let score: number | "*1" | "*2" | "*3" = 0;
         if (
-          scoreValue.current.value === "*1" ||
-          scoreValue.current.value === "*2" ||
-          scoreValue.current.value === "*3"
+          value === "*1" ||
+          value === "*2" ||
+          value === "*3"
           //enteredScore === playerScore.toString()
         ) {
-          score = scoreValue.current.value;
+          score = value;
           if (playerScore < 171 && checkouts.tryCheckOut(playerScore)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
           {
             dispatch(addPlayerScore(activePlayerId, score));
@@ -93,7 +93,7 @@ const Five0OneGame = () => {
           // Check if 1st character is a '/'.. if it is - the entered score is the current score minus whatever is after the '/', ie. 
           // the players current score is 78, entered value is /32, which means that the player is now at 32 and has therefore scored 78 - 32 = 46, so the entered score should be transleted to 46
           // if ONLY a '/' is entered , the current score should be halved...
-          if (scoreValue.current.value === '/') {
+          if (value === '/') {
             if (playerScore % 2 === 1) {
               setAlert({
                 showAlert: true,
@@ -104,8 +104,8 @@ const Five0OneGame = () => {
             score = playerScore / 2;
           }
           else {
-            if (scoreValue.current.value.charAt(0) === '/') {
-              score = playerScore - Number(scoreValue.current.value.slice(1));
+            if (value.charAt(0) === '/') {
+              score = playerScore - Number(value.slice(1));
               // console.log(Number(scoreValue.current.value.slice(1)), playerScore, score );
 
               if (score > 171 || invalidScores.indexOf(score) !== -1) {
@@ -121,12 +121,12 @@ const Five0OneGame = () => {
 
             }
             else {
-              if (scoreValue.current.value.indexOf('+') !== -1) {
+              if (value.indexOf('+') !== -1) {
                 console.log("Score begins with '/'");
-                score = scoreValue.current.value.split("+").reduce((sum, current) => { return sum + Number(current) }, 0);
+                score = value.split("+").reduce((sum, current) => { return sum + Number(current) }, 0);
               }
               else {
-                score = +scoreValue.current.value;
+                score = +value;
               }
             }
           }
@@ -168,98 +168,156 @@ const Five0OneGame = () => {
           }
         }
       }
+      
+      if (scoreValue.current)
+        scoreValue.current.value = "";
+
     }
-    scoreValue.current!.value = "";
   }
+    const removeScore = () => {
+      setAlert({ showAlert: false, message: "" });
 
-  const removeScore = () => {
-    setAlert({ showAlert: false, message: "" });
+      if (scoreValue.current)
+        scoreValue.current.value = "";
 
-    scoreValue.current!.value = "";
-    dispatch(removeLastScore());
+      dispatch(removeLastScore());
 
-  }
-
-  const handleNewRound = () => {
-    const wonByPlayer = player1!.currentScore === 0 ? player1! : player2!;
-    dispatch(newRound(wonByPlayer));
-  };
-  const showCancelScoreButton = (): boolean => {
-    if (state.activePlayerId === 1 && showKeypad === false)
-      return state.player2!.scores.filter(item => item.setId === state.activeSet).length > 0;
-    if (state.activePlayerId === 2 && showKeypad === false)
-      return state.player1!.scores.filter(item => item.setId === state.activeSet).length > 0;
-    return false;
-  }
-
-
-  const getValueFromComponent = (value: string | number) => {
-
-    if (value === "-")
-      removeScore();
-    else {
-
-      scoreValue.current!.value = value.toString();
-      submitScore();
     }
 
-  }
+    const handleNewRound = () => {
+      const wonByPlayer = player1!.currentScore === 0 ? player1! : player2!;
+      dispatch(newRound(wonByPlayer));
+    };
 
-  // const cancelLastScore = () => {
-  //     dispatch(removeLastScore())
-  // }
-  return (
-    <React.Fragment>
-      <Container fluid={true}>
-        <Row>
-          {/* <Col>
-            <ScoreList playerId={1} setId={state.activeSet} />
-          </Col> */}
+    const showCancelScoreButton = (): boolean => {
+      if (state.activePlayerId === 1 && showKeypad === false)
+        return state.player2!.scores.filter(item => item.setId === state.activeSet).length > 0;
+      if (state.activePlayerId === 2 && showKeypad === false)
+        return state.player1!.scores.filter(item => item.setId === state.activeSet).length > 0;
+      return false;
+    }
 
-          <Col>
-            {state.status === Status.FInished ? null : (
-              <Row>
-                <Col xs={6}>
-                  <PlayerStatus
-                    player={player1!}
-                    activePlayerId={activePlayerId}
-                    currentSet={state.activeSet}
-                    setOver={state.roundOver}
-                    showSuggestions={state.showSuggestions}
-                  />
-                </Col>
-                <Col xs={6}>
-                  <PlayerStatus
-                    player={player2!}
-                    activePlayerId={activePlayerId}
-                    currentSet={state.activeSet}
-                    setOver={state.roundOver}
-                    showSuggestions={state.showSuggestions}
-                  />
-                </Col>
-              </Row>
-            )}
+    const getValueFromComponent = (value: string) => {
 
-          </Col>
-          {/* <Col>
-          <ScoreList playerId={2} setId={state.activeSet} />
-        </Col> */}
-        </Row>
-        {state.roundOver && state.status !== Status.FInished ? (
-          <Row>
-            <Col xs={12} className="text-center">
-              <Button
-                variant="success"
-                className="p-3 mt-3"
-                onClick={handleNewRound}
-                autoFocus
-              >
-                <h1>Next set</h1>
-              </Button>
+      if (value === "-")
+        removeScore();
+      else {
+        submitScore(value);
+      }
+
+    }
+
+    const TextEnterComponent = () => {
+      return (
+        <Col xs={12} className="pt-3">
+          <FormControl
+            autoComplete="false"
+            ref={scoreValue}
+            type="text"
+            className="text-center"
+            style={{ fontSize: "3rem" }}
+            onKeyPress={handleKeyPress}
+            placeholder={
+              activePlayerId === 1
+                ? player1!.name + "'s score ?"
+                : player2!.name + "'s score ?"
+            }
+            autoFocus
+          />
+          <Row className="mt-1">
+            <Col xs={3} className="text-center" >
+              <span className="text-muted" title="WARNING - use with CARE!!!" >To checkout with 1, 2 or 3 darts,- use *1, *2 or *3</span>
+            </Col>
+            <Col xs={3} className="text-center" >
+              <span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span>
+            </Col>
+            <Col xs={3} className="text-center" >
+              <span className="text-muted" title="WARNING - use with CARE!!!" >To set your final score - use '/x' to set your score to x (ie /32 sets your score to 32)</span>
+            </Col>
+            <Col xs={3} className="text-center" >
+              <span className="text-muted" title="WARNING - use with CARE!!!" >To automatically halve your current score  - use '/' without a number</span>
             </Col>
           </Row>
-        ) : (
-          <>
+          <Overlay
+            target={scoreValue.current}
+            show={alert.showAlert}
+            placement="bottom"
+          >
+            {({
+              placement,
+              arrowProps,
+              show: _show,
+              popper,
+              ...props
+            }) => (
+              <div
+                {...props}
+                style={{
+                  backgroundColor: "rgba(255, 100, 100, 0.85)",
+                  padding: "20px 40px",
+                  marginTop: 15,
+                  marginRight: 30,
+                  fontSize: "2rem",
+                  color: "white",
+                  borderRadius: 10,
+                  textAlign: "right",
+                  ...props.style,
+                }}
+              >
+                {alert.message}
+              </div>
+            )}
+          </Overlay>
+        </Col>
+      )
+    }
+
+    return (
+      <React.Fragment>
+        <Container fluid={true}>
+
+          <Row>
+            <Col>
+             {state.status === Status.FInished ? null : (
+                <Row>
+                  <Col xs={6}>
+                    <PlayerStatus
+                      player={player1!}
+                      activePlayerId={activePlayerId}
+                      currentSet={state.activeSet}
+                      setOver={state.roundOver}
+                      showSuggestions={state.showSuggestions}
+                    />
+                  </Col>
+                  <Col xs={6}>
+                    <PlayerStatus
+                      player={player2!}
+                      activePlayerId={activePlayerId}
+                      currentSet={state.activeSet}
+                      setOver={state.roundOver}
+                      showSuggestions={state.showSuggestions}
+                    />
+                  </Col>
+                </Row>
+              )}
+
+            </Col>
+          </Row>
+          {state.roundOver && state.status !== Status.FInished ? (
+            <Row>
+              <Col xs={12} className="text-center">
+                <Button
+                  variant="success"
+                  className="p-3 mt-3"
+                  onClick={handleNewRound}
+                  autoFocus
+                >
+                  <h1>Next set</h1>
+                </Button>
+              </Col>
+            </Row>
+          ) : (
+            <>
               <Row className="mt-2">
                 <Col xs={1}>
                   {showKeypad ?
@@ -270,81 +328,16 @@ const Five0OneGame = () => {
                 <Col xs={11}>
                   {showKeypad ?
                     <Five0OneKeyboard OnEnter={getValueFromComponent} /> :
-                    null
+                    <TextEnterComponent />
                   }
                 </Col>
               </Row>
-              <Row>
-                <Col xs={12} className="pt-3">
-                  <FormControl
-                    disabled={showKeypad}
-                    autoComplete="false"
-                    ref={scoreValue}
-                    type="text"
-                    className="text-center"
-                    style={{ fontSize: "3rem" }}
-                    onKeyPress={handleKeyPress}
-                    placeholder={
-                      activePlayerId === 1
-                        ? player1!.name + "'s score ?"
-                        : player2!.name + "'s score ?"
-                    }
-                    autoFocus
-                  />
-                  {showCancelScoreButton() ? <Row className="mt-1">
 
-                    <Col xs={3} className="text-center" >
-                      <span className="text-muted" title="WARNING - use with CARE!!!" >To checkout with 1, 2 or 3 darts,- use *1, *2 or *3</span>
-                    </Col>
-                    <Col xs={3} className="text-center" >
-                      <span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span>
-                    </Col>
-                    <Col xs={3} className="text-center" >
-                      <span className="text-muted" title="WARNING - use with CARE!!!" >To set your final score - use '/x' to set your score to x (ie /32 sets your score to 32)</span>
-                    </Col>
-                    <Col xs={3} className="text-center" >
-                      <span className="text-muted" title="WARNING - use with CARE!!!" >To automatically halve your current score  - use '/' without a number</span>
-                    </Col>
-
-                  </Row> : null}
-
-                  <Overlay
-                    target={scoreValue.current}
-                    show={alert.showAlert}
-                    placement="bottom"
-                  >
-                    {({
-                      placement,
-                      arrowProps,
-                      show: _show,
-                      popper,
-                      ...props
-                    }) => (
-                      <div
-                        {...props}
-                        style={{
-                          backgroundColor: "rgba(255, 100, 100, 0.85)",
-                          padding: "20px 40px",
-                          marginTop: 15,
-                          marginRight: 30,
-                          fontSize: "2rem",
-                          color: "white",
-                          borderRadius: 10,
-                          textAlign: "right",
-                          ...props.style,
-                        }}
-                      >
-                        {alert.message}
-                      </div>
-                    )}
-                  </Overlay>
-                </Col>
-              </Row>
-          </>
-        )}
-      </Container>
-    </React.Fragment>
+            </>
+          )}
+        </Container>
+      </React.Fragment>
     );
-};
+  };
 
 export default Five0OneGame;
