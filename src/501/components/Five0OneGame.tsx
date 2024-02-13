@@ -31,18 +31,20 @@ const Five0OneGame = () => {
   const [showKeypad, setShowKeypad] = React.useState<boolean>(false);
 
   const checkouts = new Checkout();
+
   const handleKeyPress = (event: React.KeyboardEvent) => {
     // reset the Alert box
     setAlert({ showAlert: false, message: "" });
-
+    
     if (event.key === "Enter") {
       if (scoreValue.current) {
         submitScore(scoreValue.current.value);
       }
     }
-
+    
     if (event.key === "-" && showCancelScoreButton()) {
       event.preventDefault();
+      
       removeScore();
     }
   };
@@ -207,71 +209,6 @@ const Five0OneGame = () => {
 
     }
 
-    const TextEnterComponent = () => {
-      return (
-        <Col xs={12} className="pt-3">
-          <FormControl
-            autoComplete="false"
-            ref={scoreValue}
-            type="text"
-            className="text-center"
-            style={{ fontSize: "3rem" }}
-            onKeyPress={handleKeyPress}
-            placeholder={
-              activePlayerId === 1
-                ? player1!.name + "'s score ?"
-                : player2!.name + "'s score ?"
-            }
-            autoFocus
-          />
-          <Row className="mt-1">
-            <Col xs={3} className="text-center" >
-              <span className="text-muted" title="WARNING - use with CARE!!!" >To checkout with 1, 2 or 3 darts,- use *1, *2 or *3</span>
-            </Col>
-            <Col xs={3} className="text-center" >
-              <span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span>
-            </Col>
-            <Col xs={3} className="text-center" >
-              <span className="text-muted" title="WARNING - use with CARE!!!" >To set your final score - use '/x' to set your score to x (ie /32 sets your score to 32)</span>
-            </Col>
-            <Col xs={3} className="text-center" >
-              <span className="text-muted" title="WARNING - use with CARE!!!" >To automatically halve your current score  - use '/' without a number</span>
-            </Col>
-          </Row>
-          <Overlay
-            target={scoreValue.current}
-            show={alert.showAlert}
-            placement="bottom"
-          >
-            {({
-              placement,
-              arrowProps,
-              show: _show,
-              popper,
-              ...props
-            }) => (
-              <div
-                {...props}
-                style={{
-                  backgroundColor: "rgba(255, 100, 100, 0.85)",
-                  padding: "20px 40px",
-                  marginTop: 15,
-                  marginRight: 30,
-                  fontSize: "2rem",
-                  color: "white",
-                  borderRadius: 10,
-                  textAlign: "right",
-                  ...props.style,
-                }}
-              >
-                {alert.message}
-              </div>
-            )}
-          </Overlay>
-        </Col>
-      )
-    }
-
     return (
       <React.Fragment>
         <Container fluid={true}>
@@ -300,7 +237,6 @@ const Five0OneGame = () => {
                   </Col>
                 </Row>
               )}
-
             </Col>
           </Row>
           {state.roundOver && state.status !== Status.FInished ? (
@@ -325,12 +261,72 @@ const Five0OneGame = () => {
                     <Icons.ChevronBarDown className="text-info" size={36} onClick={() => setShowKeypad(!showKeypad)}></Icons.ChevronBarDown>
                   }
                 </Col>
-                <Col xs={11}>
+                <Col xs={10}>
                   {showKeypad ?
                     <Five0OneKeyboard OnEnter={getValueFromComponent} /> :
-                    <TextEnterComponent />
+                    <Col xs={12} className="pt-3">
+                    <FormControl
+                      autoComplete="false"
+                      ref={scoreValue}
+                      type="text"
+                      className="text-center"
+                      style={{ fontSize: "3rem" }}
+                      onKeyPress={handleKeyPress}
+                      placeholder={
+                        activePlayerId === 1
+                          ? player1!.name + "'s score ?"
+                          : player2!.name + "'s score ?"
+                      }
+                      autoFocus
+                    />
+                    <Row className="mt-1">
+                      <Col xs={3} className="text-center" >
+                        <span className="text-muted" title="WARNING - use with CARE!!!" >To checkout with 1, 2 or 3 darts,- use *1, *2 or *3</span>
+                      </Col>
+                      <Col xs={3} className="text-center" >
+                        <span className="text-muted" title="WARNING - use with CARE!!!" >To undo last entered score - press '-' on the numeric keypad</span>
+                      </Col>
+                      <Col xs={3} className="text-center" >
+                        <span className="text-muted" title="WARNING - use with CARE!!!" >To set your final score - use '/x' to set your score to x (ie /32 sets your score to 32)</span>
+                      </Col>
+                      <Col xs={3} className="text-center" >
+                        <span className="text-muted" title="WARNING - use with CARE!!!" >To automatically halve your current score  - use '/' without a number</span>
+                      </Col>
+                    </Row>
+                    <Overlay
+                      target={scoreValue.current}
+                      show={alert.showAlert}
+                      placement="bottom"
+                    >
+                      {({
+                        placement,
+                        arrowProps,
+                        show: _show,
+                        popper,
+                        ...props
+                      }) => (
+                        <div
+                          {...props}
+                          style={{
+                            backgroundColor: "rgba(255, 100, 100, 0.85)",
+                            padding: "20px 40px",
+                            marginTop: 15,
+                            marginRight: 30,
+                            fontSize: "2rem",
+                            color: "white",
+                            borderRadius: 10,
+                            textAlign: "right",
+                            ...props.style,
+                          }}
+                        >
+                          {alert.message}
+                        </div>
+                      )}
+                    </Overlay>
+                  </Col>
                   }
                 </Col>
+                <Col xs={1} />
               </Row>
 
             </>

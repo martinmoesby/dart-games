@@ -41,13 +41,13 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
                 <div className="d-flex justify-content-between p-3">
                     <div className={activePlayerId === player.id && !setOver ? "text-success" : "text-muted"}>
-                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4rem"} : {fontSize:"4rem"}}>{player.name}</h1>
+                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime"} : undefined}>{player.name}</h1>
                     </div>
                     <div className="text-right d-flex flex-column justify-items-between">
                         <div className='text-info h5 text-end'>
                             ({player.handicap})
                         </div>
-                        <div className='h6 text-end'>
+                        <div className='h5 text-end'>
                             (<span className='text-primary'>
                                 {gameStats.getAverageScore()} 
                             </span>
@@ -64,13 +64,11 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
                 <div className="row mt-1 px-4">
                     <div className="d-flex justify-content-between">
 
-                        <div>
-                            <span className="text-success" style={{ fontSize: "5rem" }}>
+                        <div className="text-success" style={{ fontSize: "4.5rem" }}>
                                 {player.wonSets}
-                            </span>
                         </div>
                         
-                        <div className="text-end" style={{height:160}}>
+                        <div className="text-end" style={{height:140}}>
                             {player.scores.filter(flt => {
                                 return flt.setId === currentSet
                             }
@@ -84,16 +82,17 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
 
                 <div className="row mt-1 px-4">
                     <div className="d-flex justify-content-between">
-                        <div className="text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
-                        <div className="text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
+                        <div className="text-start text-danger" style={{ fontSize: "4.5rem" }}>{totalDarts}</div>
+                        <div className="text-end text-secondary" style={{ fontSize: "4.5rem" }}>{lastScore}</div>
                     </div>
                 </div>
 
-                <div className="row my-1">
+                <div className="row">
                     <div className="text-center text-warning" style={{ fontSize: "11rem" }}>{player.currentScore}</div>
                 </div>
-                {props.showSuggestions && player.currentScore>41 ? <div className="row my-1">
-                    <div className="text-center text-info h1">{checkoutText ? `Suggestion - ${checkoutText}`: null}</div>
+                {props.showSuggestions && player.currentScore>11 ? 
+                <div className="row my-1">
+                    <div className="text-center text-info h3">{checkoutText}</div>
                 </div> : null}
             </div>
         </React.Fragment>
