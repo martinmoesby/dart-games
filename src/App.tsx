@@ -4,10 +4,11 @@ import "./App.css";
 import MickeyMouse from "./MickeyMouse/components/Mickeymouse";
 import Five0One from "./501/components/Five0One";
 import About from "./About";
-import { Container, Nav, Offcanvas } from "react-bootstrap";
+import { Container, Nav, NavDropdown, Offcanvas } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
 import DartGames from "./common/DartGames";
 import Bermuda from "./bermuda/components/Bermuda";
+import Game from "./training/20/components/Game";
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
 
@@ -42,26 +43,36 @@ const App: React.FC = () => {
             </Offcanvas.Title>
           </Offcanvas.Header> */}
           <Offcanvas.Body className="bg-dark text-light">
-            <h2>Available games</h2>
+            <h3>Available games</h3>
             <Nav defaultActiveKey="/" className="flex-column">
-              <Nav.Link href="/mickeymouse" eventKey="link-1">
-                <h4 className="text-start p-3 text-secondary">
+              <Nav.Link href="/mickeymouse" eventKey="link-1" className="text-light">
+                <h5>
                   Mickey Mouse
-                </h4>
+                </h5>
               </Nav.Link>
-              <Nav.Link href="/game501" eventKey="link-2">
-                <h4 className="text-start p-3 text-secondary">
+              <Nav.Link href="/game501" eventKey="link-2" className="text-light">
+                <h5>
                   501
-                </h4>
+                </h5>
               </Nav.Link>
-              <Nav.Link href="/bermuda" eventKey="link-2">
-                <h4 className="text-start p-3 text-secondary">
+              <Nav.Link href="/bermuda" eventKey="link-3" className="text-light">
+                <h5>
                   Skovhugger
-                </h4>
+                </h5>
               </Nav.Link>
-              {/* <Nav.Link eventKey="disabled" disabled>
-                Disabled
-              </Nav.Link> */}
+              <NavDropdown title="Training" id="nav-training" menuVariant="dark" bsPrefix="h5 m-3 my-5 text-light text-decoration-none">
+                  <NavDropdown.Item href="/training/twenty"  eventKey="link-4" className="text-light" >
+                    <h4>Twenties training</h4>
+                    <p className="small">30 minutes focus on hitting 20's</p>
+                  </NavDropdown.Item>
+                  <NavDropdown.Item href="/training/checkout"  eventKey="link-5" className="text-light">
+                    <h4>Checkout Training</h4>
+
+                  </NavDropdown.Item>
+                  <NavDropdown.Item href="/training/doubles" eventKey="link-6" className="text-light">
+                    <h4>Doubles</h4>
+                  </NavDropdown.Item>
+              </NavDropdown>
             </Nav>
           </Offcanvas.Body>
         </Offcanvas>
@@ -81,6 +92,10 @@ const App: React.FC = () => {
 
           <Route path="/bermuda">
             <Bermuda />
+          </Route>
+
+          <Route path="/twenty">
+            <Game />
           </Route>
 
           <Route path="/about">
