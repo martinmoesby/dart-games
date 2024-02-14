@@ -8,7 +8,7 @@ import { Container, Nav, NavDropdown, Offcanvas } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
 import DartGames from "./common/DartGames";
 import Bermuda from "./bermuda/components/Bermuda";
-import Game from "./training/20/components/Game";
+import TwentiesTraining from "./training/20/components/Game";
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
 
@@ -94,8 +94,8 @@ const App: React.FC = () => {
             <Bermuda />
           </Route>
 
-          <Route path="/twenty">
-            <Game />
+          <Route path="/training/twenty">
+            <TwentiesTraining />
           </Route>
 
           <Route path="/about">

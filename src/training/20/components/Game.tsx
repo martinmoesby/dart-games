@@ -1,67 +1,83 @@
-import React, {  useEffect, useState } from "react";
+import React, { useState } from "react";
+import * as Icons from 'react-bootstrap-icons';
 import { Button, Col, Container, Row } from "react-bootstrap";
-import useTimer from "./useTimer";
+import Timer from "./Timer";
 
-const Game:React.FC = () => {
+
+type FieldType = 180 | 160 | 140 | 120 | 100 | 80 | 60 | 25;
+
+interface IScoreStat {
+    Field: FieldType,
+    Hits: number
+}
+
+
+const TwentiesTraining: React.FC = () => {
 
     const [score, setScore] = useState<number>(0);
     const [timer, startTimer] = useState<boolean>(false);
-    const [endTime, setEndtime] = useState<Date>(new Date());
+    const [isComplete, setIsComplete] = useState<boolean>(false);
+    const [minutes, setMinutes] = useState<number>(1800);
+    const [scoreStats, setScoreStats] = useState<IScoreStat[]>([]);
 
-    const Timer:React.FC<{duration:number, OnTimesUp():void }> = (props) => {
+    const addScore = (value: number, field: FieldType) => {
 
-        const { duration, OnTimesUp } = props;
-        // const [timesUp,setTimesUp] = useState<boolean>(false);
-        var endAtTime = endTime.setMinutes(endTime.getMinutes() + duration);
+        const existingScores = scoreStats;
+        const existingItem = existingScores.find(x => x.Field === field);
 
-        const { minutes, seconds, timesUp } = useTimer(endAtTime);
+        if (existingItem)
+            existingItem.Hits++
+        else
+            existingScores.push({ Field: field, Hits: 1 });
 
-        useEffect(() => {
-            if (timesUp) {
-                return () => OnTimesUp();
-            };
+        setScoreStats(existingScores);
+        setScore(score + value);
+    }
 
-        },[timesUp, OnTimesUp])
-        
+
+    const getScoreStats = () => {
+
         return (
-            <React.Fragment>
-                <div className="d-flex flex-row justify-content-between border rounded border-info px-3">
-                    <h1 className="text-info">
-                        Time left
-                    </h1>
-                    <h1 className="text-info">
-                        {minutes.toString().padStart(2,"0")} : {seconds.toString().padStart(2,"0")}
-                    </h1>                        
-                </div>
-            </React.Fragment>
-        )
+            scoreStats.map((item, index) => {
+                return (<Row key={index}>
+                    <Col>
+                        <h2 className="display-2 text-light">
+                            {item.Field}
+                        </h2>
+                    </Col>
+                    <Col>
+                        <h2 className="display-2 text-light">
+                            {item.Hits}
+                        </h2>
+                    </Col>
+                </Row>
+                )
+            }
+            ));
+
     }
 
-    const addScore = (value:number) => {
-        setScore(score+value);
-    }
+    const ScoreBoard: React.FC<{ enabled: boolean }> = (props) => {
 
-    const ScoreBoard:React.FC<{enabled:boolean}> = (props) => {
-
-        const {enabled} = props;
+        const { enabled } = props;
 
         return (
             <React.Fragment>
                 <Container>
-                    <Row className="d-flex flex-column justify-content-between gap-3">
-                        <Col className="d-flex flex-row justify-content-between gap-3">
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(7)} variant="success" size={"lg"} disabled={!enabled}>180</Button>
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(6)} variant="success" size={"lg"} disabled={!enabled}>160</Button>
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(5)} variant="success" size={"lg"} disabled={!enabled}>140</Button>
+                    <Row className="d-flex flex-column justify-content-between gap-1">
+                        <Col className="d-flex flex-row justify-content-between gap-2">
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(7, 180)} variant="success" size={"lg"} disabled={!enabled}><span className="display-4">180</span></Button>
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(6, 160)} variant="success" size={"lg"} disabled={!enabled}><span className="display-4">160</span></Button>
                         </Col>
-                        <Col className="d-flex flex-row justify-content-between gap-3">
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(4)} variant="warning" size={"lg"} disabled={!enabled}>120</Button>
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(3)} variant="warning" size={"lg"} disabled={!enabled}>100</Button>
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(2)} variant="warning" size={"lg"} disabled={!enabled}>80</Button>
+                        <Col className="d-flex flex-row justify-content-between gap-2">
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(5, 140)} variant="warning" size={"lg"} disabled={!enabled}><span className="display-4">140</span></Button>
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(4, 120)} variant="warning" size={"lg"} disabled={!enabled}><span className="display-4">120</span></Button>
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(3, 100)} variant="warning" size={"lg"} disabled={!enabled}><span className="display-4">100</span></Button>
                         </Col>
-                        <Col className="d-flex flex-row justify-content-between gap-3">
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(1)} variant="danger" size={"lg"} disabled={!enabled}>60</Button>
-                            <Button style={{flexGrow:1}} onClick={()=> addScore(1)} variant="danger" size={"lg"} disabled={!enabled}>Bull</Button>
+                        <Col className="d-flex flex-row justify-content-between gap-2">
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(2, 80)} variant="danger" size={"lg"} disabled={!enabled}><span className="display-4">80</span></Button>
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(1, 60)} variant="danger" size={"lg"} disabled={!enabled}><span className="display-4">60</span></Button>
+                            <Button className="p-5" style={{ flexGrow: 1 }} onClick={() => addScore(1, 25)} variant="danger" size={"lg"} disabled={!enabled}><Icons.Bullseye size={40} className="text-light" /></Button>
                         </Col>
                     </Row>
                 </Container>
@@ -70,25 +86,64 @@ const Game:React.FC = () => {
     }
 
     return (
-            <Container>
-            <h1 className="text-light">30 minutes of Twenties</h1>
-            <Row className="d-flex justify-content-between my-5">
-                <Col>
-                    {timer ? <Timer duration={30} OnTimesUp={() => startTimer(false)} /> : <Button style={{width:"100%"}} onClick={() => { setEndtime(new Date()); startTimer(true)}} ><h1>Start</h1></Button> }
-                </Col>
-                <Col className="border rounded text-center">
-                    <h1 className="text-success">Current score: {score}</h1>
-                </Col>
+        <Container>
+            <h1 className="text-light display-1 mb-5">{minutes / 60} minutes of Twenties</h1>
+
+            <Row className="d-flex justify-content-between">
+                {timer ?
+                    <Timer expiresIn={minutes} OnComplete={() => {
+                        setIsComplete(true);
+                        startTimer(false)
+                    }
+                    } /> :
+                    isComplete ?
+                        <React.Fragment>
+                            <Row>
+                                <Col>
+                                    <Row className="rounded text-center bg-success">
+                                        <h1 className="text-light display-1">Total score: {score}</h1>
+                                    </Row>
+                                    <Row className="rounded text-center bg-success mt-3">
+                                        <Button className="text-light display-1 p-4" variant="info" onClick={() => {
+                                            setMinutes(1800);
+                                            setIsComplete(false);
+                                            startTimer(false);
+                                        }} value={"New Session"} title="New Session"><h1> New Session</h1></Button>
+                                    </Row>
+                                </Col>
+                                <Col>
+                                    {getScoreStats()}
+                                </Col>
+                            </Row>
+                        </React.Fragment>
+                        :
+                        <React.Fragment>
+                            <div className="d-flex flex-row justify-content-between gap-3">
+                                <Button variant="success" style={{ width: "100%" }} onClick={() => { setMinutes(60); startTimer(true) }}><h2>1 mins</h2></Button>
+                                <Button variant="warning" style={{ width: "100%" }} onClick={() => { setMinutes(5 * 60); startTimer(true) }}><h2>5 mins</h2></Button>
+                                <Button variant="danger" style={{ width: "100%" }} onClick={() => { setMinutes(10 * 60); startTimer(true) }}><h2>10 mins</h2></Button>
+                            </div>
+                            <div className="d-flex flex-row justify-content-between gap-3 mt-1">
+                                <Button variant="success" style={{ width: "100%" }} onClick={() => { setMinutes(15 * 60); startTimer(true) }}><h2>15 mins</h2></Button>
+                                <Button variant="warning" style={{ width: "100%" }} onClick={() => { setMinutes(30 * 60); startTimer(true) }}><h2>30 mins</h2></Button>
+                                <Button variant="danger" style={{ width: "100%" }} onClick={() => { setMinutes(45 * 60); startTimer(true) }}><h2>45 mins</h2></Button>
+                            </div>
+                        </React.Fragment>
+                }
             </Row>
-            <Row>
-                <Col className="border rounded text-center my-5 p-5">
-                    <ScoreBoard enabled={timer}/>
-                </Col>
-            </Row>
-            </Container>
+            {timer ?
+
+                <Row className="rounded text-center my-1 p-2">
+                    <ScoreBoard enabled={timer} />
+                </Row>
+
+                : null}
+
+
+        </Container>
 
     );
 }
 
-export default Game;
+export default TwentiesTraining;
 
