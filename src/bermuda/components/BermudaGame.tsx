@@ -11,7 +11,7 @@ const BermudaGame = () => {
 
     const { state, dispatch } = React.useContext(BermudaCOntext);
 
-    const [showLastRound, setShowLastRound] = useState<boolean>(false);
+    const [showLastRound, setShowLastRound] = useState<boolean>(true);
 
     const handleNextRoundClick = () => {
       dispatch(startNextRound());
@@ -65,25 +65,19 @@ const BermudaGame = () => {
     )
   }
 
+
+  const getFieldText = (fieldId:number) => {
+
+    const playerScores = state.activePlayerId === 1 ? {...state.player1!.scores} : {...state.player2!.scores}
+    console.log(playerScores);
+
+    return playerScores[fieldId-1].fieldHint;
+
+  }
+
   const ActiveGame = () => {
-    type FieldTexts = {id:number,text:string};
 
-    const fieldTexts:FieldTexts[] = 
-    [ 
-      {id:1, text :"Enter number of hits"},
-      {id:2, text:"Enter number of hits"},
-      {id:3, text:"Enter the actual score"},
-      {id:4, text:"Enter number of hits"},
-      {id:5, text:"Enter the actual score"},
-      {id:6, text:"Enter number of hits"},
-      {id:7, text:"Enter number of hits"},
-      {id:8, text:"Any value other than 0 will give score"},
-      {id:9, text:"Enter number of hits"},
-      {id:10, text:"Enter number of hits"},
-    ]
-
-    const fieldText = fieldTexts.find(i=>i.id === state.activeField);
-    console.log(fieldText);
+     
 
     return (
       <React.Fragment>
@@ -101,9 +95,8 @@ const BermudaGame = () => {
           </Col>
         </Row>
         <Row className="text-success text-center">
-          <h1>
-              {fieldText?.text}
-          </h1>
+          {state.GameStatus === Status.InProgress ?  <h1>{getFieldText(state.activeField)} </h1> : null}
+          {state.GameStatus === Status.InProgress && (state.activeField > 1 || (state.activeField=== 1 && state.activePlayerId ===2)) ? <span className="text-muted h5">Press '/' to undo last score</span> : null}
           </Row>
 
       </React.Fragment>

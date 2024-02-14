@@ -11,7 +11,8 @@ import  {
     StartGame,
     StartNextRound,
     ResetGame,
-    NewGame
+    NewGame, 
+    UndoScore
 } from "./actions"
 
 import { IBermudaGameState, initialBermudaGameState } from "./state";
@@ -28,7 +29,6 @@ export function bermudaGameReduce (
 
       case ActionType.AddPlayer2:
         state.player2 = action.payload;
-
         return { ...state };
 
       case ActionType.SetActivePlayer:
@@ -59,19 +59,19 @@ export function bermudaGameReduce (
         if (state.activePlayerId === 2)
           addScoreState.activeField++;
 
-        if (addScoreState.activeField > 10 || addScoreNewPlayer.zeroScoreCount === 3)
+        if (addScoreState.activeField > addScoreNewPlayer.scores.length || addScoreNewPlayer.zeroScoreCount === 3)
         {
-          if (addScoreNewPlayer.totalScore(10) > addScoreNewPlayer2.totalScore(10) && addScoreNewPlayer.zeroScoreCount !== 3) 
+          if (addScoreNewPlayer.roundScore() > addScoreNewPlayer2.roundScore() && addScoreNewPlayer.zeroScoreCount !== 3) 
           {
             addScoreNewPlayer.wonSets++;
           }
 
-          if (addScoreNewPlayer2.totalScore(10) > addScoreNewPlayer.totalScore(10) || addScoreNewPlayer.zeroScoreCount === 3) 
+          if (addScoreNewPlayer2.roundScore() > addScoreNewPlayer.roundScore() || addScoreNewPlayer.zeroScoreCount === 3) 
           {
             addScoreNewPlayer2.wonSets++;
           }
 
-          if (addScoreNewPlayer.totalScore(10) === addScoreNewPlayer2.totalScore(10) && addScoreNewPlayer.zeroScoreCount)
+          if (addScoreNewPlayer.roundScore() === addScoreNewPlayer2.roundScore() && addScoreNewPlayer.zeroScoreCount)
           {
             addScoreNewPlayer2.wonSets++;
             addScoreNewPlayer.wonSets++;
@@ -89,7 +89,7 @@ export function bermudaGameReduce (
           addScoreState.activePlayerId = 1;
         }
  
-        if (addScoreState.activeField > 10 || addScoreNewPlayer.zeroScoreCount === 3){
+        if (addScoreState.activeField > addScoreNewPlayer.scores.length || addScoreNewPlayer.zeroScoreCount === 3){
 
             addScoreState.GameStatus = Status.FInished;
         }
@@ -97,6 +97,11 @@ export function bermudaGameReduce (
         return addScoreState;
 
       case ActionType.StartGame:
+        state.include41InBermudaRules = action.payload.Include41InBermuda;
+        state.useFullBermudaRules = action.payload.UseFullBermudaRules;
+        state.player1!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        state.player2!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+
         state.GameStatus = Status.InProgress;
         return { ...state };
 
@@ -108,12 +113,12 @@ export function bermudaGameReduce (
         newPlayer2.wonSets = state.player1!.wonSets;
 
         if (state.useRunningTotals) {
-          newPlayer2.startScore = state.player1!.totalScore(10);
-          newPlayer1.startScore = state.player2!.totalScore(10);
+          newPlayer2.startScore = state.player1!.roundScore();
+          newPlayer1.startScore = state.player2!.roundScore();
         }
 
-        newPlayer1.initScores();
-        newPlayer2.initScores();
+        newPlayer1.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        newPlayer2.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
 
         const nextRoundState: IBermudaGameState = { ...state };
 
@@ -123,9 +128,6 @@ export function bermudaGameReduce (
         nextRoundState.activePlayerId = 1;
         nextRoundState.activeRound++;
         nextRoundState.GameStatus = Status.InProgress;
-
-        console.log("Player1:", nextRoundState.player1!);
-        console.log("Player2:", nextRoundState.player2!);
 
         return { ...nextRoundState };
 
@@ -144,6 +146,23 @@ export function bermudaGameReduce (
         resetGameState.player2 = resetGamePlayer2;
         resetGameState.GameStatus = Status.InProgress;
         return resetGameState;
+
+      case ActionType.UndoScore:
+        if (state.activePlayerId === 1 && state.activeField ===1)
+          return state;
+
+        const undoScoreState = {...state}
+        
+        if (state.activePlayerId === 2)
+        {
+            undoScoreState.activePlayerId = 1;
+        } else {
+          undoScoreState.activePlayerId = 2;
+          undoScoreState.activeField--;
+        }
+
+        return undoScoreState;
+
 
       default:
         const gameState = { ...initialBermudaGameState };
@@ -174,9 +193,9 @@ export const addScore = (score:IScore) : AddScore => ({
     payload: score
 });
 
-export const startGame = (Rounds:number, UseRunningTotals:boolean) : StartGame => ({
+export const startGame = (Rounds:number, UseRunningTotals:boolean, UseFullBermudaRules:boolean, Include41InBermuda:boolean) : StartGame => ({
     type:ActionType.StartGame,
-    payload: { Rounds, UseRunningTotals }
+    payload: { Rounds, UseRunningTotals, UseFullBermudaRules, Include41InBermuda }
 });
 
 export const startNextRound = () : StartNextRound => ({
@@ -189,4 +208,8 @@ export const resetGame = () : ResetGame => ({
 
 export const startNewGame = () : NewGame => ({
     type:ActionType.NewGame
+});
+
+export const undoScore = () : UndoScore => ({
+    type:ActionType.UndoScore
 });

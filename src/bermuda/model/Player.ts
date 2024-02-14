@@ -1,13 +1,14 @@
 import { IPlayerBase } from "../../models/IPlayerBase";
-import { IScore, Score } from "./Score";
+import { FieldType, IScore, Score } from "./Score";
 
 export interface IPlayer extends IPlayerBase {
     scores: IScore[],
     startScore:number,
     addScore(score:IScore) : void,
     totalScore(roundNumber:number) : number,
-    initScores() : void,
-    zeroScoreCount: number
+    initScores(useFullBermuda:boolean, use42InBermuda:boolean) : void,
+    zeroScoreCount: number,
+    roundScore():number
 }
 
 export class Player implements IPlayer {
@@ -22,22 +23,52 @@ export class Player implements IPlayer {
     constructor(id:number,name:string) {
         this.id = id;
         this.name = name;
-        this.initScores();
+        // this.initScores();
     }
 
-    initScores = () => {
+    initScores = (useFullBermuda:boolean, use41InBermuda:boolean):void => {
 
         this.scores =[];
-        this.scores.push(new Score(15,undefined,this.startScore));
-        this.scores.push(new Score(16,undefined));
-        this.scores.push(new Score("D",undefined));
-        this.scores.push(new Score(17,undefined));
-        this.scores.push(new Score("T",undefined));
-        this.scores.push(new Score(18,undefined));
-        this.scores.push(new Score(19,undefined));
-        this.scores.push(new Score(41,undefined));
-        this.scores.push(new Score(20,undefined));
-        this.scores.push(new Score("B",undefined));
+
+        if (useFullBermuda) {
+
+            this.scores.push(this.getInitScore(13,undefined,this.startScore));
+            this.scores.push(this.getInitScore(14,undefined));
+            this.scores.push(this.getInitScore("D",undefined));
+            this.scores.push(this.getInitScore(15,undefined));
+            this.scores.push(this.getInitScore(16,undefined));
+            this.scores.push(this.getInitScore("T",undefined));
+            this.scores.push(this.getInitScore(17,undefined));
+            this.scores.push(this.getInitScore(18,undefined));
+
+            if (use41InBermuda)
+                this.scores.push(this.getInitScore(41,undefined));
+
+            this.scores.push(this.getInitScore(19,undefined));
+            this.scores.push(this.getInitScore(20,undefined));
+            this.scores.push(this.getInitScore("B",undefined));
+
+        } else {
+
+            
+            this.scores.push(this.getInitScore(15,undefined,this.startScore));
+            this.scores.push(this.getInitScore(16,undefined));
+            this.scores.push(this.getInitScore("D",undefined));
+            this.scores.push(this.getInitScore(17,undefined));
+            this.scores.push(this.getInitScore("T",undefined));
+            this.scores.push(this.getInitScore(18,undefined));
+            this.scores.push(this.getInitScore(19,undefined));
+            this.scores.push(this.getInitScore(41,undefined));
+            this.scores.push(this.getInitScore(20,undefined));
+            this.scores.push(this.getInitScore("B",undefined));
+            
+        }
+    }
+
+    getInitScore = (field:FieldType,value:number|undefined,initialValue:number|undefined = undefined) => {
+         const score = new Score(field, value, initialValue);
+         score.fieldOrder = this.scores.length+1;
+         return score;
 
     }
 
@@ -53,7 +84,7 @@ export class Player implements IPlayer {
         if (score.field === 41)
             point = +score.value! > 0 ? 41 : 0;
 
-        if (Number(score.field) >= 15 && Number(score.field) <= 20)
+        if (Number(score.field) >= 13 && Number(score.field) <= 20)
         {
             point = +score.value!*Number(score.field);
         }
@@ -74,11 +105,25 @@ export class Player implements IPlayer {
         
     }
 
+    roundScore = (): number => {
+
+        return this.scores
+            .reduce((sum, current) => {
+                return current.value === 0 ? 
+                    Number(((sum+current.initialScore)/2).toFixed(0)) : 
+                    current.value !== undefined ?
+                        sum += current.value + current.initialScore :
+                        sum += current.initialScore;
+
+            },0);
+        
+    }
+
     totalScore = (roundNumber:number):number  => {
 
         const totalScore: number = this.scores
-            .sort((a:IScore, b:IScore) => a.fieldOrder - b.fieldOrder)
-            .filter(item => item.fieldOrder <= roundNumber)
+            .sort((a:IScore, b:IScore) => a.fieldOrder! - b.fieldOrder!)
+            .filter(item => item.fieldOrder! <= roundNumber)
             .reduce((sum, current) => {
                 return current.value === 0 ? 
                     Number(((sum+current.initialScore)/2).toFixed(0)) : 

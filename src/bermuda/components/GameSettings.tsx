@@ -23,11 +23,13 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
 ) => {
   const { dispatch, state } = React.useContext(BermudaCOntext);
   const [useRunningTotals, setUseRunningTotals] = React.useState<boolean>(true);
+  const [useFullBermuda, setUseFullBermudaRules] = React.useState<boolean>(false);
+  const [use41InBermuda, setUse41InBermudaRules] = React.useState<boolean>(true);
   const [rounds, setRounds] = React.useState<number>(state.rounds);
 
   const handleStartGameClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    dispatch(startGame(rounds, useRunningTotals));
+    dispatch(startGame(rounds, useRunningTotals, useFullBermuda, use41InBermuda));
   };
 
   const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -54,8 +56,8 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
     <React.Fragment>
       <Container>
         <Row>
-          <h1 style={{ color: "#fff", textAlign: "center", marginBottom: 20 }}>
-            Skovhugger / Halfing
+          <h1 className="text-light">
+            {!useFullBermuda ? <span>Skovhugger</span> : <span>Bermuda</span>}
           </h1>
         </Row>
         <Row className="mb-2">
@@ -66,7 +68,7 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
             <UserInput {...p2Props} />
           </Col>
         </Row>
-        <Row>
+        <Row className="mb-2">
           <Col>
             <InputGroup>
               <InputGroup.Text>No of rounds</InputGroup.Text>
@@ -82,6 +84,9 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
               </Form.Select>
             </InputGroup>
           </Col>
+        </Row>
+
+        <Row className="mb-2">
           <Col>
             <InputGroup>
               <InputGroup.Checkbox
@@ -92,6 +97,29 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
             </InputGroup>
           </Col>
         </Row>
+
+        <Row>
+          <Col>
+            <InputGroup>
+              <InputGroup.Checkbox
+                onChange={() => setUseFullBermudaRules(!useFullBermuda)}
+                checked={useFullBermuda}
+              />
+              <InputGroup.Text>Use Bermuda rules</InputGroup.Text>
+            </InputGroup>
+          </Col>
+          <Col>
+
+            <InputGroup style={!useFullBermuda ? { display: "none" } : undefined}>
+              <InputGroup.Checkbox
+                onChange={() => setUse41InBermudaRules(!use41InBermuda)}
+                checked={use41InBermuda}
+              />
+              <InputGroup.Text>Include 41 target</InputGroup.Text>
+            </InputGroup>
+          </Col>
+        </Row>        
+
         <Row className="mt-4">
           <Col xs={6} className="px-4">
             <Alert

@@ -1,82 +1,66 @@
+
+export type FieldType = 13|14|15|16|17|18|19|20|41|"T"|"D"|"B";
+
 export interface IScore {
     value: number|undefined,
-    field : 15|16|"D"|17|"T"|18|19|41|20|"B"|null;
-    fieldOrder:number;
-    initialScore:number
-    // getScoreValue(): number;
+    field : FieldType;
+    fieldOrder:number|undefined;
+    initialScore:number;
+    min:number|undefined;
+    max:number|undefined;
+    fieldHint:string,
+    getScoreValue(): number;
 }
 
 export class Score implements IScore {
     value:number|undefined= undefined;
-    field: 15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B"|null = null;
-    fieldOrder: number;
+    field: FieldType;
+    fieldOrder: number|undefined;
     initialScore: number = 0;
+    fieldHint: string = "";
+    min: number | undefined;
+    max: number | undefined;
 
+    constructor(field :  FieldType, value:number|undefined, initialValue:number|undefined = undefined) {
 
-    constructor(field :  15 | 16 | "D" | 17 | "T" | 18 | 19 | 41 | 20 | "B", value:number|undefined, initialValue:number|undefined = undefined) {
         this.field = field;
         this.value = value;
 
+        
         if (initialValue !== undefined)
-            this.initialScore = initialValue;
+        this.initialScore = initialValue;
+    
+        this.fieldHint = "Enter number of hits (1-9)";
+    
+        if (field === "D" || field === "T")
+            this.fieldHint = "Enter the actual score";
 
-        switch (field) {
-            case 15:
-                this.fieldOrder=1;
-                break;
-            case 16:
-                this.fieldOrder=2;
-                break;
-            case "D":
-                this.fieldOrder=3;
-                break;
-            case 17:
-                this.fieldOrder=4;
-                break;
-            case "T":
-                this.fieldOrder=5;
-                break;
-            case 18:
-                this.fieldOrder=6;
-                break;
-            case 19:
-                this.fieldOrder=7;
-                break;
-            case 41:
-                this.fieldOrder=8;
-                break;
-            case 20:
-                this.fieldOrder=9;
-                break;
-            case "B":
-                this.fieldOrder=10;
-                break;
-        }
+        if (field === 41)
+            this.fieldHint = "Any value other than 0 will give score";
 
     }
 
-    // getScoreValue = () => {
+    getScoreValue = ():number => {
 
-    //     if (this.field === ("T"||"D"))
-    //     {
-    //         return this.value;
-    //     }
-
-    //     if (this.field === ("B")) 
-    //     {
-    //         return this.hits * 25;
-    //     }
-
-    //     if(this.field === 41 && this.hits !== 0) 
-    //     {
-    //         return 41;
-    //     }
-    //     if (this.field === (15||16||17||18||19||20)) {
-    //         console.log("Getting score value:", this.hits ,this.field);
-    //         return this.hits * parseInt(this.field.toString());
-    //     }
-
-    //     return 0;
-    // }
+        if (this.value && this.value !== 0) {
+            
+            if (this.field === "T" || this.field === "D")
+            {
+                return this.value;
+            }
+            
+            if (this.field === ("B")) 
+            {
+                return this.value * 25;
+            }
+            
+            if(this.field === 41) 
+            {
+                return 41;
+            }
+            return this.value * this.field;
+        }
+        return 0;
+    }
 
 }

@@ -1,9 +1,9 @@
 import React, { useContext } from 'react';
 import Curtain from '../../common/Curtain';
 import { BermudaCOntext } from '../state/context';
-import { IScore, Score } from '../model/Score';
+import { FieldType, IScore, Score } from '../model/Score';
 import { Col, FormControl, Row } from 'react-bootstrap';
-import { addScore } from '../state/reducer';
+import { addScore, undoScore } from '../state/reducer';
 
 export interface IPlayerScoresProps {
     playerid:number,
@@ -24,15 +24,24 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
 
     const player = playerid === 1 ? player1 : player2;
 
-    const createScore = ( fieldNumber: 15|16|"D"|17|"T"|18|19|41|20|"B", enteredValue:number ) => {
+    const createScore = ( fieldNumber: FieldType, enteredValue:number) => {
   
-        return new Score(fieldNumber, enteredValue);
+      console.log(fieldNumber, enteredValue);
+
+      if ((fieldNumber === "D"|| fieldNumber === "T") )
+        return new Score(fieldNumber, enteredValue > 180 ? 180: enteredValue);
+      else if (fieldNumber === 41)
+        return new Score(fieldNumber, enteredValue > 0 ? 1 : 0);
+      else if (fieldNumber === "B" )
+        return new Score(fieldNumber, enteredValue > 6 ? 6: enteredValue);
+
+      return new Score(fieldNumber, enteredValue > 9 ? 9 : enteredValue);
  
     }
 
 
-    const onKeyPressHandler = (event:React.KeyboardEvent,  fieldNumber: 15|16|"D"|17|"T"|18|19|41|20|"B"|null ) => {
-      if (event.key === ("Enter"||"Tab") && fieldNumber !== null) {
+    const onKeyPressHandler = (event:React.KeyboardEvent,  fieldNumber: FieldType ) => {
+      if ((event.key === "Enter" || event.key ==="Tab") && fieldNumber !== null) {
           event.preventDefault();
             
             const { value } = (event.currentTarget as HTMLInputElement);
@@ -46,6 +55,11 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
             const score:IScore = createScore(fieldNumber,scoreValue);
             dispatch(addScore(score));
 
+        }
+        
+        if (event.key === "/" && fieldNumber!==null) {
+            event.preventDefault();
+            dispatch(undoScore());
         }
     }
 
@@ -75,7 +89,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
 
           <div>
             {player!.scores
-              .sort((a: IScore, b: IScore) => a.fieldOrder - b.fieldOrder)
+              .sort((a: IScore, b: IScore) => a.fieldOrder! - b.fieldOrder!)
               .map((targetObj: IScore, index: number) => {
                 if (targetObj.fieldOrder === activeField && active) 
                 {
@@ -91,10 +105,12 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                         className="form-control text-center"
                         style={{ fontSize: "1.8rem" }}
                         type="number"
+                        max={targetObj.max}
+                        min={0}
                         id={targetObj.fieldOrder.toString()}
                         onKeyPress={(e) =>
                           onKeyPressHandler(e, targetObj.field)
-                        }
+                        } 
                         autoFocus
                       />
                     </Col>
