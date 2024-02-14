@@ -9,7 +9,8 @@ export enum  ActionType {
     StartGame,
     StartNextRound,
     ResetGame,
-    NewGame
+    NewGame,
+    UndoScore
 }
 
 export interface SetActivePlayer {
@@ -34,7 +35,7 @@ export interface AddScore {
 
 export interface StartGame { 
     type:ActionType.StartGame,
-    payload: { Rounds:number, UseRunningTotals:boolean }
+    payload: { Rounds:number, UseRunningTotals:boolean, UseFullBermudaRules:boolean, Include41InBermuda:boolean }
 }
 
 export interface StartNextRound {
@@ -48,5 +49,8 @@ export interface ResetGame {
 export interface NewGame {
     type:ActionType.NewGame
 }
+export interface UndoScore {
+    type:ActionType.UndoScore
+}
 
-export type BermudaGameActions = SetActivePlayer | AddPlayer1 | AddPlayer2 | AddScore | StartGame | StartNextRound | ResetGame | NewGame; 
+export type BermudaGameActions = SetActivePlayer | AddPlayer1 | AddPlayer2 | AddScore | StartGame | StartNextRound | ResetGame | NewGame | UndoScore; 
