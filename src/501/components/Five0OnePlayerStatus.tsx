@@ -36,67 +36,105 @@ const PlayerStatus = (props: IPlayerStatusProps) => {
     }
 
     return (
-        <React.Fragment>
-            <div className={activePlayerId !== player.id || setOver ? "position-relative" : "position-relative border rounded border-warning bg-black"}>
-
-                <div className="d-flex justify-content-between p-3">
-                    <div className={activePlayerId === player.id && !setOver ? "text-success" : "text-muted"}>
-                        <h1 style={activePlayerId === player.id && !setOver ? {color:"lime", fontSize:"4rem"} : {fontSize:"4rem"}}>{player.name}</h1>
-                    </div>
-                    <div className="text-right d-flex flex-column justify-items-between">
-                        <div className='text-info h5 text-end'>
-                            ({player.handicap})
-                        </div>
-                        <div className='h6 text-end'>
-                            (<span className='text-primary'>
-                                {gameStats.getAverageScore()} 
-                            </span>
-                            <span className='text-light mx-2'>/</span>
-                            <span className='text-secondary'>
-                                {gameStats.getAverageScorePerLeg(currentSet)}
-                            </span>
-                            )
-                        </div>    
-                        
-                    </div>
-                </div>
-
-                <div className="row mt-1 px-4">
-                    <div className="d-flex justify-content-between">
-
-                        <div>
-                            <span className="text-success" style={{ fontSize: "5rem" }}>
-                                {player.wonSets}
-                            </span>
-                        </div>
-                        
-                        <div className="text-end" style={{height:160}}>
-                            {player.scores.filter(flt => {
-                                return flt.setId === currentSet
-                            }
-                            ).slice(-3)
-                                .map((sc, index) => {
-                                    return <ScoreListItem key={index} totalScore={sc.newTotalScore} currentScore={sc.value} />
-                                })}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="row mt-1 px-4">
-                    <div className="d-flex justify-content-between">
-                        <div className="text-start text-danger" style={{ fontSize: "5rem" }}>{totalDarts}</div>
-                        <div className="text-end text-secondary" style={{ fontSize: "5rem" }}>{lastScore}</div>
-                    </div>
-                </div>
-
-                <div className="row my-1">
-                    <div className="text-center text-warning" style={{ fontSize: "11rem" }}>{player.currentScore}</div>
-                </div>
-                {props.showSuggestions && player.currentScore>41 ? <div className="row my-1">
-                    <div className="text-center text-info h1">{checkoutText ? `Suggestion - ${checkoutText}`: null}</div>
-                </div> : null}
+      <React.Fragment>
+        <div
+          className={
+            activePlayerId !== player.id || setOver
+              ? "position-relative"
+              : "position-relative border rounded border-warning bg-black"
+          }
+        >
+          <div className="d-flex justify-content-between p-3">
+            <div
+              className={
+                activePlayerId === player.id && !setOver
+                  ? "text-success"
+                  : "text-muted"
+              }
+            >
+              <h1
+                style={
+                  activePlayerId === player.id && !setOver
+                    ? { color: "lime", fontSize: "4rem" }
+                    : { fontSize: "4rem" }
+                }
+              >
+                {player.name}
+              </h1>
             </div>
-        </React.Fragment>
+            <div className="text-right d-flex flex-column justify-items-between">
+              <div className="text-info h5 text-end">({player.handicap})</div>
+              <div className="h6 text-end">
+                (
+                <span className="text-primary">
+                  {gameStats.getAverageScore()}
+                </span>
+                <span className="text-light mx-2">/</span>
+                <span className="text-secondary">
+                  {gameStats.getAverageScorePerLeg(currentSet)}
+                </span>
+                )
+              </div>
+            </div>
+          </div>
+
+          <div className="row mt-1 px-3">
+            <div className="d-flex justify-content-between">
+              <div>
+                <span className="text-success" style={{ fontSize: "5rem" }}>
+                  {player.wonSets}
+                </span>
+              </div>
+
+              <div className="text-end" style={{ height: 160 }}>
+                {player.scores
+                  .filter((flt) => {
+                    return flt.setId === currentSet;
+                  })
+                  .slice(-3)
+                  .map((sc, index) => {
+                    return (
+                      <ScoreListItem
+                        key={index}
+                        totalScore={sc.newTotalScore}
+                        currentScore={sc.value}
+                      />
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
+
+          <div className="row px-3">
+            <div className="d-flex justify-content-between">
+              <div
+                className="text-start text-danger"
+                style={{ fontSize: "5rem" }}
+              >
+                {totalDarts}
+              </div>
+              <div
+                className="text-end text-secondary"
+                style={{ fontSize: "5rem" }}
+              >
+                {lastScore}
+              </div>
+            </div>
+          </div>
+
+          <div className="row">
+            <div
+              className="text-center text-light"
+              style={{ fontSize: "11rem" }}
+            >
+              {player.currentScore}
+            </div>
+            {props.showSuggestions && player.currentScore > 41 ? (
+              <div className="text-center text-info h4">{checkoutText}</div>
+            ) : null}
+          </div>
+        </div>
+      </React.Fragment>
     );
 
 }

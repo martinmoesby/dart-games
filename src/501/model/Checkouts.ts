@@ -68,6 +68,23 @@ export class Checkout {
 
     }
 
+    getCheckOutByNoOfDarts = (noOfDarts:number,value:number) : string|null|undefined => {
+
+        this.initCheckouts();
+
+        const checkout = this.checkouts.filter(flt => {
+            return flt.value === value && flt.scores!.length===noOfDarts;
+        });
+
+        try {
+            if (checkout.length === 0) return null;
+                return checkout[0].toString();
+            } 
+        catch (error) {
+            return null;
+        }
+
+    }
 
     private initCheckouts = () => {
         this.checkouts = [];

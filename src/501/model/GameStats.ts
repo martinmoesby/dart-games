@@ -73,8 +73,6 @@ export class GameStats {
         this.allScores = player.scores;
         this.opponentsScores = opponentsScores;
         this.gameScore = gameScore;
-
-        console.log("Game score required:", gameScore);
      }
 
     getAllDarts = ():{set:number, darts:number}[] => {

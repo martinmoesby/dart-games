@@ -29,6 +29,7 @@ const Five0OneGame = () => {
   const { state, dispatch } = React.useContext(Five0OneContext);
   const { player1, player2, activePlayerId } = state;
   const [showKeypad, setShowKeypad] = React.useState<boolean>(false);
+  // const [enteredValue, setEnteredValue] = React.useState<string|undefined>();
 
   const checkouts = new Checkout();
   const handleKeyPress = (event: React.KeyboardEvent) => {
@@ -36,7 +37,8 @@ const Five0OneGame = () => {
     setAlert({ showAlert: false, message: "" });
 
     if (event.key === "Enter") {
-      submitScore();
+      console.log(scoreValue.current?.value);
+      submitScore(scoreValue.current?.value);
     }
 
     if (event.key === "-" && showCancelScoreButton()) {
@@ -45,13 +47,13 @@ const Five0OneGame = () => {
     }
   };
 
-  const submitScore = () => {
+  const submitScore = (enteredValue:string|undefined) => {
     setAlert({ showAlert: false, message: "" });
 
-    if (scoreValue.current) {
+    if (enteredValue) {
       if (
-        Number(scoreValue.current.value) &&
-        Number(scoreValue.current.value) > 180
+        Number(enteredValue) &&
+        Number(enteredValue) > 180
       ) {
         setAlert({
           showAlert: true,
@@ -71,12 +73,12 @@ const Five0OneGame = () => {
 
         let score: number | "*1" | "*2" | "*3" = 0;
         if (
-          scoreValue.current.value === "*1" ||
-          scoreValue.current.value === "*2" ||
-          scoreValue.current.value === "*3"
+          enteredValue === "*1" ||
+          enteredValue === "*2" ||
+          enteredValue === "*3"
           //enteredScore === playerScore.toString()
         ) {
-          score = scoreValue.current.value;
+          score = enteredValue;
           if (playerScore < 171 && checkouts.tryCheckOut(playerScore)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
           {
             dispatch(addPlayerScore(activePlayerId, score));
@@ -93,7 +95,7 @@ const Five0OneGame = () => {
           // Check if 1st character is a '/'.. if it is - the entered score is the current score minus whatever is after the '/', ie. 
           // the players current score is 78, entered value is /32, which means that the player is now at 32 and has therefore scored 78 - 32 = 46, so the entered score should be transleted to 46
           // if ONLY a '/' is entered , the current score should be halved...
-          if (scoreValue.current.value === '/') {
+          if (enteredValue === '/') {
             if (playerScore % 2 === 1) {
               setAlert({
                 showAlert: true,
@@ -104,8 +106,8 @@ const Five0OneGame = () => {
             score = playerScore / 2;
           }
           else {
-            if (scoreValue.current.value.charAt(0) === '/') {
-              score = playerScore - Number(scoreValue.current.value.slice(1));
+            if (enteredValue.charAt(0) === '/') {
+              score = playerScore - Number(enteredValue.slice(1));
               // console.log(Number(scoreValue.current.value.slice(1)), playerScore, score );
 
               if (score > 171 || invalidScores.indexOf(score) !== -1) {
@@ -121,12 +123,12 @@ const Five0OneGame = () => {
 
             }
             else {
-              if (scoreValue.current.value.indexOf('+') !== -1) {
+              if (enteredValue.indexOf('+') !== -1) {
                 console.log("Score begins with '/'");
-                score = scoreValue.current.value.split("+").reduce((sum, current) => { return sum + Number(current) }, 0);
+                score = enteredValue.split("+").reduce((sum, current) => { return sum + Number(current) }, 0);
               }
               else {
-                score = +scoreValue.current.value;
+                score = +enteredValue;
               }
             }
           }
@@ -169,13 +171,16 @@ const Five0OneGame = () => {
         }
       }
     }
-    scoreValue.current!.value = "";
+    if (scoreValue.current)
+      scoreValue.current!.value = "";
   }
 
   const removeScore = () => {
     setAlert({ showAlert: false, message: "" });
 
-    scoreValue.current!.value = "";
+    if (scoreValue.current) {
+      scoreValue.current!.value = "";
+    }
     dispatch(removeLastScore());
 
   }
@@ -198,9 +203,7 @@ const Five0OneGame = () => {
     if (value === "-")
       removeScore();
     else {
-
-      scoreValue.current!.value = value.toString();
-      submitScore();
+      submitScore(value.toString());
     }
 
   }
@@ -260,22 +263,16 @@ const Five0OneGame = () => {
           </Row>
         ) : (
           <>
-              <Row className="mt-2">
+              <Row className="mt-4">
                 <Col xs={1}>
                   {showKeypad ?
-                    <Icons.ChevronBarUp className="text-info" size={36} onClick={() => setShowKeypad(!showKeypad)}></Icons.ChevronBarUp> :
-                    <Icons.ChevronBarDown className="text-info" size={36} onClick={() => setShowKeypad(!showKeypad)}></Icons.ChevronBarDown>
+                    <Icons.Keyboard className="text-warning" size={24} onClick={() => setShowKeypad(!showKeypad)}></Icons.Keyboard> :
+                    <Icons.KeyboardFill className="text-secondary" size={24} onClick={() => setShowKeypad(!showKeypad)}></Icons.KeyboardFill>
                   }
                 </Col>
-                <Col xs={11}>
+                <Col xs={10}>
                   {showKeypad ?
                     <Five0OneKeyboard OnEnter={getValueFromComponent} /> :
-                    null
-                  }
-                </Col>
-              </Row>
-              <Row>
-                <Col xs={12} className="pt-3">
                   <FormControl
                     disabled={showKeypad}
                     autoComplete="false"
@@ -291,6 +288,12 @@ const Five0OneGame = () => {
                     }
                     autoFocus
                   />
+                  }
+                </Col>
+                <Col xs={1} />
+              </Row>
+              <Row>
+                          <Col xs={12} className="pt-3">          
                   {showCancelScoreButton() ? <Row className="mt-1">
 
                     <Col xs={3} className="text-center" >

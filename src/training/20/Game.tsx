@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import * as Icons from 'react-bootstrap-icons';
 import { Button, Col, Container, Row } from "react-bootstrap";
-import Timer from "./Timer";
+import Timer from "../Timer";
 
 
 type FieldType = 180 | 160 | 140 | 120 | 100 | 80 | 60 | 25;
