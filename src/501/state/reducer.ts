@@ -1,3 +1,4 @@
+import { Guid } from "guid-typescript";
 import { Status } from "../../common/Status";
 import { IPlayer } from "../model/Player";
 import { IScore } from "../model/Score";
@@ -186,7 +187,8 @@ export function five0OneGameReducer(
         roundStartPlayerId: 1,
         activePlayerId: 1,
         player1: nextGameP1,
-        player2: nextGameP2
+        player2: nextGameP2,
+        sessionId:Guid.create().toString()
       };
 
       return nextGameState;
@@ -195,7 +197,8 @@ export function five0OneGameReducer(
         const newGameState:IFive0OneGameState = {...initialFive0OneGameState,
             status: Status.NotStarted,
             player1:null,
-            player2:null
+            player2:null,
+            sessionId:Guid.create().toString()
         }
         return newGameState;
 

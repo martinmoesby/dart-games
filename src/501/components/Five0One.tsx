@@ -7,7 +7,7 @@ import { five0OneGameReducer, nextGame, newGame  } from "../state/reducer";
 import { initialFive0OneGameState } from "../state/state";
 import Five0OneGame from "./Five0OneGame";
 import Five0OneGameSettings from "./Five0OneGameSettings";
-// import Five0OneDataservice from "../../services/DataService";
+import { Five0OneService } from "../../services/DataService";
 import Five0OneGameStats from "./Five0OneGameStatistics";
 
 export interface IFive0OneProps {}
@@ -18,17 +18,38 @@ const Five0One = (_: IFive0OneProps) => {
     initialFive0OneGameState
   );
   const [selectedSet, setSelectedSet] = useState<number>(1);
+  const [gameSaved, setGameSaved] = useState<boolean>(false);
+  const [joinCode, setJoinCode] = useState<string>('');
+  const [alertMessage, setAlertMessage] = useState<string|undefined>(undefined);
 
-//   const [gameSaved, setGameSaved] = useState<boolean>(false);
-//   const saveGame = async () => {
-//     await Five0OneDataservice.create(state)
-//       .then(() => {
-//         setGameSaved(true);
-//       })
-//       .catch((error) => {
-//         console.error(error);
-//       });
-//   };
+
+    const handleOnJoincodeChanged:React.ChangeEventHandler<HTMLInputElement> = (ev) => {
+      ev.preventDefault();
+      const joinCode = ev.currentTarget.value;
+      setAlertMessage(undefined);
+      setJoinCode(joinCode);
+    }
+
+  const saveGame = async () => {
+
+    if (joinCode==="")
+      {
+        setAlertMessage("Please enter your Clubs joincode to save data");
+        return;
+      }
+
+    const dataService = new Five0OneService(joinCode);
+    dataService.create(state).then(() => {
+      setAlertMessage(undefined);
+      setGameSaved(true);
+    });
+      // .then(() => {
+      //   console.log("Game saved...");
+      // })
+      // .catch((error) => {
+      //   console.error(error);
+      // });
+  };
 
   const setButtons = [];
 
@@ -69,14 +90,16 @@ const Five0One = (_: IFive0OneProps) => {
                   opponentScore={state.player1!.scores}
                   gameScore={state.gameScore}
                 />
-                {/* {gameSaved ? null : (
-                  <Boot.Button onClick={saveGame}>
-                    Gem spil i database
-                  </Boot.Button>
-                )} */}
+
                 <div className="container">
-                  <div className="row d-flex justify-content-between">
-                    <button className="col-4 btn btn-danger text-light"  onClick={()=> dispatch(newGame())}>
+                  <div className="row d-flex justify-content-between" style={{gap:"5px"}}>
+                    <button
+                      className="col-4 btn btn-danger text-light"
+                      onClick={() =>  {
+                        setAlertMessage(undefined);
+                        setGameSaved(false);
+                        dispatch(newGame())}}
+                    >
                       <div className="row">
                         <div className="col-4 text-start">
                           <Icons.ArrowLeftCircle size={48} />
@@ -87,7 +110,39 @@ const Five0One = (_: IFive0OneProps) => {
                         </div>
                       </div>
                     </button>
-                    <button className="col-4 btn btn-success text-light" onClick={()=> dispatch(nextGame())}>
+                    {!gameSaved ? (
+
+                      <div className="col">
+                        <p className="text-muted small">The Joincode from your club at www.mindartklub.dk
+                        <input type="text" onChange={handleOnJoincodeChanged} placeholder="Enter your clubs joinCode" value={joinCode} className="rounded p-1"/>
+                        </p>
+                        <button
+                          className="btn btn-primary text-light"
+                          onClick={saveGame}
+                          >
+                          <div className="row">
+                            <div className="col-4 text-start">
+                              <Icons.Save size={48} />
+                            </div>
+                            <div className="col-8 wrap">
+                              <h1>Save</h1>
+                              <p className="small muted">no personal information is stored</p>
+                            </div>
+                            {alertMessage ? <div>{alertMessage}</div>:null }
+                          </div>
+                        </button>
+                      </div>
+                      
+                    ) : null}
+
+                    <button
+                      className="col-4 btn btn-success text-light"
+                      onClick={() => {
+                        setAlertMessage(undefined);
+                        setGameSaved(false);
+                        dispatch(nextGame())}
+                      } 
+                    >
                       <div className="row">
                         <div className="col-8">
                           <h1>Next game...</h1>

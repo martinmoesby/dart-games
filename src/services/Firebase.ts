@@ -1,30 +1,34 @@
-import React from "react";
-// import { FirebaseApp, initializeApp } from 'firebase/app';
-// import { Database, getDatabase, ref } from "firebase/database";
+import { FirebaseApp, initializeApp, getApps, getApp } from 'firebase/app';
+import { Database, getDatabase, ref } from "firebase/database";
 
-// const config = {
-//   apiKey: "AIzaSyBrtH8Tc8S1LHxzHNRAHG-sQKRlAPosN80",
-//   authDomain:"dartgames-115b1.firebaseapp.com",
-//   databaseURL:"https://dartgames-115b1-default-rtdb.europe-west1.firebasedatabase.app/",
-//   projectId: "dartgames-115b1",
-//   storageBucket: "dartgames-115b1.appspot.com",
-//   messagingSenderId: "1011050150395",
-//   appId:"1:1011050150395:web:45729c9c37a3a7879c735e",
-//   measurementId: "G-N2E48GLM08"
-// }
+export const config = {
+    apiKey: "AIzaSyAyJjEmBjwNBj0Yiu0o27_ZyyFo8_-aGCo",
+    authDomain: "dartgames-b6c6d.firebaseapp.com",
+    databaseUrl:"https://dartgames-b6c6d-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "dartgames-b6c6d",
+    storageBucket: "dartgames-b6c6d.appspot.com",
+    messagingSenderId: "731638482125",
+    appId: "1:731638482125:web:54c23413b094269f975584"
+}
 
-// class Firebase {
-//     private app: FirebaseApp;
-//     private database : Database;
+class Firebase {
+    private app: FirebaseApp;
+    private db : Database;
 
-//     constructor() {
-//         this.app = initializeApp(config);
-//         this.database = getDatabase(this.app);
-//     }
+    constructor() {
+        
+        if (!getApps().length) 
+            this.app = initializeApp(config);
+        else 
+            this.app = getApp();
+
+        this.db = getDatabase(this.app);
+    }
     
-//     five0onegames = () => ref(this.database,"five0onegames").ref;
-//     mickymousegames = () => ref(this.database,"mickymouse").ref;
+    five0onegames = () => ref(this.db,"/five0onegames").ref;
+    mickymousegames = () => ref(this.db,"/mickymouse").ref;
+    bermudagames = () => ref(this.db,"/bermuda").ref;
     
-// }
+}
 
-// export default Firebase;
+export default Firebase;

@@ -1,3 +1,4 @@
+import { Guid } from 'guid-typescript';
 import { Status } from '../../common/Status';
 import { IPlayer } from '../model/Player';
 
@@ -14,8 +15,9 @@ export interface IFive0OneGameState {
     showSuggestions:boolean,
     roundsTypeBestOf : number, // 0 = BestOf, 1 = AllROunds
     roundOver:boolean,
-    roundStartPlayerId:number
-    winner:number|null
+    roundStartPlayerId:number,
+    winner:number|null,
+    sessionId:string|undefined,
 }
 
 export const initialFive0OneGameState: IFive0OneGameState = {
@@ -32,5 +34,6 @@ export const initialFive0OneGameState: IFive0OneGameState = {
     roundsTypeBestOf:0,
     roundOver:false,
     roundStartPlayerId:1,
-    winner:null
+    winner:null,
+    sessionId:Guid.create().toString()
 }

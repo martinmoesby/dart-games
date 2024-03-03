@@ -98,7 +98,6 @@ const Five0OneGameStats: React.FunctionComponent<IFive0OneGameStatsProps> = (pro
         setScoreGroups.push(<span className="bg-warning text-dark px-2 py-2 mx-1 rounded" >{iterator.Lable} : {iterator.ScoresCount}</span>)
     }
 
-
     return (
         <React.Fragment>
             <div className="container p-2 border rounded border-danger mb-3 text-light">
