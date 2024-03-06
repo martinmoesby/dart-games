@@ -242,7 +242,7 @@ const OneThreeOneGame:React.FC = () => {
     const calculateNextTarget = (): void => {
         let darts:number=12;
         let hasClosed:boolean = false;
-        const lastRound = rounds[rounds.length-1];
+        const lastRound = rounds[0];
         
         for (let item of lastRound.scores) {
             if (item.score !== 0) {
