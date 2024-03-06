@@ -10,6 +10,7 @@ import DartGames from "./common/DartGames";
 import Bermuda from "./bermuda/components/Bermuda";
 import TwentiesTraining from "./training/20/Game";
 import CheckoutTraining from "./training/checkout/CheckOut";
+import OneThreeOneGame from "./training/131/Game";
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
 
@@ -73,6 +74,9 @@ const App: React.FC = () => {
                   <NavDropdown.Item href="/training/doubles" eventKey="link-6" className="text-light">
                     <h4>Doubles</h4>
                   </NavDropdown.Item>
+                  <NavDropdown.Item href="/training/131" eventKey="link-7" className="text-light">
+                    <h4>131</h4>
+                  </NavDropdown.Item>
               </NavDropdown>
             </Nav>
           </Offcanvas.Body>
@@ -101,6 +105,10 @@ const App: React.FC = () => {
 
           <Route path="/training/checkout">
             <CheckoutTraining />
+          </Route>
+          
+          <Route path="/training/131">
+            <OneThreeOneGame />
           </Route>
 
           <Route path="/about">

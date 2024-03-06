@@ -13,7 +13,6 @@ import * as Icons from "react-bootstrap-icons";
 import { Five0OneContext } from "../state/context";
 import { setGameSettings, switchPlayers } from "../state/reducer";
 import Player, { IPlayerProps } from "./Player";
-import t20 from "../../images/AdobeStock_263449908.jpeg";
 // import { Five0OneContext } from '../state/context';
 
 interface IFive0OneGameSettingsProps {}
@@ -236,7 +235,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
             </Row>
           ) : null}
         </Form>
-        <Row>
+        {/* <Row>
           <Col className="text-center mt-5">
             <img
               src={t20}
@@ -244,7 +243,7 @@ const Five0OneGameSettings: React.FunctionComponent<IFive0OneGameSettingsProps> 
               className="rounded rounded-circle"
             />
           </Col>
-        </Row>
+        </Row> */}
       </React.Fragment>
     );
   };

@@ -4,11 +4,58 @@ import * as Icons from "react-bootstrap-icons";
 import { Status } from "../../common/Status";
 import { Five0OneContext } from "../state/context";
 import { five0OneGameReducer, nextGame, newGame  } from "../state/reducer";
+// import { IFive0OneGameState, initialFive0OneGameState } from "../state/state";
 import { initialFive0OneGameState } from "../state/state";
 import Five0OneGame from "./Five0OneGame";
 import Five0OneGameSettings from "./Five0OneGameSettings";
+// import { Five0OneService, IX01GameStatesByDate } from "../../services/DataService";
 import { Five0OneService } from "../../services/DataService";
 import Five0OneGameStats from "./Five0OneGameStatistics";
+
+
+// const GamesList:React.FC<{previousGames:IX01GameStatesByDate[]|null}> = (props) => {
+
+//   const list:any = [];
+//   const { previousGames } = props;
+//   console.log("Prev. games data:", previousGames?.length, previousGames);
+
+
+//   const games = previousGames?.map(item => {
+//     console.log(item.X01Games, item.X01Games?.length);
+//     return item.X01Games as IFive0OneGameState[]
+//   });
+
+//   console.log(games);
+
+//   if (previousGames) {
+//       previousGames?.forEach((item, index) => {
+//       list.push(
+//         <Boot.Row key={index}>
+//           <h5>{item.Date}</h5>
+//           {item.X01Games.forEach((item2, index2) => {
+//             return (
+//               <Boot.Row key={index2}>
+//                 <Boot.Col>{item2.gameScore}</Boot.Col>
+//                 <Boot.Col>{item2.player1?.name}</Boot.Col>
+//                 <Boot.Col>{item2.player2?.name}</Boot.Col>
+//                 <Boot.Col>
+//                   {item2.winner === 1
+//                     ? item2.player1?.name
+//                     : item2.player2?.name}
+//                 </Boot.Col>
+//               </Boot.Row>
+//             );
+//           })}
+//         </Boot.Row>
+//       );
+//     });
+//   }
+  
+//   return (
+//     <>
+//       {list}
+//     </>)
+// }
 
 export interface IFive0OneProps {}
 
@@ -19,6 +66,8 @@ const Five0One = (_: IFive0OneProps) => {
   );
   const [selectedSet, setSelectedSet] = useState<number>(1);
   const [gameSaved, setGameSaved] = useState<boolean>(false);
+  // const [previousGames, setPrevoiusGames] = useState<IX01GameStatesByDate[]|null>(null);
+
   const [joinCode, setJoinCode] = useState<string>('');
   const [alertMessage, setAlertMessage] = useState<string|undefined>(undefined);
 
@@ -51,6 +100,23 @@ const Five0One = (_: IFive0OneProps) => {
       // });
   };
 
+  // const loadGames = async () => {
+  //   if (joinCode==="")
+  //   {
+  //     setAlertMessage("Please enter your Clubs joincode to save data");
+  //     return;
+  //   }
+  //   const dataService = new Five0OneService(joinCode);
+  //   dataService.getAllByDate().then(result => {
+  //     console.log(result);
+  //     setPrevoiusGames(result);
+  //     console.log(previousGames);
+  //   });
+
+  // }
+
+
+
   const setButtons = [];
 
   for (let index = 0; index < state.totalSets; index++) {
@@ -73,7 +139,23 @@ const Five0One = (_: IFive0OneProps) => {
             {state.status === Status.InProgress ? (
               <Five0OneGame />
             ) : state.status === Status.NotStarted ? (
-              <Five0OneGameSettings />
+              <React.Fragment>
+                <Five0OneGameSettings />
+                {/* <Boot.Container>
+
+                <Boot.Row>
+                  <h5 className="text-white">Previous games:</h5>
+                </Boot.Row>
+
+                <Boot.Row className="d-flex justify-content-between">
+                  <input type="text" value={joinCode} onChange={handleOnJoincodeChanged} />
+                  {alertMessage ? <p className="text-danger">{alertMessage}</p> : null}
+                  <button onClick={loadGames} className="btn btn-primary p-2">Load previous games</button>
+                </Boot.Row>
+                {previousGames ? <GamesList previousGames={previousGames} /> : null } 
+
+                </Boot.Container> */}
+              </React.Fragment>
             ) : (
               <div className="text-center">
                 <Five0OneGameStats

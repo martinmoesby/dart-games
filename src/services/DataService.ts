@@ -1,6 +1,6 @@
 // import { push, remove, update, child, get, set, getDatabase, Database, DatabaseReference, ref } from "firebase/database";
 // import database, { config }  from "./Firebase";
-import { set, getDatabase, ref, Database } from "firebase/database";
+import { set, getDatabase, ref, Database, get, query } from "firebase/database";
 // import { config }  from "./Firebase";
 
 import { IFive0OneGameState } from "../501/state/state";
@@ -15,6 +15,11 @@ interface IDataservice<T> {
     delete(key:string):void,
     deleteAll():void
 
+}
+
+export interface IX01GameStatesByDate {
+    Date: Date;
+    X01Games: IFive0OneGameState[]
 }
 //implements IDataservice<IFive0OneGameState>
 
@@ -63,8 +68,58 @@ export class Five0OneService extends Dataservice implements IDataservice<IFive0O
         return item;
     }
 
-    getAll(): Promise<IFive0OneGameState[]> {
-        throw new Error("Method not implemented.");
+    async getAll(): Promise<IFive0OneGameState[]> {
+
+        const dbRef = ref(this.db,`/${this.bucketId}/five0onegames/`);
+        
+        const x01gamesSnapshot = await get(query(dbRef)).then(result => {
+            return result.toJSON() as IX01GameStatesByDate[];
+        });
+
+        let snapshot:IFive0OneGameState[] = []; 
+        
+        x01gamesSnapshot.forEach(item => {
+            let games:IFive0OneGameState[] = [];
+            games = item.X01Games.map(game => {
+                return game;
+            });
+
+            games.forEach(i=> {
+                snapshot.push(i);
+            });
+        });
+        return snapshot as IFive0OneGameState[];
+
+        // onValue(query(dbRef), snapshot => {
+        //     console.log(snapshot.val());
+        // });
+
+    }
+
+    async getAllByDate(): Promise<IX01GameStatesByDate[]|null> {
+
+        const dbRef = ref(this.db,`/${this.bucketId}/five0onegames/`);
+        
+        const x01gamesSnapshot :IX01GameStatesByDate[] = [];
+        
+        await get(query(dbRef)).then(result => {
+
+            result.forEach((item) => {
+
+               const currentItem = item.val() as IX01GameStatesByDate;
+                
+               x01gamesSnapshot.push(currentItem);
+
+            });
+            // const data = result.toJSON() as IX01GameStatesByDate[];
+            // console.log(data);
+            // return data;
+        });
+
+        console.log(x01gamesSnapshot);
+
+        return x01gamesSnapshot;
+
     }
     update(item: IFive0OneGameState): Promise<IFive0OneGameState> {
         throw new Error("Method not implemented.");
