@@ -25,17 +25,20 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
   const [useRunningTotals, setUseRunningTotals] = React.useState<boolean>(true);
   const [useFullBermuda, setUseFullBermudaRules] = React.useState<boolean>(false);
   const [use41InBermuda, setUse41InBermudaRules] = React.useState<boolean>(true);
-  const [rounds, setRounds] = React.useState<number>(state.rounds);
+  const [selectedLegs, setSelectedLegs] = React.useState<number>(state.rounds);
 
   const handleStartGameClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    dispatch(startGame(rounds, useRunningTotals, useFullBermuda, use41InBermuda));
+    console.log("Rounds selected POST:",selectedLegs);
+    dispatch(startGame(selectedLegs, useRunningTotals, useFullBermuda, use41InBermuda));
   };
 
   const handleScoreOnchange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     event.preventDefault();
     const value = +event.target.value;
-    setRounds(value);
+    console.log("Rounds selected PRE:",selectedLegs, "New value:", value);
+    setSelectedLegs(value);
+
   };
 
   const p1Props: IUserInputProps = {
@@ -76,6 +79,8 @@ const GameSettings: React.FunctionComponent<IBermudaGameSettingsProps> = (
                 defaultValue={state.rounds}
                 onChange={handleScoreOnchange}
               >
+                <option value={1}>1</option>
+                <option value={2}>2</option>
                 <option value={3}>3</option>
                 <option value={5}>5</option>
                 <option value={7}>7</option>

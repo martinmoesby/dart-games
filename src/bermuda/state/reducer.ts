@@ -100,6 +100,7 @@ export function bermudaGameReduce (
         state.include41InBermudaRules = action.payload.Include41InBermuda;
         state.useFullBermudaRules = action.payload.UseFullBermudaRules;
         state.useRunningTotals = action.payload.UseRunningTotals;
+        state.rounds = action.payload.Rounds;
         
         state.player1!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
         state.player2!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
