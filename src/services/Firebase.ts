@@ -1,7 +1,8 @@
 import { FirebaseApp, initializeApp, getApps, getApp } from 'firebase/app';
-import { Database, getDatabase, ref } from "firebase/database";
+import { Database, getDatabase } from "firebase/database";
+import { Firestore, getFirestore } from "firebase/firestore";
 
-export const config = {
+const config = {
     apiKey: "AIzaSyAyJjEmBjwNBj0Yiu0o27_ZyyFo8_-aGCo",
     authDomain: "dartgames-b6c6d.firebaseapp.com",
     databaseUrl:"https://dartgames-b6c6d-default-rtdb.europe-west1.firebasedatabase.app",
@@ -13,7 +14,8 @@ export const config = {
 
 class Firebase {
     private app: FirebaseApp;
-    private db : Database;
+    public db : Database;
+    public store : Firestore
 
     constructor() {
         
@@ -22,12 +24,14 @@ class Firebase {
         else 
             this.app = getApp();
 
-        this.db = getDatabase(this.app);
+        this.db = getDatabase(this.app,'https://dartgames-b6c6d-default-rtdb.europe-west1.firebasedatabase.app');
+        this.store = getFirestore(this.app);
     }
     
-    five0onegames = () => ref(this.db,"/five0onegames").ref;
-    mickymousegames = () => ref(this.db,"/mickymouse").ref;
-    bermudagames = () => ref(this.db,"/bermuda").ref;
+    // five0onegames = () => ref(this.db,"/five0onegames").ref;
+    // mickymousegames = () => ref(this.db,"/mickymouse").ref;
+    // bermudagames = () => ref(this.db,"/bermuda").ref;
+
     
 }
 

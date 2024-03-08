@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { BermudaCOntext } from "../state/context";
 import PlayerScores from "./PlayerScores";
-import { Button, Col, Row } from "react-bootstrap";
+import { Button, Col, Container, Row } from "react-bootstrap";
+import * as Icons from "react-bootstrap-icons";
 import { startNextRound, resetGame, startNewGame  } from "../state/reducer";
 import { Status } from "../../common/Status";
 import RoundStatus from "./RoundStatus";
+import { DataStoreService } from "../../services/DataStoreService";
 
 
 const BermudaGame = () => {
@@ -12,6 +14,7 @@ const BermudaGame = () => {
     const { state, dispatch } = React.useContext(BermudaCOntext);
 
     const [showLastRound, setShowLastRound] = useState<boolean>(true);
+    const [joinCode, setJoincode] = useState<string>("");
 
     const handleNextRoundClick = () => {
       dispatch(startNextRound());
@@ -23,6 +26,19 @@ const BermudaGame = () => {
 
     const handleResetGame = () => {
       dispatch(resetGame());
+    }
+
+    const handleSaveGame = () => {
+      const dataStoreService = new DataStoreService(joinCode,"bermuda");
+      dataStoreService.add(state);
+
+    }
+
+    const handleOnJoincodeChanged:React.ChangeEventHandler<HTMLInputElement> = (ev) => {
+      ev.preventDefault();
+      const joinCode = ev.currentTarget.value;
+      
+      setJoincode(joinCode);
     }
 
     const handleshowHideLastRound = () => {
@@ -45,6 +61,41 @@ const BermudaGame = () => {
     )
   }
 
+  const SaveGame = () => {
+
+    return (
+      <Container>
+        <Row>
+          <p className="text-muted small">
+            The Joincode from your club at www.mindartklub.dk
+            </p>
+            <input
+              type="text"
+              onChange={handleOnJoincodeChanged}
+              placeholder="Enter your clubs joinCode"
+              value={joinCode}
+              className="rounded p-1"
+            />
+        </Row>
+        <Row>
+          <Col sm={2}>
+            <Icons.Save size={48} />
+          </Col>
+
+          <Button
+            variant="primary"
+            className="p-3"
+            onClick={handleSaveGame}
+            autoFocus
+          >
+            <h1>Save game</h1>
+            <p className="small muted">no personal information is stored</p>
+          </Button>
+        </Row>
+      </Container>
+    );
+  }
+
   const NewGame = () => {
 
     return (
@@ -65,7 +116,6 @@ const BermudaGame = () => {
     )
   }
 
-
   const getFieldText = (fieldId:number) => {
 
     const playerScores = state.activePlayerId === 1 ? {...state.player1!.scores} : {...state.player2!.scores}
@@ -74,10 +124,7 @@ const BermudaGame = () => {
     return playerScores[fieldId-1].fieldHint;
 
   }
-
   const ActiveGame = () => {
-
-     
 
     return (
       <React.Fragment>
@@ -116,6 +163,7 @@ const BermudaGame = () => {
           <React.Fragment>
              {showLastRound ? <ActiveGame /> : <RoundStatus currentRound={state.activeRound} />}
             <NewGame /> 
+            {/* <SaveGame /> */}
           </React.Fragment>             
           :
         <ActiveGame /> 

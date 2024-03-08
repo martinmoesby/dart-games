@@ -26,8 +26,6 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
 
     const createScore = ( fieldNumber: FieldType, enteredValue:number) => {
   
-      console.log(fieldNumber, enteredValue);
-
       if ((fieldNumber === "D"|| fieldNumber === "T") )
         return new Score(fieldNumber, enteredValue > 180 ? 180: enteredValue);
       else if (fieldNumber === 41)

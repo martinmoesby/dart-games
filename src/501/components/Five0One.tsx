@@ -9,8 +9,9 @@ import { initialFive0OneGameState } from "../state/state";
 import Five0OneGame from "./Five0OneGame";
 import Five0OneGameSettings from "./Five0OneGameSettings";
 // import { Five0OneService, IX01GameStatesByDate } from "../../services/DataService";
-import { Five0OneService } from "../../services/DataService";
+import { DataStoreService } from "../../services/DataStoreService";
 import Five0OneGameStats from "./Five0OneGameStatistics";
+import { Five0OneService } from "../../services/Five0OneService";
 
 
 // const GamesList:React.FC<{previousGames:IX01GameStatesByDate[]|null}> = (props) => {
@@ -92,6 +93,10 @@ const Five0One = (_: IFive0OneProps) => {
       setAlertMessage(undefined);
       setGameSaved(true);
     });
+
+    const storeService = new DataStoreService(joinCode,"X01Games");
+    storeService.add(state);
+
       // .then(() => {
       //   console.log("Game saved...");
       // })

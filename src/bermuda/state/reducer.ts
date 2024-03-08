@@ -99,6 +99,8 @@ export function bermudaGameReduce (
       case ActionType.StartGame:
         state.include41InBermudaRules = action.payload.Include41InBermuda;
         state.useFullBermudaRules = action.payload.UseFullBermudaRules;
+        state.useRunningTotals = action.payload.UseRunningTotals;
+        
         state.player1!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
         state.player2!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
 
@@ -106,11 +108,16 @@ export function bermudaGameReduce (
         return { ...state };
 
       case ActionType.StartNextRound:
-        const newPlayer1 = new Player(1, state.player2!.name);
-        newPlayer1.wonSets = state.player2!.wonSets;
+      
+      console.log(state.useRunningTotals);
 
+      const newPlayer1 = new Player(1, state.player2!.name);
+        newPlayer1.wonSets = state.player2!.wonSets;
+        newPlayer1.startScore = 0;
+        
         const newPlayer2 = new Player(2, state.player1!.name);
         newPlayer2.wonSets = state.player1!.wonSets;
+        newPlayer2.startScore = 0;
 
         if (state.useRunningTotals) {
           newPlayer2.startScore = state.player1!.roundScore();
