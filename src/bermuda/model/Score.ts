@@ -9,7 +9,7 @@ export interface IScore {
     min:number|undefined;
     max:number|undefined;
     fieldHint:string,
-    getScoreValue(): number;
+    
 }
 
 export class Score implements IScore {

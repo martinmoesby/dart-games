@@ -4,6 +4,7 @@ import { BermudaCOntext } from '../state/context';
 import { FieldType, IScore, Score } from '../model/Score';
 import { Col, FormControl, Row } from 'react-bootstrap';
 import { addScore, undoScore } from '../state/reducer';
+import { PlayerService } from './PlayerService';
 
 export interface IPlayerScoresProps {
     playerid:number,
@@ -23,6 +24,8 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
     const { playerid, active } = props;
 
     const player = playerid === 1 ? player1 : player2;
+
+    const playerService = new PlayerService(player!);
 
     const createScore = ( fieldNumber: FieldType, enteredValue:number) => {
   
@@ -124,7 +127,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                         {index + 1 < activeField ||
                         (index + 1 === activeField &&
                           player!.scores[index].value !== undefined)
-                          ? player!.totalScore(index + 1)
+                          ? playerService.getTotalScore(index + 1)
                           : null}
                       </p>
                     </Col>
@@ -163,7 +166,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                             {index + 1 < activeField ||
                             (index + 1 === activeField &&
                               player!.scores[index].value !== undefined)
-                              ? player!.totalScore(index + 1)
+                              ? playerService.getTotalScore(index + 1)
                               : null}
                           </p>
                         </Col>

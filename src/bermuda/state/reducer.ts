@@ -1,4 +1,5 @@
 import { Status } from "../../common/Status";
+import { PlayerService } from "../components/PlayerService";
 import { IPlayer, Player } from "../model/Player";
 import { IScore } from "../model/Score";
 import  {
@@ -39,39 +40,46 @@ export function bermudaGameReduce (
         let score = action.payload;
         const addScoreState: IBermudaGameState = { ...state };
 
-        const addScoreNewPlayer =
-          state.activePlayerId === 1
-            ? { ...addScoreState.player1! }
-            : { ...addScoreState.player2! };
         
-        const addScoreNewPlayer2 =
-            state.activePlayerId !== 1
-              ? { ...addScoreState.player1! }
-              : { ...addScoreState.player2! };
-  
-            addScoreNewPlayer.addScore(score);
+        const addScoreNewPlayer =
+        state.activePlayerId === 1
+        ? { ...addScoreState.player1! }
+        : { ...addScoreState.player2! };
+        
+        const player1Service = new PlayerService(addScoreNewPlayer);
+        addScoreNewPlayer.scores = player1Service.addScore(score);
+
+      const addScoreNewPlayer2 =
+      state.activePlayerId !== 1
+      ? { ...addScoreState.player1! }
+      : { ...addScoreState.player2! };
+      
+          const player2Service = new PlayerService(addScoreNewPlayer2);
+
+
 
         if (score.value === 0) {
           addScoreNewPlayer.zeroScoreCount++;
         } else {
             addScoreNewPlayer.zeroScoreCount = 0;
         }
+
         if (state.activePlayerId === 2)
           addScoreState.activeField++;
 
         if (addScoreState.activeField > addScoreNewPlayer.scores.length || addScoreNewPlayer.zeroScoreCount === 3)
         {
-          if (addScoreNewPlayer.roundScore() > addScoreNewPlayer2.roundScore() && addScoreNewPlayer.zeroScoreCount !== 3) 
+          if (player1Service.roundScore() > player2Service.roundScore() && addScoreNewPlayer.zeroScoreCount !== 3) 
           {
             addScoreNewPlayer.wonSets++;
           }
 
-          if (addScoreNewPlayer2.roundScore() > addScoreNewPlayer.roundScore() || addScoreNewPlayer.zeroScoreCount === 3) 
+          if (player2Service.roundScore() > player1Service.roundScore() || addScoreNewPlayer.zeroScoreCount === 3) 
           {
             addScoreNewPlayer2.wonSets++;
           }
 
-          if (addScoreNewPlayer.roundScore() === addScoreNewPlayer2.roundScore() && addScoreNewPlayer.zeroScoreCount)
+          if (player1Service.roundScore() === player2Service.roundScore() && addScoreNewPlayer.zeroScoreCount)
           {
             addScoreNewPlayer2.wonSets++;
             addScoreNewPlayer.wonSets++;
@@ -101,16 +109,15 @@ export function bermudaGameReduce (
         state.useFullBermudaRules = action.payload.UseFullBermudaRules;
         state.useRunningTotals = action.payload.UseRunningTotals;
         state.rounds = action.payload.Rounds;
-        
-        state.player1!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-        state.player2!.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-
+        const startGameplayer1Service = new PlayerService(state.player1!);
+        const startGameplayer2Service = new PlayerService(state.player2!);
+        state.player1!.scores = startGameplayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        state.player2!.scores = startGameplayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
         state.GameStatus = Status.InProgress;
         return { ...state };
 
       case ActionType.StartNextRound:
       
-      console.log(state.useRunningTotals);
 
       const newPlayer1 = new Player(1, state.player2!.name);
         newPlayer1.wonSets = state.player2!.wonSets;
@@ -119,14 +126,16 @@ export function bermudaGameReduce (
         const newPlayer2 = new Player(2, state.player1!.name);
         newPlayer2.wonSets = state.player1!.wonSets;
         newPlayer2.startScore = 0;
-
+        const startNextRoundPlayer1Service = new PlayerService(state.player1!);
+        const startNextRoundPlayer2Service = new PlayerService(state.player2!);
+        
         if (state.useRunningTotals) {
-          newPlayer2.startScore = state.player1!.roundScore();
-          newPlayer1.startScore = state.player2!.roundScore();
+          newPlayer2.startScore = startNextRoundPlayer1Service.roundScore();
+          newPlayer1.startScore = startNextRoundPlayer2Service.roundScore();
         }
 
-        newPlayer1.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-        newPlayer2.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        newPlayer1.scores =startNextRoundPlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        newPlayer2.scores =startNextRoundPlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
 
         const nextRoundState: IBermudaGameState = { ...state };
 

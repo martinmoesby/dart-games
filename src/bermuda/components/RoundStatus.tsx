@@ -3,6 +3,7 @@ import { BermudaCOntext } from "../state/context";
 import { Col, Container, Row } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
 import { IPlayer } from "../model/Player";
+import { PlayerService } from "./PlayerService";
 
 
 interface IPlayerStatusProps {
@@ -14,6 +15,7 @@ const PlayerRoundStats:React.FC<IPlayerStatusProps> = (props) => {
     
     const  {player, isWinner} = props;
     
+    const playerService = new PlayerService(player);
     
     return (
         <React.Fragment>
@@ -42,7 +44,7 @@ const PlayerRoundStats:React.FC<IPlayerStatusProps> = (props) => {
               textAlign: "center",
             }}
             >
-          Total score: {player.totalScore(10)}
+          Total score: {playerService.getTotalScore(10)}
         </h3>
 
             </Col>
@@ -64,6 +66,9 @@ const RoundStatus:React.FC<IRoundStatusProps> = (props)  => {
     
     const { currentRound } = props;
     
+    const player1Service = new PlayerService(player1!);
+    const player2Service = new PlayerService(player2!);
+
     const getWinner = ():IPlayer => {
 
       if (activeRound === rounds) {
@@ -72,7 +77,7 @@ const RoundStatus:React.FC<IRoundStatusProps> = (props)  => {
         else 
           return player2!;
       } else {
-        if (player1!.totalScore(10) > player2!.totalScore(10))
+        if (player1Service.getTotalScore(10) > player2Service.getTotalScore(10))
           return player1!
         else 
           return player2!
