@@ -32,27 +32,39 @@ const RoundScore:React.FC<{round:IOneThreeOneRound}> = (props) => {
 
     const { round } = props;
 
+    let isClosed:boolean = false;
+
     const scores = round.scores.map((element,index) => {
 
+      let classNames = "h4 text-center";
+      let displayText = element.score?.toString();
+
+      if (element.score === 0) {
+        displayText = `Closed in ${element.darts}`;
+        classNames = `${classNames} text-success`
+        isClosed=true;
+      } else {
+        classNames = `${classNames} text-warning`
+      }
+
         return (
-          <Col sm={2} key={index} className="h5">
-            <Row>
-                <Col sm={2}></Col>
-                <Col sm={6} className="text-success text-end">{element.score}</Col>
-                <Col sm={3} className="text-end h6 small text-warning">{element.score !== null
-                  ? element.darts !== null && element.darts !== 0
-                    ? `(${element.darts})`
-                    : null
-                  : null}</Col>
-            </Row>
-          </Col>
+        <Col sm={2} key={index} className={classNames}>
+          {displayText}
+        </Col>
         );
         
     });
 
+    let classes = "text-center h4";
+    if (isClosed) {
+      classes = `${classes} text-success`
+    } else {
+      classes = `${classes} text-danger`
+    }
+
     return (
         <Row>
-            <Col sm={2} className="text-center h4 text-light">
+            <Col sm={2} className={classes}>
                 {round.target }
             </Col>
             {scores}
@@ -179,13 +191,9 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
 
     const handleSubmitScore = (scoreId:number, score:number, darts:number ):void => {
 
-        console.log(scoreId, score, darts);
-
         const newScores:IOneThreeOneRound = { target:Target, round:scoreId, scores:[...roundScores.scores] }
         newScores.scores[scoreId-1].score = score;
         newScores.scores[scoreId-1]!.darts = darts;
-
-        console.log(newScores);
 
         setRoundScores(newScores);
 
