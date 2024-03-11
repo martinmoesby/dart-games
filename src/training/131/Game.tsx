@@ -22,7 +22,9 @@ interface IActiveRoundInputProps {
     InputScoreId:number;
     IsDisabled:boolean;
     InputRoundScore:IOneThreeOneRoundScore;
+    Target:number|null;
     SubmitScore(ScoreId:number, Score:number, darts:number|null):void;
+    RollbackScore(ScoreId:number):void;
 }
 
 
@@ -61,7 +63,7 @@ const RoundScore:React.FC<{round:IOneThreeOneRound}> = (props) => {
 
 const ActiveRoundInput:React.FC<IActiveRoundInputProps> = props => {
 
-    const {InputScoreId, SubmitScore, IsDisabled, InputRoundScore } = props;
+    const {InputScoreId, SubmitScore, IsDisabled, InputRoundScore, RollbackScore, Target } = props;
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -69,19 +71,25 @@ const ActiveRoundInput:React.FC<IActiveRoundInputProps> = props => {
     // const [currentScore, setCurrentScore] = useState<number|null>(InputRoundScore.score);
 
     const handleInputChange =(event:ChangeEvent<HTMLInputElement>) => {
-        event.preventDefault();
-        setCurrentValue(event.currentTarget.value);
-        // if (event.currentTarget.value !== '*' && event.currentTarget.value !== '*1' && event.currentTarget.value !== '*2' && event.currentTarget.value !== '*3')
-        // {
-        //     setCurrentScore(Number(event.currentTarget.value));
-        // } 
+        
+      event.preventDefault();
+      if (event.currentTarget.value === "/") {
+        RollbackScore(InputScoreId);
+        return;
+      }
+      setCurrentValue(event.currentTarget.value);
+      // if (event.currentTarget.value !== '*' && event.currentTarget.value !== '*1' && event.currentTarget.value !== '*2' && event.currentTarget.value !== '*3')
+      // {
+      //     setCurrentScore(Number(event.currentTarget.value));
+      // } 
     }
 
     const onKeyboardUp:React.KeyboardEventHandler = (event:React.KeyboardEvent) => {
         event.preventDefault();
-        console.log(currentValue);
+        
 
         if (event.key === "Enter") {
+
             if (currentValue === '*1') {
                 // setCurrentScore(Target)
                 SubmitScore(InputScoreId,0, 1);
@@ -97,9 +105,17 @@ const ActiveRoundInput:React.FC<IActiveRoundInputProps> = props => {
                 SubmitScore(InputScoreId,0, 3);
                 return;
             }
+            if (Number(currentValue) < 0) {
+              var newScore = Target! + Number(currentValue)
+              console.log(Target, currentValue, newScore);
+
+              setCurrentValue(newScore.toString());
+              SubmitScore(InputScoreId,newScore,newScore===0 ? 3 : null);
+              return;
+            }
 
             // setCurrentScore(Number(currentValue));
-            SubmitScore(InputScoreId,Number(currentValue),null);
+            SubmitScore(InputScoreId,Number(currentValue),Number(currentValue) === 0 ? 3 : null);
         }
     }
 
@@ -163,9 +179,14 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
 
     const handleSubmitScore = (scoreId:number, score:number, darts:number ):void => {
 
+        console.log(scoreId, score, darts);
+
         const newScores:IOneThreeOneRound = { target:Target, round:scoreId, scores:[...roundScores.scores] }
         newScores.scores[scoreId-1].score = score;
         newScores.scores[scoreId-1]!.darts = darts;
+
+        console.log(newScores);
+
         setRoundScores(newScores);
 
         setCheckputText(getCheckoutText(score));
@@ -177,6 +198,16 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
         } else {
             setCurrentTurn(currentTurn+1);
         }
+    }
+
+    const handleRollbackScore = (scoreId:number) => {
+      if (scoreId === 1)
+        return;
+      const newScores:IOneThreeOneRound = { target:Target, round:scoreId, scores:[...roundScores.scores] }
+      newScores.scores[scoreId-1].score = null;
+      newScores.scores[scoreId-1]!.darts = null;
+      setCurrentTurn(currentTurn-1);
+
     }
 
     useEffect(()=> {
@@ -193,6 +224,8 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
               IsDisabled={currentTurn !== 1}
               SubmitScore={handleSubmitScore}
               InputRoundScore={roundScores.scores[0]}
+              RollbackScore={handleRollbackScore}
+              Target={Target}
             />
           </Col>
           <Col sm={2}>
@@ -201,6 +234,8 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
               IsDisabled={currentTurn !== 2}
               SubmitScore={handleSubmitScore}
               InputRoundScore={roundScores.scores[1]}
+              RollbackScore={handleRollbackScore}
+              Target={roundScores.scores[0].score}
             />
           </Col>
           <Col sm={2}>
@@ -209,6 +244,8 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
               IsDisabled={currentTurn !== 3}
               SubmitScore={handleSubmitScore}
               InputRoundScore={roundScores.scores[2]}
+              RollbackScore={handleRollbackScore}
+              Target={roundScores.scores[1].score}
             />
           </Col>
           <Col sm={2}>
@@ -217,11 +254,17 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
               IsDisabled={currentTurn !== 4}
               SubmitScore={handleSubmitScore}
               InputRoundScore={roundScores.scores[3]}
+              RollbackScore={handleRollbackScore}
+              Target={roundScores.scores[2].score}
             />
           </Col>
         </Row>
         <Row>
-        <h4 className="text-muted text-center my-4">Enter the remaing score or '*1, 2 or 3' to close in 1, 2 or 3 darts</h4>
+        <h5 className="text-muted text-center my-4">Enter the remaining score or the scored value as as negative value 
+        <br/>Enter *1, *2 or *3 to close in 1, 2 or 3 darts
+        <br/>To undo the last entered score, press '/'
+        </h5>
+
         </Row>
         <Row className="mb-4">
             <Col sm={2}></Col>
