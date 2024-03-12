@@ -119,8 +119,6 @@ const ActiveRoundInput:React.FC<IActiveRoundInputProps> = props => {
             }
             if (Number(currentValue) < 0) {
               var newScore = Target! + Number(currentValue)
-              console.log(Target, currentValue, newScore);
-
               setCurrentValue(newScore.toString());
               SubmitScore(InputScoreId,newScore,newScore===0 ? 3 : null);
               return;
@@ -147,7 +145,7 @@ const ActiveRoundInput:React.FC<IActiveRoundInputProps> = props => {
         <Row>
           <input
             ref={inputRef}
-            className="rounded text-center display-6 p-3 text-warning"
+            className="rounded text-center h1 p-3 text-warning"
             type="text"
             onChange={handleInputChange}
             onKeyUp={onKeyboardUp}
@@ -265,6 +263,23 @@ const ActiveRound:React.FC<IActiveRoundProps> = (props) => {
               RollbackScore={handleRollbackScore}
               Target={roundScores.scores[2].score}
             />
+          </Col>
+        </Row>
+        <Row className="h5 pt-2 text-secondary">
+          <Col sm={2} className="text-end" >
+            Scored
+          </Col>
+          <Col sm={2} className="text-center">
+            {roundScores.scores[0].score ? Target - roundScores.scores[0].score : null}          
+          </Col>
+          <Col sm={2} className="text-center ">
+            {roundScores.scores[1].score ? roundScores.scores[0].score! - roundScores.scores[1].score : null}
+          </Col>
+          <Col sm={2} className="text-center ">
+            {roundScores.scores[2].score ? roundScores.scores[1].score! - roundScores.scores[2].score : null}
+          </Col>
+          <Col sm={2} className="text-center ">
+            {roundScores.scores[3].score ? roundScores.scores[2].score! - roundScores.scores[3].score : null}
           </Col>
         </Row>
         <Row>
