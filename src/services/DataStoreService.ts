@@ -1,21 +1,22 @@
 import { addDoc, collection } from "firebase/firestore";
 import Dataservice from "./DataService";
+import { GameType } from "../common/GameTypes";
 // import { Guid } from "guid-typescript";
 
 
 
 export class DataStoreService extends Dataservice {
 
-    private rootCollection:string;
+    private rootCollection:GameType;
 
-    constructor(rootCollection:string, mainCollection:string) {
+    constructor(mainCollection:string,rootCollection:GameType) {
         super(mainCollection);
         this.rootCollection = rootCollection;
     }
 
     add = async (data:any):Promise<string> => {
 
-        const collectionPath = `${this.mainCollection}/${this.rootCollection}/${new Date().toDateString()}/`;
+        const collectionPath = `${this.mainCollection}/${this.rootCollection.toString()}/${new Date().toDateString()}/`;
         const saveInCollection = collection(this.STORE,collectionPath);
 
         // const SessionId = Guid.create().toString();
