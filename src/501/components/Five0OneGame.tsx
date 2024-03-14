@@ -13,7 +13,7 @@ import { Five0OneContext } from "../state/context";
 import { addPlayerScore, newRound, removeLastScore } from "../state/reducer";
 import PlayerStatus from "./Five0OnePlayerStatus";
 import * as Icons from 'react-bootstrap-icons';
-import Five0OneKeyboard from "./Five0OneKeyboard";
+import OnScreenKeypad from "../../common/OnScreenKeypad";
 
 const Five0OneGame = () => {
   interface IAlert {
@@ -272,7 +272,8 @@ const Five0OneGame = () => {
                 </Col>
                 <Col xs={10}>
                   {showKeypad ?
-                    <Five0OneKeyboard OnEnter={getValueFromComponent} /> :
+                  <OnScreenKeypad OnEnter={getValueFromComponent} ShowClosingButtons = {true} ShowFixedScores={true} /> :
+                    // <Five0OneKeyboard OnEnter={getValueFromComponent} /> :
                   <FormControl
                     disabled={showKeypad}
                     autoComplete="false"

@@ -16,7 +16,6 @@ const DartGames: React.FC = () => {
           </Col>
           <Col>
             <h1>Dart Games</h1>
-            <p>Welcome to Dartgames.</p>
           </Col>
         </Row>
         <Row>
@@ -74,14 +73,26 @@ const DartGames: React.FC = () => {
             </Tab>
             <Tab eventKey="Halfing" title="Skovhugger" tabClassName="text-white bg-transparent">
               <Link to="/bermuda" className="btn btn-link text-white">
-                <h3>Skovhugger / Halfing</h3>
+                <h3>Skovhugger / Bermuda</h3>
               </Link>
               <p>
-                This game is for 2 or more players. To play the game, each player must in succession hit the fields 15, 16, any double, 17, any tripple, 18, 19, then score 41 with exactly 3 darts, then the fields 20 anf finally bull.
-                Scoring only counts for darts in the current field. If a field/value is not hit, the player halfs the score accumulated.
-                If Halfing happens 3 times in a row, the player is out oig the game.
-                The winner is the player, that has accumulated the highest score.
+                This game is for 2 or more players. To play the game, each player must in succession hit the fields 15, 16, any double, 17, any tripple, 18, 19, then score 41 with exactly 3 darts, then the fields 20 and finally bull.
+                <br/>For Bermuda-variation, the fields range from 13 to 20, with the dooubleand tripple between 14/15 and 17/18.
+                <br/>An option for the use of 41-score is also available in the Bermuda variation.
+                <br/>Scoring only counts for darts in the current field. If a field/value is not hit, the player halfs the score accumulated.
+                <br/>If Halfing happens 3 times in a row, the round is lost.
+                <br/>The winner is the player, that has accumulated the highest score.
               </p>
+            </Tab>
+            <Tab eventKey="traininggames" title="Training games" tabClassName="text-white bg-transparent ">
+              <Link to="/training/131" className="btn btn-link text-white">
+                <h3>131</h3>
+                </Link>
+              <p>131 is a closing training game. With 12 darts, you have to close the current score. <br/>If successfull, the score goes UP with 8 + the remaining darts. If unsuccessful, the score goes down by 8.</p>
+              <Link to="/training/twenty" title="20-ies training"  className="btn btn-link text-white">
+                <h3>20'es</h3>
+                </Link>
+              <p>20's training is focused training on 20's alone in a set amount of time.<br/>Each score gives points ranging from 7 to 1, based on the score made. After the set time, the total score is shown</p>
             </Tab>
           </Tabs>
         </Row>

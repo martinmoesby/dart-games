@@ -8,8 +8,8 @@ export interface IScore {
     initialScore:number;
     min:number|undefined;
     max:number|undefined;
-    fieldHint:string,
-    
+    fieldHint:string;
+    // getScoreValue(): number;
 }
 
 export class Score implements IScore {
