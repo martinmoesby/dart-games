@@ -5,8 +5,8 @@ import { Button, Col, Row } from "react-bootstrap";
 import { startNextRound, resetGame, startNewGame } from "../state/reducer";
 import { Status } from "../../../common/Status";
 import RoundStatus from "./RoundStatus";
-import { NewGameButton, NextGameButton, SaveGameButton } from "../../../common/GameButtons";
-import { GameType } from "../../../common/GameTypes";
+import { NewGameButton, NextGameButton } from "../../../common/GameButtons";
+// import { GameType } from "../../../common/GameTypes";
 
 
 const BermudaGame = () => {
@@ -30,9 +30,9 @@ const BermudaGame = () => {
     setShowLastRound(!showLastRound);
   }
 
-  const handleGameSaved = (gameSaved: boolean) => {
+  // const handleGameSaved = (gameSaved: boolean) => {
 
-  }
+  // }
 
   const getFieldText = (fieldId: number) => {
 
