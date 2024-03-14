@@ -66,7 +66,7 @@ const BermudaGame = () => {
           <NewGameButton OnClick={handleResetGame} />
         </Col>
         <Col>
-          <SaveGameButton onGameSaved={handleGameSaved} game={state} gameType={GameType.Bermuda} />
+          {/* <SaveGameButton onGameSaved={handleGameSaved} game={state} gameType={GameType.Bermuda} /> */}
         </Col>
         <Col className="text-end">
           <NextGameButton OnClick={handleNewGame} />
