@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { IOneThreeOneRound } from "./model";
-import { Checkout } from "../../501/model/Checkouts";
+import { Checkout } from "../../common/Checkouts"
 import { Col, Row } from "react-bootstrap";
 import ActiveRoundInput from "./ActiveRoundInput";
 

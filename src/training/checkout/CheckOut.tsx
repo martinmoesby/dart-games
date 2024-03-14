@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Timer from "../Timer";
 import { Button, Col, Container, FormControl, InputGroup, Row } from "react-bootstrap";
-import { Checkout } from "../../501/model/Checkouts";
+import { Checkout } from "../../common/Checkouts";
 
 export interface ICheckoutTrainingProps {
 

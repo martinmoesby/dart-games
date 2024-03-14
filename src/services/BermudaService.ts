@@ -1,5 +1,5 @@
 import { set,  ref } from "firebase/database";
-import { IBermudaGameState } from "../bermuda/state/state";
+import { IBermudaGameState } from "../games/bermuda/state/state";
 import Dataservice, { IDataservice } from "./DataService";
 import { Guid } from "guid-typescript";
 

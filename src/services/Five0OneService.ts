@@ -1,6 +1,6 @@
 // import {  ref, set, get } from "firebase/database";
 import { set,  ref, get, query } from "firebase/database";
-import { IFive0OneGameState } from "../501/state/state";
+import { IFive0OneGameState } from "../games/501/state/state";
 import Dataservice, { IDataservice } from "./DataService";
 
 interface IX01GameStatesByDate {

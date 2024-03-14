@@ -1,16 +1,17 @@
 import React from "react";
 import { BrowserRouter as Router, Link, Route, Switch } from "react-router-dom";
-import "./App.css";
-import MickeyMouse from "./MickeyMouse/components/Mickeymouse";
-import Five0One from "./501/components/Five0One";
-import About from "./About";
 import { Container, Nav, NavDropdown, Offcanvas } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
-import DartGames from "./common/DartGames";
-import Bermuda from "./bermuda/components/Bermuda";
+import MickeyMouse from "./games/MickeyMouse/components/Mickeymouse";
+import Five0One from "./games/501/components/Five0One";
+import Bermuda from "./games/bermuda/components/Bermuda";
 import TwentiesTraining from "./training/20/Game";
 import CheckoutTraining from "./training/checkout/CheckOut";
 import OneThreeOneGame from "./training/131/Game";
+import DartGames from "./common/DartGames";
+import About from "./About";
+import "./App.css";
+
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
 
