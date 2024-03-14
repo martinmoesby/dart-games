@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { BermudaCOntext } from "../state/context";
 import PlayerScores from "./PlayerScores";
 import { Button, Col, Row } from "react-bootstrap";
-import * as Icons from "react-bootstrap-icons";
 import { startNextRound, resetGame, startNewGame } from "../state/reducer";
 import { Status } from "../../common/Status";
 import RoundStatus from "./RoundStatus";
