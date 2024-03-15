@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import * as Icons from 'react-bootstrap-icons';
 import { DataStoreService } from "../services/DataStoreService";
 import { Five0OneService } from "../services/Five0OneService";
@@ -25,14 +25,23 @@ export const SaveGameButton:React.FC<SaveGameButtonProps> = (props) => {
 
     const [joinCode, setJoinCode] = useState<string>('');
     const [alertMessage, setAlertMessage] = useState<string|undefined>(undefined);
+    
+    useEffect(()=> {
+        const code = localStorage.getItem("DartGames:Club:JoinCode");
+        if (code !== null) {
+            setJoinCode(code);
+        }
+    },[]);
   
-  
-      const handleOnJoincodeChanged:React.ChangeEventHandler<HTMLInputElement> = (ev) => {
+      const handleOnJoincodeChanged: React.ChangeEventHandler<
+        HTMLInputElement
+      > = (ev) => {
         ev.preventDefault();
         const joinCode = ev.currentTarget.value;
+        localStorage.setItem("DartGames:Club:JoinCode", joinCode);
         setAlertMessage(undefined);
         setJoinCode(joinCode);
-      }
+      };
   
     const saveGame = async () => {
   

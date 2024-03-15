@@ -159,6 +159,10 @@ export function bermudaGameReduce (
         const resetGamePlayer1 = new Player(1, state.player2!.name);
         const resetGamePlayer2 = new Player(2, state.player1!.name);
         const resetGameState: IBermudaGameState = { ...initialBermudaGameState };
+        const resetGamePlayer1Service = new PlayerService(state.player1!);
+        const resetGamePlayer2Service = new PlayerService(state.player2!);
+        resetGamePlayer1.scores = resetGamePlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        resetGamePlayer2.scores = resetGamePlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);        
         resetGameState.player1 = resetGamePlayer1;
         resetGameState.player2 = resetGamePlayer2;
         resetGameState.GameStatus = Status.InProgress;

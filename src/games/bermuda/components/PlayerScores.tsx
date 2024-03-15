@@ -126,7 +126,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                       >
                         {index + 1 < activeField ||
                         (index + 1 === activeField &&
-                          player!.scores[index].value !== undefined)
+                          player!.scores[index].value !== null)
                           ? playerService.getTotalScore(index + 1)
                           : null}
                       </p>
@@ -165,7 +165,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                           >
                             {index + 1 < activeField ||
                             (index + 1 === activeField &&
-                              player!.scores[index].value !== undefined)
+                              player!.scores[index].value !== null)
                               ? playerService.getTotalScore(index + 1)
                               : null}
                           </p>
