@@ -1,10 +1,10 @@
 import { set,  ref } from "firebase/database";
 import { IBermudaGameState } from "../games/bermuda/state/state";
-import Dataservice, { IDataservice } from "./DataService";
+import Dataservice from "./DataService";
 import { Guid } from "guid-typescript";
 
 
-export class BermudaService extends Dataservice implements IDataservice<IBermudaGameState> {
+export class BermudaService extends Dataservice<IBermudaGameState> {
 
     getAll(): Promise<IBermudaGameState[]> {
         throw new Error("Method not implemented.");

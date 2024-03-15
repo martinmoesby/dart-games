@@ -1,14 +1,19 @@
 // import {  ref, set, get } from "firebase/database";
 import { set,  ref, get, query } from "firebase/database";
 import { IFive0OneGameState } from "../games/501/state/state";
-import Dataservice, { IDataservice } from "./DataService";
+import Dataservice  from "./DataService";
 
 interface IX01GameStatesByDate {
     Date: Date;
     X01Games: IFive0OneGameState[]
 }
 
-export class Five0OneService extends Dataservice implements IDataservice<IFive0OneGameState> {
+export class Five0OneService extends Dataservice<IFive0OneGameState> {
+
+
+    // constructor(mainCOllection:string) {
+    //     super(mainCOllection);
+    // }
 
     async create(item: IFive0OneGameState): Promise<IFive0OneGameState> {
 

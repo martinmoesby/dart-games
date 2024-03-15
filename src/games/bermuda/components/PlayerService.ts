@@ -17,7 +17,7 @@ export class PlayerService {
         return current.value === 0
           ? Number(((sum + current.initialScore) / 2).toFixed(0))
           : current.value !== undefined
-          ? (sum += current.value + current.initialScore)
+          ? (sum += Number(current.value) + current.initialScore)
           : (sum += current.initialScore);
       }, 0);
 
@@ -29,7 +29,7 @@ export class PlayerService {
       return current.value === 0
         ? Number(((sum + current.initialScore) / 2).toFixed(0))
         : current.value !== undefined
-        ? (sum += current.value + current.initialScore)
+        ? (sum += Number(current.value) + current.initialScore)
         : (sum += current.initialScore);
     }, 0);
   };
@@ -68,31 +68,31 @@ export class PlayerService {
     this.player.scores = [];
 
     if (useFullBermuda) {
-      this.player.scores.push(this.getInitScore(13, undefined, this.player.startScore));
-      this.player.scores.push(this.getInitScore(14, undefined));
-      this.player.scores.push(this.getInitScore("D", undefined));
-      this.player.scores.push(this.getInitScore(15, undefined));
-      this.player.scores.push(this.getInitScore(16, undefined));
-      this.player.scores.push(this.getInitScore("T", undefined));
-      this.player.scores.push(this.getInitScore(17, undefined));
-      this.player.scores.push(this.getInitScore(18, undefined));
+      this.player.scores.push(this.getInitScore(13,null, this.player.startScore));
+      this.player.scores.push(this.getInitScore(14, null));
+      this.player.scores.push(this.getInitScore("D", null));
+      this.player.scores.push(this.getInitScore(15, null));
+      this.player.scores.push(this.getInitScore(16, null));
+      this.player.scores.push(this.getInitScore("T", null));
+      this.player.scores.push(this.getInitScore(17, null));
+      this.player.scores.push(this.getInitScore(18, null));
 
-      if (use41InBermuda) this.player.scores.push(this.getInitScore(41, undefined));
+      if (use41InBermuda) this.player.scores.push(this.getInitScore(41, null));
 
-      this.player.scores.push(this.getInitScore(19, undefined));
-      this.player.scores.push(this.getInitScore(20, undefined));
-      this.player.scores.push(this.getInitScore("B", undefined));
+      this.player.scores.push(this.getInitScore(19, null));
+      this.player.scores.push(this.getInitScore(20, null));
+      this.player.scores.push(this.getInitScore("B", null));
     } else {
-      this.player.scores.push(this.getInitScore(15, undefined, this.player.startScore));
-      this.player.scores.push(this.getInitScore(16, undefined));
-      this.player.scores.push(this.getInitScore("D", undefined));
-      this.player.scores.push(this.getInitScore(17, undefined));
-      this.player.scores.push(this.getInitScore("T", undefined));
-      this.player.scores.push(this.getInitScore(18, undefined));
-      this.player.scores.push(this.getInitScore(19, undefined));
-      this.player.scores.push(this.getInitScore(41, undefined));
-      this.player.scores.push(this.getInitScore(20, undefined));
-      this.player.scores.push(this.getInitScore("B", undefined));
+      this.player.scores.push(this.getInitScore(15, null, this.player.startScore));
+      this.player.scores.push(this.getInitScore(16, null));
+      this.player.scores.push(this.getInitScore("D", null));
+      this.player.scores.push(this.getInitScore(17, null));
+      this.player.scores.push(this.getInitScore("T", null));
+      this.player.scores.push(this.getInitScore(18, null));
+      this.player.scores.push(this.getInitScore(19, null));
+      this.player.scores.push(this.getInitScore(41, null));
+      this.player.scores.push(this.getInitScore(20, null));
+      this.player.scores.push(this.getInitScore("B", null));
     }
 
     return this.player.scores;
@@ -100,8 +100,8 @@ export class PlayerService {
 
   getInitScore = (
     field: FieldType,
-    value: number | undefined,
-    initialValue: number | undefined = undefined
+    value: number | null,
+    initialValue: number|undefined = undefined
   ) => {
     const score = new Score(field, value, initialValue);
     score.fieldOrder = this.player.scores.length + 1;

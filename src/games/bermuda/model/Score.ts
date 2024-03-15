@@ -2,26 +2,26 @@
 export type FieldType = 13|14|15|16|17|18|19|20|41|"T"|"D"|"B";
 
 export interface IScore {
-    value: number|undefined,
+    value: number|null,
     field : FieldType;
-    fieldOrder:number|undefined;
+    fieldOrder:number|null;
     initialScore:number;
-    min:number|undefined;
-    max:number|undefined;
+    min:number|null;
+    max:number|null;
     fieldHint:string;
     // getScoreValue(): number;
 }
 
 export class Score implements IScore {
-    value:number|undefined= undefined;
+    value:number|null= null;
     field: FieldType;
-    fieldOrder: number|undefined;
+    fieldOrder: number|null = null;
     initialScore: number = 0;
     fieldHint: string = "";
-    min: number | undefined;
-    max: number | undefined;
+    min: number | null = 0;
+    max: number | null = 0;
 
-    constructor(field :  FieldType, value:number|undefined, initialValue:number|undefined = undefined) {
+    constructor(field :  FieldType, value:number|null, initialValue:number = 0) {
 
         this.field = field;
         this.value = value;

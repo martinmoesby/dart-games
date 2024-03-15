@@ -36,21 +36,34 @@ export const SaveGameButton:React.FC<SaveGameButtonProps> = (props) => {
   
     const saveGame = async () => {
   
-      if (joinCode === "")
-        {
-          setAlertMessage("Please enter your Clubs joincode to save data");
-          return;
-        }
-  
-      const dataService = new Five0OneService(joinCode);
-      dataService.create(game).then(() => {
-        setAlertMessage(undefined);
-        onGameSaved(true);
-      });
-  
+      if (joinCode === "") {
+        setAlertMessage("Please enter your Clubs joincode to save data");
+        return;
+      }
+
+      let dataService;
+
+      switch (gameType) {
+        case GameType.X01games:
+          dataService = new Five0OneService(joinCode);
+          break;
+        case GameType.Bermuda:
+        case GameType.MickeyMouse:
+        case GameType.TrainingGame131:
+        case GameType.TrainingGame20ies:
+        default:
+          dataService = undefined;
+      }
+
+      if (dataService) {
+        dataService.create(game).then(() => {
+          setAlertMessage(undefined);
+          onGameSaved(true);
+        });
+      }
+
       const storeService = new DataStoreService(joinCode, gameType);
-      storeService.add(game).then(result => {
-        console.log(result);
+      storeService.create(game).then((result) => {
         setAlertMessage(undefined);
         onGameSaved(true);
       });

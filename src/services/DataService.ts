@@ -2,7 +2,7 @@ import { Database } from "firebase/database";
 import Firebase from "./Firebase";
 import { Firestore } from "firebase/firestore";
 
-export interface IDataservice<T> {
+interface IDataservice<T> {
     getAll(): Promise<T[]>;
     create(item:T): Promise<T>;
     update(item:T): Promise<T>,
@@ -11,7 +11,7 @@ export interface IDataservice<T> {
 
 }
 
-abstract class Dataservice  {
+abstract class Dataservice<T>  implements IDataservice<T> {
     private firebase:Firebase;
     protected mainCollection: string;
 
@@ -25,6 +25,12 @@ abstract class Dataservice  {
         this.DB = this.firebase.db;
         this.STORE = this.firebase.store;
     }
+
+    abstract getAll(): Promise<T[]> ;
+    abstract create(item: T): Promise<T> ;
+    abstract update(item: T): Promise<T> ;
+    abstract delete(key: string): void ;
+    abstract deleteAll(): void ;
 }
 
 export default Dataservice;

@@ -106,7 +106,7 @@ const PlayerScores: React.FC<IPlayerScoresProps> = (props) => {
                         className="form-control text-center"
                         style={{ fontSize: "1.8rem" }}
                         type="number"
-                        max={targetObj.max}
+                        max={targetObj.max === null ? undefined : targetObj.max}
                         min={0}
                         id={targetObj.fieldOrder.toString()}
                         onKeyPress={(e) =>

@@ -5,7 +5,7 @@ import { GameType } from "../common/GameTypes";
 
 
 
-export class DataStoreService extends Dataservice {
+export class DataStoreService extends Dataservice<any> {
 
     private rootCollection:GameType;
 
@@ -14,26 +14,17 @@ export class DataStoreService extends Dataservice {
         this.rootCollection = rootCollection;
     }
 
-    add = async (data:any):Promise<string> => {
+    create = async (data:any):Promise<string> => {
 
         const collectionPath = `${this.mainCollection}/${this.rootCollection.toString()}/${new Date().toDateString()}/`;
         const saveInCollection = collection(this.STORE,collectionPath);
 
-        // const SessionId = Guid.create().toString();
-
-        // const documentToStore = {
-
-        // }
-
-        
-        console.log("Saving data:", data);
-        const docId = await addDoc(saveInCollection,{...data})
+       
+        const docId = await addDoc(saveInCollection,JSON.parse(JSON.stringify(data)))
         .then(ref => {
-            console.log("Received reference:",ref);
             return ref.id;
 
         }).catch(error => {
-            console.log("Error:",error);
             throw new Error("Error when adding data ", { cause: error });
         })
         ;
@@ -49,5 +40,17 @@ export class DataStoreService extends Dataservice {
 
     }
 
+    getAll(): Promise<any[]> {
+        throw new Error("Method not implemented.");
+    }
+    update(item: any): Promise<any> {
+        throw new Error("Method not implemented.");
+    }
+    delete(key: string): void {
+        throw new Error("Method not implemented.");
+    }
+    deleteAll(): void {
+        throw new Error("Method not implemented.");
+    }
 }
 

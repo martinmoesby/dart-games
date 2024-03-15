@@ -1,18 +1,19 @@
 import React, { useState } from "react";
-import { BermudaCOntext } from "../state/context";
-import PlayerScores from "./PlayerScores";
 import { Button, Col, Row } from "react-bootstrap";
+import { BermudaCOntext } from "../state/context";
 import { startNextRound, resetGame, startNewGame } from "../state/reducer";
+import { NewGameButton, NextGameButton, SaveGameButton } from "../../../common/GameButtons";
 import { Status } from "../../../common/Status";
+import PlayerScores from "./PlayerScores";
 import RoundStatus from "./RoundStatus";
-import { NewGameButton, NextGameButton } from "../../../common/GameButtons";
-// import { GameType } from "../../../common/GameTypes";
+import { GameType } from "../../../common/GameTypes";
 
 
 const BermudaGame = () => {
 
   const { state, dispatch } = React.useContext(BermudaCOntext);
   const [showLastRound, setShowLastRound] = useState<boolean>(true);
+  const [gameSaved, setGameSaved] = useState<boolean>(false);
 
   const handleNextRoundClick = () => {
     dispatch(startNextRound());
@@ -30,9 +31,10 @@ const BermudaGame = () => {
     setShowLastRound(!showLastRound);
   }
 
-  // const handleGameSaved = (gameSaved: boolean) => {
 
-  // }
+  const handleGameSaved = () => {
+    setGameSaved(true);
+  }
 
   const getFieldText = (fieldId: number) => {
 
@@ -66,7 +68,7 @@ const BermudaGame = () => {
           <NewGameButton OnClick={handleResetGame} />
         </Col>
         <Col>
-          {/* <SaveGameButton onGameSaved={handleGameSaved} game={state} gameType={GameType.Bermuda} /> */}
+          {!gameSaved ? <SaveGameButton onGameSaved={handleGameSaved} game={state} gameType={GameType.Bermuda} /> : null }
         </Col>
         <Col className="text-end">
           <NextGameButton OnClick={handleNewGame} />
