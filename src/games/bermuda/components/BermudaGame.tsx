@@ -39,8 +39,6 @@ const BermudaGame = () => {
   const getFieldText = (fieldId: number) => {
 
     const playerScores = state.activePlayerId === 1 ? { ...state.player1!.scores } : { ...state.player2!.scores }
-    console.log(playerScores);
-
     return playerScores[fieldId - 1].fieldHint;
 
   }

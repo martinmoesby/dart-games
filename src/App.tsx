@@ -10,6 +10,7 @@ import CheckoutTraining from "./training/checkout/CheckOut";
 import OneThreeOneGame from "./training/131/Game";
 import DartGames from "./common/DartGames";
 import About from "./About";
+import Test from "./Test";
 import "./App.css";
 
 const App: React.FC = () => {
@@ -79,6 +80,7 @@ const App: React.FC = () => {
                     <h4>131</h4>
                   </NavDropdown.Item>
               </NavDropdown>
+
             </Nav>
           </Offcanvas.Body>
         </Offcanvas>
@@ -115,6 +117,11 @@ const App: React.FC = () => {
           <Route path="/about">
             <About />
           </Route>
+
+          <Route path="/test">
+            <Test />
+          </Route>
+
         </Switch>
       <footer className="fixed-bottom mt-auto py-0 bg-dark text-secondary small">
         <div className="container fluid d-flex justify-content-around w-100">

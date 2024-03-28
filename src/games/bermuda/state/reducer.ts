@@ -56,8 +56,6 @@ export function bermudaGameReduce (
       
           const player2Service = new PlayerService(addScoreNewPlayer2);
 
-
-
         if (score.value === 0) {
           addScoreNewPlayer.zeroScoreCount++;
         } else {
@@ -111,8 +109,8 @@ export function bermudaGameReduce (
         state.rounds = action.payload.Rounds;
         const startGameplayer1Service = new PlayerService(state.player1!);
         const startGameplayer2Service = new PlayerService(state.player2!);
-        state.player1!.scores = startGameplayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-        state.player2!.scores = startGameplayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        state.player1!.scores = startGameplayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,0);
+        state.player2!.scores = startGameplayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,0);
         state.GameStatus = Status.InProgress;
         return { ...state };
 
@@ -130,12 +128,14 @@ export function bermudaGameReduce (
         const startNextRoundPlayer2Service = new PlayerService(state.player2!);
         
         if (state.useRunningTotals) {
+          console.log("loading startscores in reducer...");
           newPlayer2.startScore = startNextRoundPlayer1Service.roundScore();
           newPlayer1.startScore = startNextRoundPlayer2Service.roundScore();
+          console.log("Player StartScores:", newPlayer1.startScore, newPlayer2.startScore);
         }
-
-        newPlayer1.scores =startNextRoundPlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-        newPlayer2.scores =startNextRoundPlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
+        console.log("Initializing next rounds scores...");
+        newPlayer1.scores = startNextRoundPlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,newPlayer1.startScore);
+        newPlayer2.scores = startNextRoundPlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,newPlayer2.startScore);
 
         const nextRoundState: IBermudaGameState = { ...state };
 
@@ -161,8 +161,8 @@ export function bermudaGameReduce (
         const resetGameState: IBermudaGameState = { ...initialBermudaGameState };
         const resetGamePlayer1Service = new PlayerService(state.player1!);
         const resetGamePlayer2Service = new PlayerService(state.player2!);
-        resetGamePlayer1.scores = resetGamePlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);
-        resetGamePlayer2.scores = resetGamePlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules);        
+        resetGamePlayer1.scores = resetGamePlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,0);
+        resetGamePlayer2.scores = resetGamePlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,0);        
         resetGameState.player1 = resetGamePlayer1;
         resetGameState.player2 = resetGamePlayer2;
         resetGameState.GameStatus = Status.InProgress;

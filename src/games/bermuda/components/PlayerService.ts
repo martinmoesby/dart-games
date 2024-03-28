@@ -35,8 +35,8 @@ export class PlayerService {
   };
 
   addScore = (score: IScore): IScore[] => {
+    
     let point: number = 0;
-
     if (score.field === "D" || score.field === "T") point = +score.value!;
 
     if (score.field === "B") point = +score.value! * 25;
@@ -54,21 +54,14 @@ export class PlayerService {
     if (updatedItem !== undefined) {
       updatedItem.value = point;
     }
-
-    if (score.value === 0) {
-      this.player.zeroScoreCount++;
-    } else {
-      this.player.zeroScoreCount = 0;
-    }
-
     return this.player.scores;
   };
 
-  initScores = (useFullBermuda: boolean, use41InBermuda: boolean): IScore[] => {
+  initScores = (useFullBermuda: boolean, use41InBermuda: boolean, startScore:number): IScore[] => {
     this.player.scores = [];
-
+    console.log("Current players startscore:",this.player.startScore, "Incoming StartScore:", startScore);
     if (useFullBermuda) {
-      this.player.scores.push(this.getInitScore(13,null, this.player.startScore));
+      this.player.scores.push(this.getInitScore(13,null, startScore));
       this.player.scores.push(this.getInitScore(14, null));
       this.player.scores.push(this.getInitScore("D", null));
       this.player.scores.push(this.getInitScore(15, null));
@@ -83,7 +76,7 @@ export class PlayerService {
       this.player.scores.push(this.getInitScore(20, null));
       this.player.scores.push(this.getInitScore("B", null));
     } else {
-      this.player.scores.push(this.getInitScore(15, null, this.player.startScore));
+      this.player.scores.push(this.getInitScore(15, null, startScore));
       this.player.scores.push(this.getInitScore(16, null));
       this.player.scores.push(this.getInitScore("D", null));
       this.player.scores.push(this.getInitScore(17, null));
