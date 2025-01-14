@@ -194,7 +194,7 @@ const OnScreenKeypad = (props: IOnScreenKeypadProps) => {
                         variant="info"
                         style={{ flexGrow: 2 }}
                         className=""
-                        onClick={() => enterCloseWithDarts(3)}
+                        onClick={() => enterCloseWithDarts(2)}
                     >
                         *2
                     </Button>
@@ -202,7 +202,7 @@ const OnScreenKeypad = (props: IOnScreenKeypadProps) => {
                         variant="info"
                         style={{ flexGrow: 2 }}
                         className=""
-                        onClick={() => enterCloseWithDarts(2)}
+                        onClick={() => enterCloseWithDarts(3)}
                     >
                         *3
                     </Button>

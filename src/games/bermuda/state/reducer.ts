@@ -128,12 +128,9 @@ export function bermudaGameReduce (
         const startNextRoundPlayer2Service = new PlayerService(state.player2!);
         
         if (state.useRunningTotals) {
-          console.log("loading startscores in reducer...");
           newPlayer2.startScore = startNextRoundPlayer1Service.roundScore();
           newPlayer1.startScore = startNextRoundPlayer2Service.roundScore();
-          console.log("Player StartScores:", newPlayer1.startScore, newPlayer2.startScore);
         }
-        console.log("Initializing next rounds scores...");
         newPlayer1.scores = startNextRoundPlayer1Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,newPlayer1.startScore);
         newPlayer2.scores = startNextRoundPlayer2Service.initScores(state.useFullBermudaRules, state.include41InBermudaRules,newPlayer2.startScore);
 

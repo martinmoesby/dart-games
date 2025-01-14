@@ -59,7 +59,6 @@ export class PlayerService {
 
   initScores = (useFullBermuda: boolean, use41InBermuda: boolean, startScore:number): IScore[] => {
     this.player.scores = [];
-    console.log("Current players startscore:",this.player.startScore, "Incoming StartScore:", startScore);
     if (useFullBermuda) {
       this.player.scores.push(this.getInitScore(13,null, startScore));
       this.player.scores.push(this.getInitScore(14, null));
