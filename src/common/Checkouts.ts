@@ -50,6 +50,15 @@ export class Checkout {
         return checkout.length > 0;
     }
 
+    tryCheckOutByNoOfDarts = (value:number, darts:number) : boolean => {
+        this.initCheckouts();
+
+        const checkout = this.checkouts.filter(flt => {
+            return flt.value === value && flt.scores!.length === darts;
+        });
+        return checkout.length > 0;
+    }
+
     getCheckOut = (value:number) : string|null|undefined => {
 
         this.initCheckouts();

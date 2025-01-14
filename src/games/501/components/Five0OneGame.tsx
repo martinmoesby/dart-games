@@ -78,14 +78,15 @@ const Five0OneGame = () => {
           enteredValue === "*3"
           //enteredScore === playerScore.toString()
         ) {
+          let noOfDarts:number = +enteredValue.replaceAll("*","");
           score = enteredValue;
-          if (playerScore < 171 && checkouts.tryCheckOut(playerScore)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
+          if (playerScore < 171 && checkouts.tryCheckOutByNoOfDarts(playerScore, noOfDarts)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
           {
             dispatch(addPlayerScore(activePlayerId, score));
           } else {
             setAlert({
               showAlert: true,
-              message: "Invalid - Checkout on " + playerScore.toString() + " not possible",
+              message: "Invalid - Checkout on " + playerScore.toString() + " with " + noOfDarts + " darts not possible",
             });
           }
         }
