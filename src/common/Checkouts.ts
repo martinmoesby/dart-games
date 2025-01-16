@@ -54,7 +54,7 @@ export class Checkout {
         this.initCheckouts();
 
         const checkout = this.checkouts.filter(flt => {
-            return flt.value === value && flt.scores!.length === darts;
+            return flt.value === value && flt.scores!.length <= darts;
         });
         return checkout.length > 0;
     }

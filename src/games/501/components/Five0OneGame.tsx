@@ -80,7 +80,7 @@ const Five0OneGame = () => {
         ) {
           let noOfDarts:number = +enteredValue.replaceAll("*","");
           score = enteredValue;
-          if (playerScore < 171 && checkouts.tryCheckOutByNoOfDarts(playerScore, noOfDarts)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
+          if (playerScore < 171 && checkouts.tryCheckOut(playerScore)) // todo: Add number of darts for checkout - i.e. cannot chekcout 158 on 2 darts 
           {
             dispatch(addPlayerScore(activePlayerId, score));
           } else {
