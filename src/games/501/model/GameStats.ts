@@ -205,7 +205,7 @@ export class GameStats {
 
         const score:number = this.getScorePerLeg(leg);
 
-        if (dartsUsed===(null||undefined||0) || score === (null||undefined||0) )
+        if (dartsUsed === 0 || score === 0)
         return 0;
 
         return Number((score / dartsUsed*3).toFixed(2));
@@ -214,7 +214,7 @@ export class GameStats {
     getAverageScore = () :number => {
         const dartsUsed:number =  this.allScores.reduce((sum, current) => { return sum + current.darts }, 0);
         const score:number = this.getScore()
-        if (dartsUsed===(null||undefined||0) ||  score === (null||undefined||0) )
+        if (dartsUsed === 0 || score === 0)
             return 0;
 
         return Number((score / dartsUsed*3 ).toFixed(2));

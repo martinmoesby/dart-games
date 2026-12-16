@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Link, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Link, Route, Routes } from "react-router-dom";
 import { Container, Nav, NavDropdown, Offcanvas } from "react-bootstrap";
 import * as Icons from "react-bootstrap-icons";
 import MickeyMouse from "./games/MickeyMouse/components/Mickeymouse";
@@ -85,44 +85,17 @@ const App: React.FC = () => {
           </Offcanvas.Body>
         </Offcanvas>
 
-        <Switch>
-          <Route exact path="/">
-            <DartGames />
-          </Route>
-
-          <Route path="/mickeymouse">
-            <MickeyMouse />
-          </Route>
-
-          <Route path="/game501">
-            <Five0One />
-          </Route>
-
-          <Route path="/bermuda">
-            <Bermuda />
-          </Route>
-
-          <Route path="/training/twenty">
-            <TwentiesTraining />
-          </Route>
-
-          <Route path="/training/checkout">
-            <CheckoutTraining />
-          </Route>
-          
-          <Route path="/training/131">
-            <OneThreeOneGame />
-          </Route>
-
-          <Route path="/about">
-            <About />
-          </Route>
-
-          <Route path="/test">
-            <Test />
-          </Route>
-
-        </Switch>
+        <Routes>
+          <Route path="/" element={<DartGames />} />
+          <Route path="/mickeymouse/*" element={<MickeyMouse />} />
+          <Route path="/game501/*" element={<Five0One />} />
+          <Route path="/bermuda/*" element={<Bermuda />} />
+          <Route path="/training/twenty/*" element={<TwentiesTraining />} />
+          <Route path="/training/checkout/*" element={<CheckoutTraining />} />
+          <Route path="/training/131/*" element={<OneThreeOneGame />} />
+          <Route path="/about/*" element={<About />} />
+          <Route path="/test/*" element={<Test />} />
+        </Routes>
       <footer className="fixed-bottom mt-auto py-0 bg-dark text-secondary small">
         <div className="container fluid d-flex justify-content-around w-100">
 
