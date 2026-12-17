@@ -97,7 +97,14 @@ namespace DartGames.Api.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerId")
+                        .IsUnique();
 
                     b.ToTable("Clubs");
                 });
@@ -278,6 +285,17 @@ namespace DartGames.Api.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("DartGames.Api.Models.Club", b =>
+                {
+                    b.HasOne("DartGames.Api.Models.ApplicationUser", "Owner")
+                        .WithOne()
+                        .HasForeignKey("DartGames.Api.Models.Club", "OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("DartGames.Api.Models.ClubMembership", b =>

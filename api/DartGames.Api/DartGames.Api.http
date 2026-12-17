@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:5102
+@clubId = replace-with-club-id
+@memberId = replace-with-member-id
+
+### Register
+POST {{baseUrl}}/api/account/register
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"email":"player@example.com","password":"Password1!"}
+
+### Login (keep the returned cookie for subsequent requests)
+POST {{baseUrl}}/api/account/login
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"email":"player@example.com","password":"Password1!"}
+
+### Current account
+GET {{baseUrl}}/api/account/me
+
+### Update email
+PUT {{baseUrl}}/api/account/me
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"email":"new@example.com"}
+
+### Change password
+POST {{baseUrl}}/api/account/me/password
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"currentPassword":"Password1!","newPassword":"NewPassword2!"}
+
+### List clubs
+GET {{baseUrl}}/api/clubs
+
+### Create club
+POST {{baseUrl}}/api/clubs
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"name":"Darts Club"}
+
+### Get club
+GET {{baseUrl}}/api/clubs/{{clubId}}
+
+### Rename club
+PUT {{baseUrl}}/api/clubs/{{clubId}}
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"name":"New Darts Club"}
+
+### Add a registered member
+POST {{baseUrl}}/api/clubs/{{clubId}}/members
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"email":"member@example.com"}
+
+### Remove a member
+DELETE {{baseUrl}}/api/clubs/{{clubId}}/members/{{memberId}}
+X-Requested-With: DartGames
+
+### Delete club
+DELETE {{baseUrl}}/api/clubs/{{clubId}}
+X-Requested-With: DartGames
+
+### Delete account (delete owned club first)
+DELETE {{baseUrl}}/api/account/me
+Content-Type: application/json
+X-Requested-With: DartGames
+
+{"password":"NewPassword2!"}
+
+### Logout
+POST {{baseUrl}}/api/account/logout
+X-Requested-With: DartGames

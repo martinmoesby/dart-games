@@ -18,6 +18,11 @@ public class DartGamesDbContext(DbContextOptions<DartGamesDbContext> options)
         builder.Entity<Club>(entity =>
         {
             entity.Property(club => club.Name).HasMaxLength(150).IsRequired();
+            entity.HasIndex(club => club.OwnerId).IsUnique();
+            entity.HasOne(club => club.Owner)
+                .WithOne()
+                .HasForeignKey<Club>(club => club.OwnerId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         builder.Entity<DartLane>(entity =>

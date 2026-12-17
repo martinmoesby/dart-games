@@ -30,9 +30,12 @@ public sealed class DatabaseTests : IAsyncLifetime
     [Fact]
     public async Task LaneNumbersAreUniqueWithinAClubButCanBeReusedAcrossClubs()
     {
-        var firstClub = new Club { Id = Guid.NewGuid(), Name = "First club" };
-        var secondClub = new Club { Id = Guid.NewGuid(), Name = "Second club" };
+        var firstOwner = new ApplicationUser { UserName = "first" };
+        var secondOwner = new ApplicationUser { UserName = "second" };
+        var firstClub = new Club { Id = Guid.NewGuid(), Name = "First club", OwnerId = firstOwner.Id };
+        var secondClub = new Club { Id = Guid.NewGuid(), Name = "Second club", OwnerId = secondOwner.Id };
         await using var context = CreateContext();
+        context.Users.AddRange(firstOwner, secondOwner);
         context.Clubs.AddRange(firstClub, secondClub);
         context.DartLanes.AddRange(
             new DartLane { ClubId = firstClub.Id, Number = 1 },
@@ -49,7 +52,9 @@ public sealed class DatabaseTests : IAsyncLifetime
     public async Task LaneNumbersMustBePositive()
     {
         await using var context = CreateContext();
-        var club = new Club { Name = "Club" };
+        var owner = new ApplicationUser { UserName = "owner" };
+        context.Users.Add(owner);
+        var club = new Club { Name = "Club", OwnerId = owner.Id };
         context.DartLanes.Add(new DartLane { Club = club, Number = 0 });
 
         var error = await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
@@ -64,8 +69,8 @@ public sealed class DatabaseTests : IAsyncLifetime
         var userId = Guid.NewGuid().ToString();
         await using (var context = CreateContext())
         {
-            context.Clubs.Add(new Club { Id = clubId, Name = "Club" });
-            context.Users.Add(new ApplicationUser { Id = userId, UserName = "member" });
+            context.Users.AddRange(new ApplicationUser { Id = userId, UserName = "member" }, new ApplicationUser { Id = "owner", UserName = "owner" });
+            context.Clubs.Add(new Club { Id = clubId, Name = "Club", OwnerId = "owner" });
             context.ClubMemberships.Add(new ClubMembership { ClubId = clubId, UserId = userId });
             await context.SaveChangesAsync();
         }
@@ -123,7 +128,7 @@ public sealed class DatabaseTests : IAsyncLifetime
             INSERT INTO "AspNetUserTokens" ("UserId", "LoginProvider", "Name", "Value") VALUES ({userId}, 'test', 'token', 'value');
             """);
 
-        await migrator.MigrateAsync();
+        await migrator.MigrateAsync("20261216120918_DefaultIdentitySchema");
         var id = userId.ToString();
         Assert.NotNull(await context.Users.FindAsync(id));
         Assert.True(await context.ClubMemberships.AnyAsync(x => x.UserId == id && x.ClubId == clubId));
@@ -132,9 +137,30 @@ public sealed class DatabaseTests : IAsyncLifetime
         Assert.True(await context.UserTokens.AnyAsync(x => x.UserId == id));
 
         await migrator.MigrateAsync("20261216114330_InitialCreate");
-        await migrator.MigrateAsync();
+        await migrator.MigrateAsync("20261216120918_DefaultIdentitySchema");
         Assert.NotNull(await context.Users.FindAsync(id));
         Assert.True(await context.ClubMemberships.AnyAsync(x => x.UserId == id && x.ClubId == clubId));
+    }
+
+    [Fact]
+    public async Task ClubOwnershipIsUniqueButMembershipIsNot()
+    {
+        await using var context = CreateContext();
+        var owner = new ApplicationUser { UserName = "owner" };
+        var other = new ApplicationUser { UserName = "other" };
+        context.Users.AddRange(owner, other);
+        var first = new Club { Name = "First", OwnerId = owner.Id };
+        var second = new Club { Name = "Second", OwnerId = other.Id };
+        context.Clubs.AddRange(first, second);
+        context.ClubMemberships.AddRange(
+            new ClubMembership { Club = first, UserId = owner.Id },
+            new ClubMembership { Club = second, UserId = owner.Id });
+        await context.SaveChangesAsync();
+
+        await using var duplicateContext = CreateContext();
+        duplicateContext.Clubs.Add(new Club { Name = "Duplicate", OwnerId = owner.Id });
+        var error = await Assert.ThrowsAsync<DbUpdateException>(() => duplicateContext.SaveChangesAsync());
+        Assert.Equal(PostgresErrorCodes.UniqueViolation, Assert.IsType<PostgresException>(error.InnerException).SqlState);
     }
 
     private DartGamesDbContext CreateContext()

@@ -11,10 +11,27 @@ import OneThreeOneGame from "./training/131/Game";
 import DartGames from "./common/DartGames";
 import About from "./About";
 import Test from "./Test";
+import { Account } from "./auth/Account";
+import { api, ApiError, User } from "./auth/api";
+import { Clubs } from "./club/components/Clubs";
 import "./App.css";
 
 const App: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
+  const [user, setUser] = React.useState<User | null>(null);
+  const [authLoading, setAuthLoading] = React.useState(true);
+  const [authError, setAuthError] = React.useState("");
+
+  React.useEffect(() => {
+    let active = true;
+    api<User>("/account/me").then(result => {
+      if (active) setUser(result);
+    }).catch(error => {
+      if (active && !(error instanceof ApiError && error.status === 401))
+        setAuthError("Could not connect to the account service. Please reload the page.");
+    }).finally(() => { if (active) setAuthLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const handleClose = () => {
     setShow(false);
@@ -33,6 +50,10 @@ const App: React.FC = () => {
           <Link to="/" className="btn btn-default btn-sm">
             <Icons.House size={24} color="#FFF" />{" "}
           </Link>
+          <div className="ms-auto">
+            <Link to="/clubs" className="btn btn-sm text-white">Clubs</Link>
+            <Link to="/account" className="btn btn-sm text-white">{user ? "Account" : "Login"}</Link>
+          </div>
         </nav>
       </header>
       <Container fluid>
@@ -85,6 +106,7 @@ const App: React.FC = () => {
           </Offcanvas.Body>
         </Offcanvas>
 
+        {authError && <div role="alert" className="alert alert-danger">{authError}</div>}
         <Routes>
           <Route path="/" element={<DartGames />} />
           <Route path="/mickeymouse/*" element={<MickeyMouse />} />
@@ -95,6 +117,8 @@ const App: React.FC = () => {
           <Route path="/training/131/*" element={<OneThreeOneGame />} />
           <Route path="/about/*" element={<About />} />
           <Route path="/test/*" element={<Test />} />
+          <Route path="/account" element={authLoading ? <p className="text-light">Loading account...</p> : <Account user={user} setUser={setUser} />} />
+          <Route path="/clubs" element={authLoading ? <p className="text-light">Loading clubs...</p> : <Clubs user={user} />} />
         </Routes>
       <footer className="fixed-bottom mt-auto py-0 bg-dark text-secondary small">
         <div className="container fluid d-flex justify-content-around w-100">

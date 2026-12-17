@@ -1,6 +1,7 @@
 services:
-  db:
+  postgres:
     image: postgres:18-alpine
+    container_name: postgres_db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
@@ -16,6 +17,27 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+    networks:
+      - pgnetwork
+  pgadmin:
+    image: dpage/pgadmin4:9.13
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: martinmoesby@martinmoesby.com
+      PGADMIN_DEFAULT_PASSWORD: P@ssw0rd
+      PGADMIN_LISTEN_PORT: 5050 
+    ports:
+      - "5050:5050"                
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - pgnetwork
 
 volumes:
   postgres_data:
+  pgadmin_data:
+
+networks:
+  pgnetwork:
